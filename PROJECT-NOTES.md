@@ -7,6 +7,7 @@ A beauty price-comparison web app: lowest price across stores, reviews from many
 
 ## Where things are
 - **Code:** this folder (`Desktop/glowcheck-app`). Next.js 15 (App Router) + TypeScript + Tailwind 3 + Supabase.
+- **GitHub repo:** https://github.com/Alea1222/Glow-check (branch `main`). Save work: `git add .` → `git commit -m "..."` → `git push`. Collaborators: `git pull`; they need their own `.env.local` (sent privately).
 - **Live site:** https://glowcheck-tau.vercel.app (Vercel project `alea22-9522/glowcheck`).
 - **Database:** Supabase project `glowcheck` (ref `bwmrkfmidtnxmygkiwlt`, org "Glow Check"). Keys live in `.env.local` (publishable key is public-safe; the secret/service key is only for `npm run seed`, never commit or paste it in chat).
 - **Design mockups:** Claude Design canvas "Beauty Price Finder Prototype" (claude.ai artifact VsPviGb9tkeex8PMTN8YzR). The approved style is the top row "Newest — video-first style" (FHome / FProduct / FResults / FCompare / FProfile).
