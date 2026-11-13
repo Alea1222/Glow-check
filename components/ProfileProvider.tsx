@@ -1,0 +1,207 @@
+'use client';
+
+// Holds the user's beauty profile, saved products and compare picks.
+// - Not logged in (or demo mode): kept in this browser (localStorage).
+// - Logged in with Supabase: loaded from and saved to the `profiles` and
+//   `saved_products` tables. Anything filled in before logging in is kept.
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { DEFAULT_PROFILE } from '@/lib/constants';
+import { getBrowserSupabase } from '@/lib/supabase/client';
+import type { Profile } from '@/lib/types';
+
+type Ctx = {
+  ready: boolean;
+  user: User | null;
+  profile: Profile;
+  updateProfile: (patch: Partial<Profile>) => void;
+  saved: string[];
+  toggleSaved: (id: string) => void;
+  compare: string[];
+  toggleCompare: (id: string) => void;
+  clearCompare: () => void;
+  signOut: () => Promise<void>;
+  resetAll: () => void;
+};
+
+const ProfileContext = createContext<Ctx | null>(null);
+const LS_KEY = 'glowcheck:v1';
+
+type Local = { profile: Profile; saved: string[]; compare: string[] };
+
+function readLocal(): Local {
+  try {
+    const raw = window.localStorage.getItem(LS_KEY);
+    if (raw) {
+      const v = JSON.parse(raw);
+      return { profile: { ...DEFAULT_PROFILE, ...v.profile }, saved: v.saved ?? [], compare: v.compare ?? [] };
+    }
+  } catch {
+    /* storage blocked — fall through */
+  }
+  return { profile: DEFAULT_PROFILE, saved: [], compare: [] };
+}
+
+function writeLocal(v: Local) {
+  try {
+    window.localStorage.setItem(LS_KEY, JSON.stringify(v));
+  } catch {
+    /* ignore */
+  }
+}
+
+const toRow = (id: string, p: Profile) => ({
+  id,
+  display_name: p.displayName,
+  skin: p.skin,
+  midday: p.midday,
+  shade: p.shade,
+  undertone: p.undertone,
+  scents: p.scents,
+  avoid: p.avoid,
+  budget: p.budget,
+  hide_sponsored: p.hideSponsored,
+  onboarded: p.onboarded,
+  updated_at: new Date().toISOString(),
+});
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const fromRow = (r: any): Profile => ({
+  displayName: r.display_name ?? '',
+  skin: r.skin,
+  midday: r.midday,
+  shade: r.shade,
+  undertone: r.undertone,
+  scents: r.scents ?? [],
+  avoid: r.avoid ?? [],
+  budget: r.budget,
+  hideSponsored: r.hide_sponsored,
+  onboarded: r.onboarded,
+});
+
+export function ProfileProvider({ children }: { children: React.ReactNode }) {
+  const supabase = getBrowserSupabase();
+  const [ready, setReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [compare, setCompare] = useState<string[]>([]);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 1. load from this browser
+  useEffect(() => {
+    const l = readLocal();
+    setProfile(l.profile);
+    setSaved(l.saved);
+    setCompare(l.compare);
+    setReady(true);
+  }, []);
+
+  // 2. keep the browser copy up to date
+  useEffect(() => {
+    if (ready) writeLocal({ profile, saved, compare });
+  }, [ready, profile, saved, compare]);
+
+  // 3. when logged in, sync with Supabase
+  const loadRemote = useCallback(
+    async (u: User) => {
+      if (!supabase) return;
+      const local = readLocal();
+      const { data: row } = await supabase.from('profiles').select('*').eq('id', u.id).maybeSingle();
+      if (row) {
+        setProfile(fromRow(row));
+      } else {
+        // first login: keep what they filled in before signing up
+        await supabase.from('profiles').upsert(toRow(u.id, local.profile));
+      }
+      const { data: savedRows } = await supabase.from('saved_products').select('product_id').eq('user_id', u.id);
+      const remote = (savedRows ?? []).map((r: any) => r.product_id as string);
+      const merged = Array.from(new Set([...remote, ...local.saved]));
+      const missing = merged.filter((id) => !remote.includes(id));
+      if (missing.length) await supabase.from('saved_products').upsert(missing.map((product_id) => ({ user_id: u.id, product_id })));
+      setSaved(merged);
+    },
+    [supabase],
+  );
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user);
+      if (data.user) loadRemote(data.user);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      const u = session?.user ?? null;
+      setUser(u);
+      if (u) loadRemote(u);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [supabase, loadRemote]);
+
+  const updateProfile = useCallback(
+    (patch: Partial<Profile>) => {
+      setProfile((prev) => {
+        const next = { ...prev, ...patch };
+        if (supabase && user) {
+          if (saveTimer.current) clearTimeout(saveTimer.current);
+          saveTimer.current = setTimeout(() => {
+            supabase.from('profiles').upsert(toRow(user.id, next));
+          }, 400);
+        }
+        return next;
+      });
+    },
+    [supabase, user],
+  );
+
+  const toggleSaved = useCallback(
+    (id: string) => {
+      setSaved((prev) => {
+        const has = prev.includes(id);
+        if (supabase && user) {
+          if (has) supabase.from('saved_products').delete().eq('user_id', user.id).eq('product_id', id).then();
+          else supabase.from('saved_products').upsert({ user_id: user.id, product_id: id }).then();
+        }
+        return has ? prev.filter((x) => x !== id) : [...prev, id];
+      });
+    },
+    [supabase, user],
+  );
+
+  const toggleCompare = useCallback((id: string) => {
+    setCompare((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 3 ? prev : [...prev, id]));
+  }, []);
+
+  const value = useMemo<Ctx>(
+    () => ({
+      ready,
+      user,
+      profile,
+      updateProfile,
+      saved,
+      toggleSaved,
+      compare,
+      toggleCompare,
+      clearCompare: () => setCompare([]),
+      signOut: async () => {
+        await supabase?.auth.signOut();
+        setUser(null);
+      },
+      resetAll: () => {
+        setProfile(DEFAULT_PROFILE);
+        setSaved([]);
+        setCompare([]);
+      },
+    }),
+    [ready, user, profile, updateProfile, saved, toggleSaved, compare, toggleCompare, supabase],
+  );
+
+  return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
+}
+
+export function useProfile() {
+  const ctx = useContext(ProfileContext);
+  if (!ctx) throw new Error('useProfile must be used inside <ProfileProvider>');
+  return ctx;
+}

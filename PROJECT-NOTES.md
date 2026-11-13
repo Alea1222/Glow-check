@@ -1,0 +1,62 @@
+# Glow Check — project notes (handoff for new chats)
+
+Read this first in any new conversation. It replaces the long design/build history.
+
+## What it is
+A beauty price-comparison web app: lowest price across stores, reviews from many sites (sponsored ones hidden), expert opinions, **integrated review + how-to videos (our main differentiator)**, cheaper "dupes", and a personal match % from a beauty-profile quiz. No ads, no paid rankings.
+
+## Where things are
+- **Code:** this folder (`Desktop/glowcheck-app`). Next.js 15 (App Router) + TypeScript + Tailwind 3 + Supabase.
+- **Live site:** https://glowcheck-tau.vercel.app (Vercel project `alea22-9522/glowcheck`).
+- **Database:** Supabase project `glowcheck` (ref `bwmrkfmidtnxmygkiwlt`, org "Glow Check"). Keys live in `.env.local` (publishable key is public-safe; the secret/service key is only for `npm run seed`, never commit or paste it in chat).
+- **Design mockups:** Claude Design canvas "Beauty Price Finder Prototype" (claude.ai artifact VsPviGb9tkeex8PMTN8YzR). The approved style is the top row "Newest — video-first style" (FHome / FProduct / FResults / FCompare / FProfile).
+- **Competitor analysis doc:** claude.ai artifact 3b6GbdwTrnNjryZ1zeen3p.
+
+## Key files
+| File | What |
+|---|---|
+| `data/seed.json` | ALL product data (source of truth). Same shape as `lib/types.ts` → `Product`. |
+| `lib/scoring.ts` | Glow Score, personal match + reasons, dupes. |
+| `lib/constants.ts` | Category tree, shades, quiz questions, budgets. |
+| `lib/data.ts` | Loads products from Supabase (falls back to seed.json if no keys). |
+| `components/ProfileProvider.tsx` | Profile, saved, compare; syncs to Supabase when signed in. |
+| `app/p/[id]/ProductView.tsx` | Video-first product page. |
+| `app/home/HomeView.tsx` | Home: search, Top matches, Trending products video band, categories. |
+| `supabase/migrations/0001_init.sql`, `0002_real_products.sql` | Schema (both already applied to the live DB). |
+| `scripts/seed.mjs` | `npm run seed` — loads `data/seed.json` into Supabase (needs service key in `.env.local`). Replaces those product ids and deletes `is_sample` rows. |
+| `tests/scoring.test.ts` | `npm test` (7 tests, all pass). |
+
+## Design decisions (approved by Alea)
+- White page, black text, one purple accent `#5B3FD0`; fonts **Bricolage Grotesque** (headings) + **Inter** (body). Small corner radii (4–8px). Sections separated by thin lines + spacing — **no colored section boxes**. Colored boxes only for the 3 top numbers (match = black, rating = lilac `#ECE6FF`, price = mint `#E1F4E7`).
+- Product page order: header → 3 number boxes → Fit for you → **dark Videos section first** (tabs All / Reviews / How-to; YouTube embeds; "Not sponsored" purple check mark) → The steps → What people say → Experts → Cheaper picks → Prices → sticky Buy bar.
+- Home order: search ("Search a product, brand or category") → Top matches for you → dark **Trending products** video band (mostly review videos, labeled Review / How-to) → Shop by category (Skincare / Makeup / Hair / Body tabs, subcategories as a list) → "No ads. No paid rankings." link.
+- Avoid "AI-looking" UI: no small pill tags everywhere, no placeholder color blocks, no section numbers, minimal wording.
+- Last quiz screen asks "What are you shopping for today?" — never shows a "top match" before knowing what they want.
+
+## Data rules (honesty)
+- Only real, verified data. Never invent prices, ratings, quotes, videos or expert opinions. Unknown = null.
+- `expertRating` is null for all products now → score = users × 2/3 + price × 1/3, page says "expert rating pending".
+- Ratings come from ONE named retailer each (`ratingSource`, `ratingUrl`); sponsored filtering not yet applied to those numbers.
+- Product images: only Open Beauty Facts (CC-licensed) or null (drawn placeholder). Don't hotlink retailer images.
+- Videos: real YouTube ids; `sponsored` true for brand channels / disclosed ads, false only if the description was checked.
+
+## Current status (Oct 2026)
+- Live: 10 real **moisturizers** (Neutrogena Hydro Boost, CeraVe PM, La Roche-Posay Toleriane, Vanicream, The Ordinary NMF, First Aid Beauty, Clinique DDMG, Kiehl's Ultra Facial, Drunk Elephant Protini, Tatcha Water Cream) with prices (Oct 27, 2026), ratings, 3–5 videos each.
+- Sign-in by email link works (Supabase redirect URLs set for localhost:3000 and the Vercel URL).
+
+## Next steps (do ONE per message, research with a cheaper model, one agent at a time)
+1. Research + add **Sunscreen** (7 products), then **Cleanser**, **Concealer** (shadeMax on 0–9 scale), **Leave-in** (hair; skinTypes = hair types). Same JSON shape as `data/seed.json`; append to it.
+2. Code tweak needed before hair: in `matchFor` (lib/scoring.ts) skip the skin-type reason for Hair/Body categories (use hair types instead or nothing).
+3. Load: Alea runs `npm.cmd run seed` (after adding the secret key to `.env.local` once), then `npx.cmd vercel --prod`.
+4. Later: Open Beauty Facts images, real expert ratings, automatic price refresh, price-drop alerts.
+
+## How Alea runs things (Windows PowerShell, in this folder)
+- Run locally: `npm.cmd run dev` → http://localhost:3000 (if styles look stale: stop, `Remove-Item -Recurse -Force .next`, run again; only one window running it).
+- Load data: `npm.cmd run seed`
+- Publish: `npx.cmd vercel --prod`
+- Use `npm.cmd` / `npx.cmd` (PowerShell blocks plain `npm`).
+- Claude can't type in Alea's terminal; Claude edits files and uses the browser for Supabase.
+
+## Token-saving workflow
+- New chat per phase; start with "Read PROJECT-NOTES.md".
+- One research task per message; batch design feedback; avoid screenshots unless the look matters.

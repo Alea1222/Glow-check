@@ -1,0 +1,81 @@
+// Shared types for the whole app. These mirror the Supabase tables in
+// supabase/migrations/0001_init.sql + 0002_real_products.sql.
+
+export type KeyIngredient = { name: string; does: string };
+
+export type Price = { store: string; price: number; url: string };
+
+export type ReviewFlag = 'verified' | 'sponsored' | 'free' | null;
+
+export type Review = {
+  source: string; // e.g. "Sephora", "Reddit", "TikTok"
+  rating: number; // 1–5
+  body: string;
+  skinType: string | null;
+  flag: ReviewFlag;
+};
+
+export type ExpertNote = {
+  who: string;
+  source: string;
+  take: string;
+  verdict: 'recommends' | 'mixed' | 'pending';
+  url?: string;
+};
+
+export type Video = {
+  platform: 'TikTok' | 'YouTube' | 'Instagram';
+  videoId?: string; // YouTube 11-char id or TikTok numeric id
+  title: string;
+  creator: string;
+  url: string;
+  type: 'review' | 'howto';
+  sponsored: boolean | null; // null = couldn't check
+};
+
+export type Product = {
+  id: string;
+  brand: string;
+  name: string;
+  size?: string;
+  category: string; // subcategory, e.g. "Moisturizer"
+  texture: string;
+  fragrance: boolean;
+  essentialOils?: boolean;
+  skinTypes: string[];
+  actives?: string[]; // canonical ingredient names, used for dupes
+  keyIngredients: KeyIngredient[];
+  shadeMax: number | null;
+  whiteCast: boolean;
+  imageUrl: string | null;
+  tint?: string;
+  love: string;
+  complaint: string;
+  expertRating: number | null; // 0–10, null = no numeric expert rating yet
+  expertTake: string;
+  ratingClean: number; // 0–5, sponsored/free removed (when we can)
+  ratingAll: number; // 0–5, everything
+  reviewCount: number;
+  siteCount: number;
+  ratingSource?: string; // where the rating comes from, e.g. "Amazon"
+  ratingUrl?: string;
+  howTo: string[];
+  prices: Price[];
+  reviews: Review[];
+  experts: ExpertNote[];
+  videos: Video[];
+  isSample: boolean;
+};
+
+export type Profile = {
+  displayName: string;
+  skin: string;
+  midday: string;
+  shade: number;
+  undertone: string;
+  scents: string[];
+  avoid: string[];
+  budget: string;
+  hideSponsored: boolean;
+  onboarded: boolean;
+};

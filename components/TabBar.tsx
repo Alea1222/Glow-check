@@ -1,0 +1,58 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { HeartIcon, SearchIcon, UserIcon } from './Icons';
+
+const HIDE_ON = ['/', '/login', '/onboarding', '/onboarding/done'];
+
+const TABS = [
+  { href: '/home', label: 'Explore', Icon: SearchIcon, match: ['/home', '/c/', '/p/', '/compare', '/how-we-score'] },
+  { href: '/saved', label: 'Saved', Icon: HeartIcon, match: ['/saved'] },
+  { href: '/profile', label: 'Profile', Icon: UserIcon, match: ['/profile'] },
+];
+
+/** Bottom tab bar on phones, top bar on bigger screens. */
+export function TabBar() {
+  const path = usePathname() ?? '/';
+  if (HIDE_ON.includes(path)) return null;
+  const isOn = (m: string[]) => m.some((x) => path === x || path.startsWith(x));
+
+  return (
+    <>
+      <header className="sticky top-0 z-30 hidden border-b border-line bg-white/95 backdrop-blur md:block">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+          <Link href="/home" className="font-display text-xl font-extrabold tracking-tight text-ink">
+            glow check
+          </Link>
+          <nav aria-label="Main" className="flex gap-1">
+            {TABS.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                aria-current={isOn(t.match) ? 'page' : undefined}
+                className={`flex h-10 items-center gap-2 rounded-md px-3 text-sm font-bold ${isOn(t.match) ? 'bg-ink text-white' : 'text-muted hover:bg-soft'}`}
+              >
+                <t.Icon size={18} />
+                {t.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid h-[72px] grid-cols-3 border-t border-line bg-white pb-2 md:hidden">
+        {TABS.map((t) => (
+          <Link
+            key={t.href}
+            href={t.href}
+            aria-current={isOn(t.match) ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold ${isOn(t.match) ? 'text-ink' : 'text-muted'}`}
+          >
+            <t.Icon />
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}

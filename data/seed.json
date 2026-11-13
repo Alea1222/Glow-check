@@ -1,0 +1,205 @@
+{
+  "_note": "Real products researched on 2026-10-27. Prices change often; re-check before relying on them. Ratings are from ONE named retailer each (see ratingSource/ratingUrl); sponsored reviews have NOT been filtered for these numbers yet. expertRating is null where no numeric expert rating exists.",
+  "products": [
+    {
+      "id": "neutrogena-hydro-boost-water-gel", "brand": "Neutrogena", "name": "Hydro Boost Water Gel", "size": "1.7 oz", "category": "Moisturizer",
+      "texture": "Light gel", "fragrance": true, "essentialOils": false, "skinTypes": ["Normal", "Oily"],
+      "actives": ["hyaluronic acid", "glycerin", "dimethicone"],
+      "keyIngredients": [{"name": "Hyaluronic acid", "does": "Draws in water"}, {"name": "Glycerin", "does": "Attracts moisture"}, {"name": "Dimethicone", "does": "Smooths, locks moisture"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Lightweight and non-greasy; hydrates well and sits nicely under makeup.", "complaint": "Some find the added scent too strong.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 88254, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B00NR1YQHM",
+      "howTo": ["Cleanse your face", "Smooth evenly over face and neck", "Use morning and night"],
+      "prices": [{"store": "Amazon", "price": 18.12, "url": "https://www.amazon.com/dp/B00NR1YQHM"}, {"store": "Walmart", "price": 19.97, "url": "https://www.walmart.com/ip/Neutrogena-Hydro-Boost-Water-Gel-Face-Moisturizer-Lotion-with-Hyaluronic-Acid-1-7-oz/40488263"}],
+      "reviews": [],
+      "experts": [{"who": "Jessie Cheung, MD (board-certified dermatologist)", "source": "Who What Wear", "take": "A great everyday hydrator for normal-to-oily or combination skin that wants light moisture.", "verdict": "recommends", "url": "https://www.whowhatwear.com/beauty/skin/neutrogena-hydro-boost-water-gel-review"}],
+      "videos": [
+        {"platform": "YouTube", "videoId": "GJOHSaNyb4E", "url": "https://www.youtube.com/watch?v=GJOHSaNyb4E", "title": "*NEW* Neutrogena Hydro Boost Water Cream And Water Gel Review", "creator": "Dr Dray", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "u7usUGrgjmY", "url": "https://www.youtube.com/watch?v=u7usUGrgjmY", "title": "How to use Neutrogena Hydro Boost Water Gel", "creator": "Melissa Van Dijk", "type": "howto", "sponsored": false},
+        {"platform": "YouTube", "videoId": "4hPdzGDOJxQ", "url": "https://www.youtube.com/watch?v=4hPdzGDOJxQ", "title": "Neutrogena - Hydro Boost Water Gel (Review)", "creator": "Kaif", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "uZJk_kxaCRI", "url": "https://www.youtube.com/watch?v=uZJk_kxaCRI", "title": "Boosting my morning routine with Neutrogena Hydro Boost Water Gel", "creator": "Julia and Hunter", "type": "howto", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "cerave-pm-facial-moisturizing-lotion", "brand": "CeraVe", "name": "PM Facial Moisturizing Lotion", "size": "3 fl oz", "category": "Moisturizer",
+      "texture": "Light lotion", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Oily", "Combination"],
+      "actives": ["ceramides", "niacinamide", "hyaluronic acid"],
+      "keyIngredients": [{"name": "Ceramides NP, AP, EOP", "does": "Restore skin barrier"}, {"name": "Niacinamide", "does": "Calms skin"}, {"name": "Hyaluronic acid", "does": "Holds moisture"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Not greasy, absorbs quickly and moisturizes well.", "complaint": "A few find it doesn't last long or feels heavy.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 63991, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B00365DABC",
+      "howTo": ["Cleanse at night", "Apply generously to face and neck", "Use every night"],
+      "prices": [{"store": "Amazon", "price": 13.62, "url": "https://www.amazon.com/dp/B00365DABC"}, {"store": "Walmart", "price": 14.97, "url": "https://www.walmart.com/ip/CeraVe-PM-Lotion-Face-Moisturizer-Lotion-for-Night-Use-3-fl-oz/13903360"}, {"store": "Ulta", "price": 19.99, "url": "https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "3_KkUtwEG5g", "url": "https://www.youtube.com/watch?v=3_KkUtwEG5g", "title": "CeraVe PM Facial Moisturizing Lotion Review | Best for Sensitive & Acne-Prone Skin?", "creator": "selfcare tune", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "7ObjAj8VKW8", "url": "https://www.youtube.com/watch?v=7ObjAj8VKW8", "title": "2 months with CeraVe PM: Did it actually work for dry skin?", "creator": "Oluchi Onuigbo", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "Z5vt9-ROJvY", "url": "https://www.youtube.com/watch?v=Z5vt9-ROJvY", "title": "Dermatologist Compares: CeraVe AM vs PM Moisturizing Lotions", "creator": "Dr. Daniel Sugai", "type": "howto", "sponsored": false},
+        {"platform": "YouTube", "videoId": "8bLpN8xPDxQ", "url": "https://www.youtube.com/watch?v=8bLpN8xPDxQ", "title": "How To Use CeraVe PM Facial Moisturizing Lotion", "creator": "CeraVe", "type": "howto", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "la-roche-posay-toleriane-double-repair", "brand": "La Roche-Posay", "name": "Toleriane Double Repair Face Moisturizer", "size": "3.38 oz", "category": "Moisturizer",
+      "texture": "Light cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Sensitive", "Dry", "Combination"],
+      "actives": ["thermal water", "niacinamide", "ceramides"],
+      "keyIngredients": [{"name": "Prebiotic thermal water", "does": "Soothes skin"}, {"name": "Niacinamide", "does": "Calms, evens skin"}, {"name": "Ceramide NP", "does": "Repairs barrier"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Moisturizes well without feeling greasy, and absorbs fast.", "complaint": "Can pill under other products or makeup.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 52522, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B01N9SPQHQ",
+      "howTo": ["Cleanse your face", "Apply to face and neck", "Use morning, night or both"],
+      "prices": [{"store": "Amazon", "price": 24.97, "url": "https://www.amazon.com/dp/B01N9SPQHQ"}, {"store": "Walmart", "price": 24.97, "url": "https://www.walmart.com/ip/La-Roche-Posay-Toleriane-Double-Repair-Moisturizer-3-38-fl-oz/355912434"}, {"store": "Ulta", "price": 25.99, "url": "https://www.ulta.com/p/toleriane-double-repair-face-moisturizer-with-niacinamide-xlsImpprod16011007?sku=2509730"}],
+      "reviews": [],
+      "experts": [{"who": "Corey L. Hartman, MD, FAAD", "source": "Who What Wear", "take": "Calls it the best moisturizer at the drugstore: rich-feeling but oil-free, and helps restore the skin barrier.", "verdict": "recommends", "url": "https://www.whowhatwear.com/dermatologist-recommended-moisturizers"}],
+      "videos": [
+        {"platform": "YouTube", "videoId": "fSeAu1XsDSM", "url": "https://www.youtube.com/watch?v=fSeAu1XsDSM", "title": "La Roche-Posay Toleriane Double Repair Face Moisturizer Review — Watch before you buy!", "creator": "Reviews with Abbie", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "zyDVe4goT2M", "url": "https://www.youtube.com/watch?v=zyDVe4goT2M", "title": "Toleriane Double Repair Review | Great for Sensitive Skin", "creator": "The Coolest Stuff", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "BK4FtRGce_k", "url": "https://www.youtube.com/watch?v=BK4FtRGce_k", "title": "Toleriane Double Repair vs Double Repair Matte", "creator": "Tamuno Abbey", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "jj9ZGX9eN1w", "url": "https://www.youtube.com/watch?v=jj9ZGX9eN1w", "title": "How To Use La Roche Posay Toleriane Double Repair Face Moisturizer", "creator": "SkinZone", "type": "howto", "sponsored": false}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "vanicream-daily-facial-moisturizer", "brand": "Vanicream", "name": "Daily Facial Moisturizer", "size": "3 fl oz", "category": "Moisturizer",
+      "texture": "Lightweight lotion", "fragrance": false, "essentialOils": false, "skinTypes": ["Sensitive"],
+      "actives": ["squalane", "hyaluronic acid", "ceramides"],
+      "keyIngredients": [{"name": "Squalane", "does": "Softens skin"}, {"name": "Hyaluronic acid", "does": "Draws in water"}, {"name": "Ceramides", "does": "Support skin barrier"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Silky, non-greasy, unscented and gentle on sensitive skin.", "complaint": "Some feel it isn't hydrating enough.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 26363, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B08BW46XXK",
+      "howTo": ["Cleanse your face", "Apply a thin layer", "Use day or night as needed"],
+      "prices": [{"store": "Amazon", "price": 13.97, "url": "https://www.amazon.com/dp/B08BW46XXK"}, {"store": "Ulta", "price": 18.99, "url": "https://www.ulta.com/p/daily-facial-moisturizer-with-hyaluronic-acid-ceramides-pimprod2042403?sku=2619671"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "jBze-X9J-nI", "url": "https://www.youtube.com/watch?v=jBze-X9J-nI", "title": "Vanicream daily facial moisturizer review & Vanicream favorites", "creator": "Dr Dray", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "HZM0JebexRU", "url": "https://www.youtube.com/watch?v=HZM0JebexRU", "title": "Vanicream daily facial moisturizer honest review | Researcher Explains", "creator": "Dr. Ashwini Megur", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "0sXFVU43Jd8", "url": "https://www.youtube.com/watch?v=0sXFVU43Jd8", "title": "Vanicream Daily Facial Moisturizer Review | Lightweight Face Moisturizer", "creator": "Shop She's From Texas", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "9tFuTwwjSOo", "url": "https://www.youtube.com/watch?v=9tFuTwwjSOo", "title": "Vanicream Daily Facial Moisturizer Review & How to Use", "creator": "No BS Beauty", "type": "howto", "sponsored": false}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "the-ordinary-nmf-ha", "brand": "The Ordinary", "name": "Natural Moisturizing Factors + HA", "size": "3.3 oz", "category": "Moisturizer",
+      "texture": "Light cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Combination", "Oily"],
+      "actives": ["amino acids", "hyaluronic acid", "urea"],
+      "keyIngredients": [{"name": "Amino acids", "does": "Hydrate surface"}, {"name": "Hyaluronic acid", "does": "Draws in water"}, {"name": "Urea", "does": "Softens, hydrates"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Lightweight, non-greasy hydration at a low price.", "complaint": "Some find it drying or not moisturizing enough; others find it thick.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 2236, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/natural-moisturizing-factors-hyaluronic-acid-daily-moisturizer-pimprod2007113?sku=2551163",
+      "howTo": ["Apply serums first", "Smooth all over your face", "Use as needed"],
+      "prices": [{"store": "Sephora", "price": 12.50, "url": "https://www.sephora.com/product/the-ordinary-deciem-natural-moisturizing-factors-ha-P427414"}, {"store": "Ulta", "price": 12.50, "url": "https://www.ulta.com/p/natural-moisturizing-factors-hyaluronic-acid-daily-moisturizer-pimprod2007113?sku=2551163"}, {"store": "Amazon", "price": 12.50, "url": "https://www.amazon.com/dp/B07N74F8NP"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "6gQDmFkMBfE", "url": "https://www.youtube.com/watch?v=6gQDmFkMBfE", "title": "How to use The Ordinary Natural Moisturizing Factors + HA | Honest Review", "creator": "Oluchi Onuigbo", "type": "howto", "sponsored": false},
+        {"platform": "YouTube", "videoId": "GSbsMCKm8SU", "url": "https://www.youtube.com/watch?v=GSbsMCKm8SU", "title": "The Best Inexpensive Moisturizer? — The Ordinary NMF + HA Review", "creator": "Roxanne Latulippe", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "V8siuw_NFDw", "url": "https://www.youtube.com/watch?v=V8siuw_NFDw", "title": "Seriously Ordinary?! The Ordinary NMF + HA (Specialist Reviews)", "creator": "Zulayla", "type": "review", "sponsored": false}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "first-aid-beauty-ultra-repair-cream", "brand": "First Aid Beauty", "name": "Ultra Repair Cream Intense Hydration", "size": "6 oz", "category": "Moisturizer",
+      "texture": "Rich cream", "fragrance": false, "essentialOils": true, "skinTypes": ["Normal", "Dry", "Combination"],
+      "actives": ["colloidal oatmeal", "shea butter", "ceramides"],
+      "keyIngredients": [{"name": "Colloidal oatmeal 0.5%", "does": "Relieves itch, irritation"}, {"name": "Shea butter", "does": "Deeply moisturizes"}, {"name": "Ceramide NP", "does": "Supports skin barrier"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Very moisturizing; goes on smoothly and soaks in without greasiness.", "complaint": "Some dislike the smell (it has eucalyptus oil) or find it heavy.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.5, "ratingAll": 4.5, "reviewCount": 5672, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/ultra-repair-cream-intense-hydration-moisturizer-xlsImpprod13491031?sku=2295764",
+      "howTo": ["Cleanse your skin", "Apply to face or body", "Use at least twice a day"],
+      "prices": [{"store": "Sephora", "price": 42.00, "url": "https://www.sephora.com/product/ultra-repair-cream-intense-hydration-P248407?skuId=2940161"}, {"store": "Ulta", "price": 42.00, "url": "https://www.ulta.com/p/ultra-repair-cream-intense-hydration-moisturizer-xlsImpprod13491031?sku=2295764"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "HteBpGsUt70", "url": "https://www.youtube.com/watch?v=HteBpGsUt70", "title": "First Aid Beauty Ultra Repair Cream REVIEW and DEMO!", "creator": "Shundara", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "76t8ecChL6M", "url": "https://www.youtube.com/watch?v=76t8ecChL6M", "title": "First Aid Beauty Ultra Repair Cream Review", "creator": "Nadia Vega", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "wBY61pT4mHQ", "url": "https://www.youtube.com/watch?v=wBY61pT4mHQ", "title": "How to Use FAB Ultra Repair Cream", "creator": "First Aid Beauty", "type": "howto", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "clinique-dramatically-different-moisturizing-gel", "brand": "Clinique", "name": "Dramatically Different Moisturizing Gel", "size": "4.2 oz", "category": "Moisturizer",
+      "texture": "Light gel", "fragrance": false, "essentialOils": false, "skinTypes": ["Oily", "Combination"],
+      "actives": ["sunflower seedcake", "barley extract", "hyaluronic acid"],
+      "keyIngredients": [{"name": "Sunflower seedcake", "does": "Strengthens barrier"}, {"name": "Barley extract", "does": "Balances moisture"}, {"name": "Hyaluronic acid", "does": "Attracts moisture"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Goes on smoothly, absorbs fast and isn't greasy; good under makeup.", "complaint": "Hydration doesn't last long for some.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 4365, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/dramatically-differentmoisturizing-gel-face-xlsImpprod10791745?sku=2153924",
+      "howTo": ["Cleanse your face", "Smooth over face and throat", "Use twice a day"],
+      "prices": [{"store": "Ulta", "price": 34.00, "url": "https://www.ulta.com/p/dramatically-differentmoisturizing-gel-face-xlsImpprod10791745?sku=2153924"}, {"store": "Amazon", "price": 34.00, "url": "https://www.amazon.com/dp/B003JRI3OG"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "l4kGCw8-3Ts", "url": "https://www.youtube.com/watch?v=l4kGCw8-3Ts", "title": "Review of Clinique Dramatically Different Moisturizing Gel For Oily Skin", "creator": "Family Hughs Reviews", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "FTNR2r_6b3U", "url": "https://www.youtube.com/watch?v=FTNR2r_6b3U", "title": "Clinique Dramatically Different Gel vs Jelly Review", "creator": "BERyNICE", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "O-77XN4V59Y", "url": "https://www.youtube.com/watch?v=O-77XN4V59Y", "title": "Clinique Dramatically Different Moisturizing Gel Review, Swatch and How to Use", "creator": "No BS Beauty", "type": "howto", "sponsored": false}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "kiehls-ultra-facial-cream", "brand": "Kiehl's", "name": "Ultra Facial Cream", "size": "1.7 oz", "category": "Moisturizer",
+      "texture": "Silky cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Combination", "Oily"],
+      "actives": ["squalane", "glacial glycoprotein", "ceramides"],
+      "keyIngredients": [{"name": "Squalane", "does": "Replenishes barrier"}, {"name": "Glacial glycoprotein", "does": "Hydrates"}, {"name": "Pro-ceramide", "does": "Strengthens barrier"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Absorbs quickly and keeps skin moisturized all day.", "complaint": "Pricey for the size.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 7208, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/ultra-facial-cream-with-squalane-pimprod2002804?sku=2540233",
+      "howTo": ["Cleanse and tone", "Apply a dime-sized amount", "Use morning and night"],
+      "prices": [{"store": "Amazon", "price": 29.25, "url": "https://www.amazon.com/dp/B004JVSGWU"}, {"store": "Sephora", "price": 39.00, "url": "https://www.sephora.com/product/ultra-facial-cream-P421996"}, {"store": "Ulta", "price": 39.00, "url": "https://www.ulta.com/p/ultra-facial-cream-with-squalane-pimprod2002804?sku=2540233"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "P1GtAJMBPYs", "url": "https://www.youtube.com/watch?v=P1GtAJMBPYs", "title": "Kiehl's Ultra Facial Cream: Worth the Hype? Honest Review + Tutorial", "creator": "Katie Hoke", "type": "howto", "sponsored": false},
+        {"platform": "YouTube", "videoId": "xZsPbCR3plA", "url": "https://www.youtube.com/watch?v=xZsPbCR3plA", "title": "Product Review & Demo: Kiehl's Ultra Facial Cream", "creator": "Cristina Maria", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "mBTcAPrJRHk", "url": "https://www.youtube.com/watch?v=mBTcAPrJRHk", "title": "Kiehl's Ultra Facial Cream aka YOU NEED THIS!", "creator": "Rahma", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "Azr3EbLkoTk", "url": "https://www.youtube.com/watch?v=Azr3EbLkoTk", "title": "Kiehl's Ultra Facial Cream Review (Researcher / Scientist Explains)", "creator": "Dr. Ashwini Megur", "type": "review", "sponsored": false}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "drunk-elephant-protini-polypeptide-cream", "brand": "Drunk Elephant", "name": "Protini Polypeptide Cream", "size": "1.69 oz", "category": "Moisturizer",
+      "texture": "Lightweight cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Combination", "Oily"],
+      "actives": ["peptides", "pygmy waterlily", "amino acids"],
+      "keyIngredients": [{"name": "Signal peptides", "does": "Plump, firm skin"}, {"name": "Pygmy waterlily", "does": "Soothes, antioxidant"}, {"name": "Amino acids", "does": "Support hydration"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Soft, lightweight and non-greasy; keeps skin hydrated.", "complaint": "Many feel it's not worth the price; some report breakouts.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 8651, "siteCount": 1, "ratingSource": "Sephora", "ratingUrl": "https://www.sephora.com/product/protini-tm-polypeptide-cream-P427421",
+      "howTo": ["Cleanse and dry your skin", "Apply morning and night", "Can be mixed with other serums"],
+      "prices": [{"store": "Amazon", "price": 53.70, "url": "https://www.amazon.com/dp/B07934S6WK"}, {"store": "Sephora", "price": 72.00, "url": "https://www.sephora.com/product/protini-tm-polypeptide-cream-P427421"}, {"store": "Ulta", "price": 72.00, "url": "https://www.ulta.com/p/protini-polypeptide-firming-moisturizer-pimprod2028061?sku=2588434"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "EdNj-sNLG0Q", "url": "https://www.youtube.com/watch?v=EdNj-sNLG0Q", "title": "Drunk Elephant Protini Polypeptide Cream Review", "creator": "AlexyaTV", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "RvPGjJliYV4", "url": "https://www.youtube.com/watch?v=RvPGjJliYV4", "title": "Drunk Elephant Protini Polypeptide Cream Review — Worth It?", "creator": "Roxanne Latulippe", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "vY_dmj_osXA", "url": "https://www.youtube.com/watch?v=vY_dmj_osXA", "title": "Drunk Elephant Protini Polypeptide Cream [Full Review]", "creator": "Keeping Up With The Queen", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "Nzmz-xJfkFs", "url": "https://www.youtube.com/watch?v=Nzmz-xJfkFs", "title": "How to Use Drunk Elephant's Protini Polypeptide Cream", "creator": "Drunk Elephant Skincare", "type": "howto", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "tatcha-the-water-cream", "brand": "Tatcha", "name": "The Water Cream", "size": "1.7 oz", "category": "Moisturizer",
+      "texture": "Light gel-cream", "fragrance": true, "essentialOils": false, "skinTypes": ["Normal", "Oily", "Combination"],
+      "actives": ["fermented rice and green tea", "wild rose", "heart leaf"],
+      "keyIngredients": [{"name": "Hadasei-3 ferment", "does": "Hydrates skin"}, {"name": "Wild rose", "does": "Refines look of pores"}, {"name": "Heart leaf", "does": "Soothes redness"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Silky, lightweight and non-greasy, with a dewy glow.", "complaint": "Some report breakouts.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 4986, "siteCount": 1, "ratingSource": "Sephora", "ratingUrl": "https://www.sephora.com/product/the-water-cream-P418218",
+      "howTo": ["Scoop a pearl-sized amount", "Massage onto face and neck in upward strokes", "Use morning and night"],
+      "prices": [{"store": "Sephora", "price": 74.00, "url": "https://www.sephora.com/product/the-water-cream-P418218"}, {"store": "Amazon", "price": 74.00, "url": "https://www.amazon.com/dp/B072NNC2LR"}],
+      "reviews": [], "experts": [],
+      "videos": [
+        {"platform": "YouTube", "videoId": "6jQ3B7RpGR0", "url": "https://www.youtube.com/watch?v=6jQ3B7RpGR0", "title": "Tatcha Water Cream Review — is it worth it?", "creator": "Trevor Ritchie", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "H-Jx217Tgus", "url": "https://www.youtube.com/watch?v=H-Jx217Tgus", "title": "I tried Tatcha The Water Cream! Review", "creator": "Shundara", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "AGLHmTfwH-A", "url": "https://www.youtube.com/watch?v=AGLHmTfwH-A", "title": "Tatcha The Water Cream Review: Worth the Hype?", "creator": "Beautyistic", "type": "review", "sponsored": false},
+        {"platform": "YouTube", "videoId": "Q7dT5m0SYWg", "url": "https://www.youtube.com/watch?v=Q7dT5m0SYWg", "title": "The Water Cream: How to Use", "creator": "Tatcha", "type": "howto", "sponsored": true},
+        {"platform": "YouTube", "videoId": "fG1zeX2ta-E", "url": "https://www.youtube.com/watch?v=fG1zeX2ta-E", "title": "How to use Tatcha The Water Cream", "creator": "Cosmetify", "type": "howto", "sponsored": null}
+      ],
+      "isSample": false
+    }
+  ]
+}
