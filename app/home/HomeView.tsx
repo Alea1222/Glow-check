@@ -70,6 +70,24 @@ export function HomeView({ products }: { products: Product[] }) {
             />
           </label>
         </form>
+        {/* categories: one tap from the top, jumps to the full index below */}
+        <div role="tablist" aria-label="Categories" className="no-scrollbar -mx-5 mt-8 flex gap-6 overflow-x-auto border-b border-line px-5 md:mx-0 md:gap-10 md:px-0">
+          {Object.keys(CATEGORY_TREE).map((g) => (
+            <button
+              key={g}
+              type="button"
+              role="tab"
+              aria-selected={g === group}
+              onClick={() => {
+                setGroup(g);
+                document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className={`-mb-px shrink-0 border-b-2 pb-3 font-display text-[22px] font-bold tracking-[-0.02em] md:text-[26px] ${g === group ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
       </section>
 
       {/* top matches: one large lead product, the rest staggered beside it */}
@@ -154,22 +172,8 @@ export function HomeView({ products }: { products: Product[] }) {
       )}
 
       {/* categories: a typographic index */}
-      <section className="border-t border-line px-5 py-12 md:px-10">
-        <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Shop by category</h2>
-        <div role="tablist" className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-          {Object.keys(CATEGORY_TREE).map((g) => (
-            <button
-              key={g}
-              type="button"
-              role="tab"
-              aria-selected={g === group}
-              onClick={() => setGroup(g)}
-              className={`font-display text-[36px] font-extrabold leading-none tracking-[-0.03em] md:text-[56px] ${g === group ? 'text-ink' : 'text-muted hover:text-ink'}`}
-            >
-              {g}
-            </button>
-          ))}
-        </div>
+      <section id="shop" className="scroll-mt-6 border-t border-line px-5 py-12 md:px-10">
+        <h2 className="font-display text-[36px] font-extrabold leading-none tracking-[-0.03em] md:text-[56px]">{group}</h2>
         <ul className="mt-8 grid border-t-2 border-ink md:grid-cols-2 md:gap-x-12">
           {CATEGORY_TREE[group].subs.map((c) => (
             <li key={c} className="border-b border-line">

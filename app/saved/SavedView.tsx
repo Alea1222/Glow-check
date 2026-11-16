@@ -105,7 +105,7 @@ export function SavedView({ products }: { products: Product[] }) {
           )}
 
           {/* routines: a timeline, not a panel */}
-          {hasRoutine && (
+          {hasRoutine && status === 'using' && (
             <section aria-label="Routines" className="grid grid-cols-2 gap-8 border-y-2 border-ink py-8">
               {(['morning', 'evening'] as const).map((r) => (
                 <div key={r} className="flex min-w-0 flex-col gap-4">
