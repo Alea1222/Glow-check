@@ -8,7 +8,7 @@ const HIDE_ON = ['/', '/login', '/onboarding', '/onboarding/done'];
 
 const TABS = [
   { href: '/home', label: 'Explore', Icon: SearchIcon, match: ['/home', '/c/', '/p/', '/compare', '/how-we-score'] },
-  { href: '/saved', label: 'Saved', Icon: HeartIcon, match: ['/saved'] },
+  { href: '/saved', label: 'Shelf', Icon: HeartIcon, match: ['/saved'] },
   { href: '/profile', label: 'Profile', Icon: UserIcon, match: ['/profile'] },
 ];
 
@@ -22,16 +22,16 @@ export function TabBar() {
     <>
       <header className="sticky top-0 z-30 hidden border-b border-line bg-white/95 backdrop-blur md:block">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <Link href="/home" className="font-display text-xl font-extrabold tracking-tight text-ink">
+          <Link href="/home" className="font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">
             glow check
           </Link>
-          <nav aria-label="Main" className="flex gap-1">
+          <nav aria-label="Main" className="flex gap-8">
             {TABS.map((t) => (
               <Link
                 key={t.href}
                 href={t.href}
                 aria-current={isOn(t.match) ? 'page' : undefined}
-                className={`flex h-10 items-center gap-2 rounded-md px-3 text-sm font-bold ${isOn(t.match) ? 'bg-ink text-white' : 'text-muted hover:bg-soft'}`}
+                className={`flex h-10 items-center gap-2 border-b-2 text-sm font-semibold ${isOn(t.match) ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
               >
                 <t.Icon size={18} />
                 {t.label}

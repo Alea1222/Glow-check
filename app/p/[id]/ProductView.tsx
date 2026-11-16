@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
 import { Reasons, Thumb, TrustMark, ytThumb } from '@/components/ProductBits';
 import { BackIcon, ChevronIcon, HeartIcon, PlayIcon } from '@/components/Icons';
+import { ShelfPicker } from '@/components/ShelfPicker';
 import { dupesFor, glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
 
@@ -107,6 +108,8 @@ export function ProductView({ product: p, sameCategory }: { product: Product; sa
 
         {/* right: video first */}
         <div className="flex min-w-0 flex-col">
+          <ShelfPicker productId={p.id} />
+
           <section id="videos" aria-label="Videos" className="scroll-mt-16 bg-night text-white md:rounded-md">
             <div className="flex items-baseline justify-between px-4 pb-2.5 pt-3.5">
               <h2 className="h2">Videos</h2>

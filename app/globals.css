@@ -5,42 +5,42 @@
 html,
 body {
   background: #ffffff;
-  color: #1a1a1a;
+  color: #111111;
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex h-12 items-center justify-center rounded-md bg-ink px-5 text-base font-bold text-white hover:bg-black disabled:cursor-default disabled:bg-line disabled:text-muted;
+    @apply inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-base font-bold text-white hover:bg-black disabled:cursor-default disabled:bg-line disabled:text-muted;
   }
   .btn-secondary {
-    @apply inline-flex h-11 items-center justify-center rounded-md border border-ink bg-white px-4 text-sm font-bold text-ink hover:bg-soft;
+    @apply inline-flex h-11 items-center justify-center rounded-full border border-ink bg-white px-5 text-sm font-bold text-ink hover:bg-soft;
   }
   .chip {
-    @apply inline-flex h-9 shrink-0 items-center rounded border border-[#DADADA] bg-white px-3 text-[13px] font-semibold text-ink;
+    @apply inline-flex h-9 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-[13px] font-semibold text-ink;
   }
   .chip-on {
-    @apply inline-flex h-9 shrink-0 items-center rounded border border-ink bg-ink px-3 text-[13px] font-semibold text-white;
+    @apply inline-flex h-9 shrink-0 items-center rounded-full border border-ink bg-ink px-3.5 text-[13px] font-semibold text-white;
   }
   .card {
     @apply rounded-md border border-line bg-white;
   }
   .eyebrow {
-    @apply text-sm text-muted;
+    @apply text-xs font-bold uppercase tracking-[0.12em] text-muted;
   }
   .h1 {
     font-family: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
-    @apply text-[32px] font-extrabold leading-[1.02] tracking-tight;
+    @apply text-[34px] font-extrabold leading-[1.02] tracking-[-0.03em];
   }
   .h2 {
     font-family: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
-    @apply text-[22px] font-extrabold;
+    @apply text-[24px] font-bold leading-tight tracking-[-0.02em];
   }
   .stat {
-    @apply rounded-lg px-3 py-2.5;
+    @apply rounded-md px-3 py-2.5;
   }
   .stat-num {
     font-family: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
-    @apply text-2xl font-extrabold;
+    @apply text-2xl font-bold tracking-[-0.02em];
   }
 }
 

@@ -78,4 +78,8 @@ export type Profile = {
   budget: string;
   hideSponsored: boolean;
   onboarded: boolean;
+  // Optional answers. Missing or empty means "skipped" and changes nothing.
+  concerns?: string[];
+  climate?: string;
+  finishes?: string[];
 };

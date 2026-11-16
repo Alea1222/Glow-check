@@ -20,6 +20,9 @@ export default function ProfilePage() {
     { label: 'Scents', value: list(profile.scents), key: 'scents' },
     { label: 'Avoid', value: list(profile.avoid), key: 'avoid' },
     { label: 'Budget', value: profile.budget, key: 'budget' },
+    { label: 'Concerns', value: profile.concerns?.length ? profile.concerns.join(', ') : 'Not set', key: 'concerns' },
+    { label: 'Climate', value: profile.climate || 'Not set', key: 'climate' },
+    { label: 'Finish', value: profile.finishes?.length ? profile.finishes.join(', ') : 'Not set', key: 'finishes' },
   ];
   const name = profile.displayName.trim();
 

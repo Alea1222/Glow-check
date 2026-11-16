@@ -2,6 +2,7 @@
 // This is the single source of truth: the "How we score" page explains
 // exactly these numbers, so change both together.
 
+import { CLIMATE_POINTS, CONCERN_POINTS, FINISH_POINTS, concernReason, textureFinish } from './concerns';
 import { BUDGET_CAP, SHADES } from './constants';
 import type { Product, Profile } from './types';
 
@@ -45,15 +46,19 @@ export function glowScore(p: Product, all: Product[]): ScoreParts {
   return { score, expertPct, userPct, pricePct, expertPending: false };
 }
 
-export type Reason = { text: string; good: boolean };
+// Each reason moves the personal match. Most reasons use the default: +6 for a
+// good one, -13 for a warning. Optional answers set their own amount in `points`
+// (see lib/concerns.ts), so the size of each change is always visible.
+export type Reason = { text: string; good: boolean; points?: number };
 
 export type Match = { match: number; reasons: Reason[]; firstWarning: string | null };
 
 /** Personal match. Only uses the private profile; never changes the public score. */
 export function matchFor(p: Product, me: Profile): Match {
   const reasons: Reason[] = [];
-  const good = (text: string) => reasons.push({ text, good: true });
-  const warn = (text: string) => reasons.push({ text, good: false });
+  // Points are only stored for the optional answers. Other reasons use the default (+6 / -13).
+  const good = (text: string, points?: number) => reasons.push({ text, good: true, ...(points === undefined ? {} : { points }) });
+  const warn = (text: string, points?: number) => reasons.push({ text, good: false, ...(points === undefined ? {} : { points }) });
   const price = lowestPrice(p).price;
   const cap = BUDGET_CAP[me.budget] ?? Number.POSITIVE_INFINITY;
   const noFragrance = me.avoid.includes('Fragrance') || me.scents.includes('Unscented');
@@ -84,9 +89,27 @@ export function matchFor(p: Product, me: Profile): Match {
   if (price <= cap) good(`Within your ${me.budget} budget`);
   else warn(`$${(price - cap).toFixed(2)} over your budget`);
 
-  const g = reasons.filter((r) => r.good).length;
-  const w = reasons.length - g;
-  const match = Math.max(20, Math.min(98, 64 + g * 6 - w * 13));
+  // Optional answers. Each one only adds a reason when it was answered, so a
+  // skipped question leaves the match exactly as it was.
+  const concernText = concernReason(p, me.concerns ?? []);
+  if (concernText) good(concernText, CONCERN_POINTS);
+
+  const finish = textureFinish(p.texture);
+  if (finish) {
+    // Explicit finish preference: the strongest optional signal.
+    const prefs = me.finishes ?? [];
+    if (prefs.length > 0) {
+      if (prefs.includes(finish)) good(`Matches a finish you chose (${finish.toLowerCase()})`, FINISH_POINTS);
+      else warn(`Not one of your chosen finishes (${finish.toLowerCase()})`, -FINISH_POINTS);
+    }
+    // Climate: a small nudge in one direction only. Never a penalty.
+    if (me.climate === 'Humid' && finish === 'Light') good('Some people in humid weather like light finishes', CLIMATE_POINTS);
+    if ((me.climate === 'Dry' || me.climate === 'Cold') && finish === 'Rich') good(`Some people in ${me.climate.toLowerCase()} weather like richer finishes`, CLIMATE_POINTS);
+  }
+
+  // Sum of all reason points, then clamp to 20–98.
+  const total = reasons.reduce((sum, r) => sum + (r.points ?? (r.good ? 6 : -13)), 0);
+  const match = Math.max(20, Math.min(98, 64 + total));
   reasons.sort((a, b) => Number(a.good) - Number(b.good)); // warnings first
   return { match, reasons, firstWarning: reasons.find((r) => !r.good)?.text ?? null };
 }

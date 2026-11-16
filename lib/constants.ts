@@ -1,3 +1,4 @@
+import { CONCERNS, FINISHES } from './concerns';
 import type { Profile } from './types';
 
 export const SHADES: { hex: string; label: string }[] = [
@@ -64,13 +65,18 @@ export const DEFAULT_PROFILE: Profile = {
   budget: '$15–30',
   hideSponsored: true,
   onboarded: false,
+  concerns: [],
+  climate: '',
+  finishes: [],
 };
 
 // Quiz definition — the order here is the order of the onboarding steps.
-export type QuizStep =
-  | { key: 'skin' | 'midday' | 'budget'; kind: 'single'; title: string; sub: string; options: [string, string][] }
-  | { key: 'scents' | 'avoid'; kind: 'multi'; title: string; sub: string; options: string[] }
-  | { key: 'shade'; kind: 'shade'; title: string; sub: string };
+// Steps marked `optional` can be skipped.
+export type QuizStep = { optional?: boolean } & (
+  | { key: 'skin' | 'midday' | 'budget' | 'climate'; kind: 'single'; title: string; sub: string; options: [string, string][] }
+  | { key: 'scents' | 'avoid' | 'concerns' | 'finishes'; kind: 'multi'; title: string; sub: string; options: string[] }
+  | { key: 'shade'; kind: 'shade'; title: string; sub: string }
+);
 
 export const QUIZ: QuizStep[] = [
   {
@@ -87,6 +93,18 @@ export const QUIZ: QuizStep[] = [
   {
     key: 'budget', kind: 'single', title: 'What’s your budget per product?', sub: 'We’ll flag anything over it, but still show it.',
     options: [['Under $15', 'Drugstore picks'], ['$15–30', 'Mid-range'], ['$30–60', 'Premium'], ['Any', 'Show me everything']],
+  },
+  {
+    key: 'concerns', kind: 'multi', optional: true, title: 'Any skin concerns?', sub: 'Optional. We’ll note products with ingredients sometimes used for these. That’s general guidance, not a promise that a product will work for you.',
+    options: [...CONCERNS],
+  },
+  {
+    key: 'climate', kind: 'single', optional: true, title: 'What’s your climate like?', sub: 'Optional. This has only a small effect on matches.',
+    options: [['Humid', 'Warm and muggy most of the year'], ['Dry', 'Low humidity, or heated and air-conditioned rooms'], ['Cold', 'Long, cold or windy winters'], ['Mixed', 'Changes a lot with the seasons']],
+  },
+  {
+    key: 'finishes', kind: 'multi', optional: true, title: 'Which finish do you like?', sub: 'Optional. Your choices here affect matches the most.',
+    options: [...FINISHES],
   },
 ];
 

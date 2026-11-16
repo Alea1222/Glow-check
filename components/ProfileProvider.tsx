@@ -10,6 +10,7 @@ import type { User } from '@supabase/supabase-js';
 import { DEFAULT_PROFILE } from '@/lib/constants';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import type { Profile } from '@/lib/types';
+import { sanitizeShelf, type Shelf, type ShelfEntry } from '@/lib/shelf';
 
 type Ctx = {
   ready: boolean;
@@ -18,6 +19,8 @@ type Ctx = {
   updateProfile: (patch: Partial<Profile>) => void;
   saved: string[];
   toggleSaved: (id: string) => void;
+  shelf: Shelf;
+  setShelfEntry: (id: string, entry: ShelfEntry) => void;
   compare: string[];
   toggleCompare: (id: string) => void;
   clearCompare: () => void;
@@ -28,19 +31,21 @@ type Ctx = {
 const ProfileContext = createContext<Ctx | null>(null);
 const LS_KEY = 'glowcheck:v1';
 
-type Local = { profile: Profile; saved: string[]; compare: string[] };
+// Shelf details are kept in this browser only for now (not synced to Supabase yet).
+type Local = { profile: Profile; saved: string[]; compare: string[]; shelf: Shelf };
 
 function readLocal(): Local {
   try {
     const raw = window.localStorage.getItem(LS_KEY);
     if (raw) {
       const v = JSON.parse(raw);
-      return { profile: { ...DEFAULT_PROFILE, ...v.profile }, saved: v.saved ?? [], compare: v.compare ?? [] };
+      const saved: string[] = v.saved ?? [];
+      return { profile: { ...DEFAULT_PROFILE, ...v.profile }, saved, compare: v.compare ?? [], shelf: sanitizeShelf(v.shelf, saved) };
     }
   } catch {
     /* storage blocked — fall through */
   }
-  return { profile: DEFAULT_PROFILE, saved: [], compare: [] };
+  return { profile: DEFAULT_PROFILE, saved: [], compare: [], shelf: {} };
 }
 
 function writeLocal(v: Local) {
@@ -87,6 +92,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const [saved, setSaved] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
+  const [shelf, setShelf] = useState<Shelf>({});
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 1. load from this browser
@@ -95,13 +101,14 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     setProfile(l.profile);
     setSaved(l.saved);
     setCompare(l.compare);
+    setShelf(l.shelf);
     setReady(true);
   }, []);
 
   // 2. keep the browser copy up to date
   useEffect(() => {
-    if (ready) writeLocal({ profile, saved, compare });
-  }, [ready, profile, saved, compare]);
+    if (ready) writeLocal({ profile, saved, compare, shelf });
+  }, [ready, profile, saved, compare, shelf]);
 
   // 3. when logged in, sync with Supabase
   const loadRemote = useCallback(
@@ -110,7 +117,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       const local = readLocal();
       const { data: row } = await supabase.from('profiles').select('*').eq('id', u.id).maybeSingle();
       if (row) {
-        setProfile(fromRow(row));
+        // Keep the optional answers stored in this browser: the database doesn't have them yet.
+        setProfile({ ...local.profile, ...fromRow(row) });
       } else {
         // first login: keep what they filled in before signing up
         await supabase.from('profiles').upsert(toRow(u.id, local.profile));
@@ -121,6 +129,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       const missing = merged.filter((id) => !remote.includes(id));
       if (missing.length) await supabase.from('saved_products').upsert(missing.map((product_id) => ({ user_id: u.id, product_id })));
       setSaved(merged);
+      setShelf((prev) => sanitizeShelf(prev, merged));
     },
     [supabase],
   );
@@ -165,9 +174,19 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         }
         return has ? prev.filter((x) => x !== id) : [...prev, id];
       });
+      // Removing a product from the shelf also clears its status and routine.
+      setShelf((prev) => {
+        if (!(id in prev) || !saved.includes(id)) return prev;
+        const { [id]: _removed, ...rest } = prev;
+        return rest;
+      });
     },
-    [supabase, user],
+    [supabase, user, saved],
   );
+
+  const setShelfEntry = useCallback((id: string, entry: ShelfEntry) => {
+    setShelf((prev) => ({ ...prev, [id]: entry }));
+  }, []);
 
   const toggleCompare = useCallback((id: string) => {
     setCompare((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 3 ? prev : [...prev, id]));
@@ -181,6 +200,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       updateProfile,
       saved,
       toggleSaved,
+      shelf,
+      setShelfEntry,
       compare,
       toggleCompare,
       clearCompare: () => setCompare([]),
@@ -192,9 +213,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         setProfile(DEFAULT_PROFILE);
         setSaved([]);
         setCompare([]);
+        setShelf({});
       },
     }),
-    [ready, user, profile, updateProfile, saved, toggleSaved, compare, toggleCompare, supabase],
+    [ready, user, profile, updateProfile, saved, toggleSaved, shelf, setShelfEntry, compare, toggleCompare, supabase],
   );
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
