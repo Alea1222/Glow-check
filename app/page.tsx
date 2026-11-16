@@ -7,9 +7,9 @@ import { useProfile } from '@/components/ProfileProvider';
 import { ShieldIcon } from '@/components/Icons';
 
 const SLIDES = [
-  { title: 'Every review in one place', text: 'We pull reviews from stores, Reddit, TikTok and YouTube so you don’t have to search all over the internet.', tint: '#FBE9F0' },
-  { title: 'No ads. No paid rankings.', text: 'We remove sponsored and free-product reviews, and brands can’t pay to rank higher.', tint: '#E8F4EC' },
-  { title: 'Made for your skin', text: 'Tell us your skin type, shade and must-avoids. Every product shows how well it matches you.', tint: '#E3DDF3' },
+  { title: 'Every review in one place', text: 'We pull reviews from stores, Reddit, TikTok and YouTube so you don’t have to search all over the internet.', tint: '#F3F3F1' },
+  { title: 'No ads. No paid rankings.', text: 'We remove sponsored and free-product reviews, and brands can’t pay to rank higher.', tint: '#F3F3F1' },
+  { title: 'Made for your skin', text: 'Tell us your skin type, shade and must-avoids. Every product shows how well it matches you.', tint: '#F3F3F1' },
 ];
 
 export default function Welcome() {
@@ -31,7 +31,7 @@ export default function Welcome() {
         </Link>
       </div>
       <div className="flex min-h-[280px] flex-1 items-center justify-center rounded-md" style={{ background: s.tint }}>
-        <ShieldIcon size={110} className="text-brand-dark" />
+        <ShieldIcon size={72} className="text-ink" />
       </div>
       <div className="flex flex-col gap-2">
         <h1 className="h1">{s.title}</h1>

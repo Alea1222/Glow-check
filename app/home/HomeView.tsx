@@ -48,81 +48,102 @@ export function HomeView({ products }: { products: Product[] }) {
   }
 
   const name = profile.displayName.trim();
+  const [lead, ...rest] = top;
 
   return (
     <div className="flex flex-col">
-      <div className="px-4 pt-5">
-        <p className="text-[15px] text-muted">Hi {name || 'there'}</p>
-        <h1 className="h1 mt-0.5">What are you shopping for?</h1>
-        <form onSubmit={search} role="search" className="mt-4">
-          <label className="flex h-[50px] items-center gap-2.5 rounded-md border border-[#DADADA] px-3.5 text-muted">
+      {/* masthead: the question leads, search is a single underline */}
+      <section className="px-5 pt-10 md:px-10 md:pt-16">
+        <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-muted">Hi {name || 'there'}</p>
+        <h1 className="mt-4 font-display text-[54px] font-extrabold leading-[0.9] tracking-[-0.045em] md:text-[128px]">
+          What are you shopping for?
+        </h1>
+        <form onSubmit={search} role="search" className="mt-8 max-w-xl">
+          <label className="flex h-14 items-center gap-3 border-b-2 border-ink text-muted">
             <SearchIcon />
             <span className="sr-only">Search a product, brand or category</span>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a product, brand or category"
-              className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none"
+              className="min-w-0 flex-1 bg-transparent text-lg text-ink outline-none placeholder:text-muted"
             />
           </label>
         </form>
-      </div>
-
-      {/* top matches */}
-      <section className="py-6 pl-4">
-        <div className="mb-3 flex items-baseline justify-between pr-4">
-          <h2 className="h2">Top matches for you</h2>
-          <Link href={profile.onboarded ? '/c/moisturizer' : '/onboarding'} className="text-sm font-semibold">
-            {profile.onboarded ? 'See all' : 'Take the quiz'}
-          </Link>
-        </div>
-        <div className="no-scrollbar flex gap-3 overflow-x-auto pr-4">
-          {top.map(({ p, m }) => (
-            <Link key={p.id} href={`/p/${p.id}`} className="w-[150px] shrink-0">
-              <div className="relative">
-                <Thumb p={p} className="h-40 w-full rounded" />
-                <span className="absolute left-1.5 top-1.5 rounded-[3px] bg-ink px-1.5 py-0.5 text-xs font-bold text-white">{m}%</span>
-              </div>
-              <p className="mt-2 text-[13px] text-muted">{p.brand}</p>
-              <p className="text-[15px] font-bold leading-tight">{p.name}</p>
-              <p className="mt-1 text-sm">
-                <strong>${lowestPrice(p).price.toFixed(2)}</strong>
-                {p.videos.length > 0 && <span className="text-muted"> · ▶ {p.videos.length}</span>}
-              </p>
-            </Link>
-          ))}
-        </div>
       </section>
 
-      {/* trending products — video band */}
-      {trending.length > 0 && (
-        <section aria-label="Trending products" className="bg-night py-4 pl-4 text-white">
-          <div className="mb-3 flex items-baseline justify-between pr-4">
-            <h2 className="h2">Trending products</h2>
-            <span className="text-[13px] text-[#A9A9A9]">Swipe for more</span>
+      {/* top matches: one large lead product, the rest staggered beside it */}
+      {lead && (
+        <section aria-label="Top matches for you" className="mt-16 px-5 md:px-10">
+          <div className="flex items-baseline justify-between border-b border-ink pb-3">
+            <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Top matches for you</h2>
+            <Link href={profile.onboarded ? '/c/moisturizer' : '/onboarding'} className="text-sm font-semibold underline underline-offset-4">
+              {profile.onboarded ? 'See all' : 'Take the quiz'}
+            </Link>
           </div>
-          <div className="no-scrollbar flex gap-3 overflow-x-auto pr-4">
+
+          <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-12">
+            <Link href={`/p/${lead.p.id}`} className="flex flex-col gap-4 md:col-span-7">
+              <div className="relative">
+                <Thumb p={lead.p} className="h-[380px] w-full rounded-none md:h-[560px]" />
+                <span className="absolute left-3 top-3 bg-ink px-2.5 py-1 text-sm font-bold text-white">{lead.m}% match</span>
+              </div>
+              <p className="text-sm text-muted">{lead.p.brand}</p>
+              <p className="font-display text-[34px] font-bold leading-[1.02] tracking-[-0.03em] md:text-[52px]">{lead.p.name}</p>
+              <p className="text-[15px]">
+                <strong>${lowestPrice(lead.p).price.toFixed(2)}</strong>
+                {lead.p.videos.length > 0 && <span className="text-muted"> · ▶ {lead.p.videos.length} videos</span>}
+              </p>
+            </Link>
+
+            <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:col-span-5 md:mt-40 md:grid-cols-2">
+              {rest.slice(0, 4).map(({ p, m }) => (
+                <Link key={p.id} href={`/p/${p.id}`} className="flex flex-col gap-3">
+                  <div className="relative">
+                    <Thumb p={p} className="h-[200px] w-full rounded-none md:h-[230px]" />
+                    <span className="absolute left-2 top-2 bg-ink px-2 py-0.5 text-xs font-bold text-white">{m}%</span>
+                  </div>
+                  <p className="text-[13px] text-muted">{p.brand}</p>
+                  <p className="font-display text-[19px] font-bold leading-tight">{p.name}</p>
+                  <p className="text-sm">
+                    <strong>${lowestPrice(p).price.toFixed(2)}</strong>
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* trending: wide video frames, no boxes */}
+      {trending.length > 0 && (
+        <section aria-label="Trending products" className="mt-20 border-t border-line py-10 pl-5 md:pl-10">
+          <div className="mb-6 flex items-baseline justify-between pr-5 md:pr-10">
+            <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Trending</h2>
+            <span className="text-[13px] text-muted">Swipe for more</span>
+          </div>
+          <div className="no-scrollbar flex gap-6 overflow-x-auto pr-5 md:pr-10">
             {trending.map(({ p, v }) => {
               const img = ytThumb(v);
               return (
-                <Link key={p.id + v.url} href={`/p/${p.id}#videos`} className="w-[220px] shrink-0">
-                  <div className="relative aspect-video overflow-hidden rounded bg-[#2A2A2A]">
+                <Link key={p.id + v.url} href={`/p/${p.id}#videos`} className="flex w-[300px] shrink-0 flex-col gap-3">
+                  <div className="relative aspect-video overflow-hidden bg-soft">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {img && <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />}
-                    <span className="absolute left-1.5 top-1.5">
+                    <span className="absolute left-2 top-2">
                       <TrustMark sponsored={v.sponsored} light />
                     </span>
                     <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-ink">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink">
                         <PlayIcon size={18} />
                       </span>
                     </span>
                   </div>
-                  <p className={`mt-2 text-[11px] font-bold uppercase tracking-[0.06em] ${v.type === 'review' ? 'text-[#C9B8FF]' : 'text-[#9FE0B5]'}`}>
+                  <p className={`text-[11px] font-bold uppercase tracking-[0.1em] ${v.type === 'review' ? 'text-brand' : 'text-good'}`}>
                     {v.type === 'review' ? 'Review' : 'How-to'}
                   </p>
-                  <p className="line-clamp-2 text-sm font-bold leading-snug">{v.title}</p>
-                  <p className="mt-0.5 text-xs text-[#A9A9A9]">
+                  <p className="line-clamp-2 font-display text-[19px] font-bold leading-snug">{v.title}</p>
+                  <p className="text-xs text-muted">
                     {v.creator} · {p.brand} {p.name}
                   </p>
                 </Link>
@@ -132,10 +153,10 @@ export function HomeView({ products }: { products: Product[] }) {
         </section>
       )}
 
-      {/* categories */}
-      <section className="border-b border-line px-4 py-6">
-        <h2 className="h2 mb-2.5">Shop by category</h2>
-        <div role="tablist" className="mb-1 flex gap-5 border-b border-line">
+      {/* categories: a typographic index */}
+      <section className="border-t border-line px-5 py-12 md:px-10">
+        <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Shop by category</h2>
+        <div role="tablist" className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
           {Object.keys(CATEGORY_TREE).map((g) => (
             <button
               key={g}
@@ -143,36 +164,38 @@ export function HomeView({ products }: { products: Product[] }) {
               role="tab"
               aria-selected={g === group}
               onClick={() => setGroup(g)}
-              className={`-mb-px border-b-2 py-2.5 text-[15px] font-semibold ${g === group ? 'border-ink text-ink' : 'border-transparent text-muted'}`}
+              className={`font-display text-[36px] font-extrabold leading-none tracking-[-0.03em] md:text-[56px] ${g === group ? 'text-ink' : 'text-muted hover:text-ink'}`}
             >
               {g}
             </button>
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-x-5 md:grid-cols-4">
+        <ul className="mt-8 grid border-t-2 border-ink md:grid-cols-2 md:gap-x-12">
           {CATEGORY_TREE[group].subs.map((c) => (
-            <Link key={c} href={`/c/${slugify(c)}`} className="flex items-center justify-between border-b border-[#F2F2F2] py-3 text-base">
-              <span>
-                {c}
-                {withData.has(c) && <span className="ml-1.5 text-xs font-semibold text-good">● live</span>}
-              </span>
-              <ChevronIcon className="text-[#B5B5B5]" />
-            </Link>
+            <li key={c} className="border-b border-line">
+              <Link href={`/c/${slugify(c)}`} className="flex items-center justify-between py-4 text-[20px] font-semibold">
+                <span>
+                  {c}
+                  {withData.has(c) && <span className="ml-2 text-xs font-bold text-good">● live</span>}
+                </span>
+                <ChevronIcon className="text-ink" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <Link href="/how-we-score" className="mx-4 my-6 flex items-center justify-between gap-3">
-        <span className="flex items-center gap-2.5">
-          <span className="flex h-[26px] w-[26px] items-center justify-center rounded bg-brand text-white">
+      <Link href="/how-we-score" className="mx-5 mb-12 flex items-center justify-between gap-3 border-y border-line py-6 md:mx-10">
+        <span className="flex items-center gap-3">
+          <span className="flex h-7 w-7 items-center justify-center bg-ink text-white">
             <CheckIcon size={15} />
           </span>
           <span>
-            <span className="block text-base font-bold">No ads. No paid rankings.</span>
+            <span className="block font-display text-[22px] font-bold">No ads. No paid rankings.</span>
             <span className="block text-sm text-muted">How we score and verify</span>
           </span>
         </span>
-        <ChevronIcon className="text-muted" />
+        <ChevronIcon className="text-ink" />
       </Link>
     </div>
   );
