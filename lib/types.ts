@@ -1,6 +1,9 @@
 // Shared types for the whole app. These mirror the Supabase tables in
 // supabase/migrations/0001_init.sql + 0002_real_products.sql.
 
+/** What a product is mostly made of. Matters when layering products (water vs silicone can pill). */
+export type ProductBase = 'water' | 'silicone' | 'oil';
+
 export type KeyIngredient = { name: string; does: string };
 
 export type Price = { store: string; price: number; url: string };
@@ -44,6 +47,11 @@ export type Product = {
   essentialOils?: boolean;
   skinTypes: string[];
   actives?: string[]; // canonical ingredient names, used for dupes
+  // Full ingredient list (INCI), in label order, copied from the brand's site or the box.
+  // null / missing = not added yet; layering checks then say they can't check this product.
+  ingredients?: string[] | null;
+  ingredientsUrl?: string; // where the list was copied from
+  base?: ProductBase; // set only to override what lib/pairing.ts works out from the list
   keyIngredients: KeyIngredient[];
   shadeMax: number | null;
   whiteCast: boolean;

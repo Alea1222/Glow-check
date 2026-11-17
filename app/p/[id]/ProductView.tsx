@@ -7,12 +7,14 @@ import { useProfile } from '@/components/ProfileProvider';
 import { Reasons, Thumb, TrustMark, ytThumb } from '@/components/ProductBits';
 import { BackIcon, ChevronIcon, HeartIcon, PlayIcon } from '@/components/Icons';
 import { ShelfPicker } from '@/components/ShelfPicker';
+import { RoutineFit } from '@/components/RoutineFit';
+import { toFitProduct, type FitProduct } from '@/lib/fit';
 import { dupesFor, glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
 
 type VTab = 'all' | 'review' | 'howto';
 
-export function ProductView({ product: p, sameCategory }: { product: Product; sameCategory: Product[] }) {
+export function ProductView({ product: p, sameCategory, catalog }: { product: Product; sameCategory: Product[]; catalog: FitProduct[] }) {
   const router = useRouter();
   const { profile, updateProfile, saved, toggleSaved, compare, toggleCompare } = useProfile();
   const hide = profile.hideSponsored;
@@ -109,6 +111,7 @@ export function ProductView({ product: p, sameCategory }: { product: Product; sa
         {/* right: video first */}
         <div className="flex min-w-0 flex-col">
           <ShelfPicker productId={p.id} />
+          <RoutineFit product={toFitProduct(p)} catalog={catalog} />
 
           <section id="videos" aria-label="Videos" className="scroll-mt-16 bg-night text-white md:rounded-md">
             <div className="flex items-baseline justify-between px-4 pb-2.5 pt-3.5">

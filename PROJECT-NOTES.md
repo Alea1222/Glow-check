@@ -45,6 +45,14 @@ A beauty price-comparison web app: lowest price across stores, reviews from many
 - Live: 10 real **moisturizers** (Neutrogena Hydro Boost, CeraVe PM, La Roche-Posay Toleriane, Vanicream, The Ordinary NMF, First Aid Beauty, Clinique DDMG, Kiehl's Ultra Facial, Drunk Elephant Protini, Tatcha Water Cream) with prices (Oct 27, 2026), ratings, 3–5 videos each.
 - Sign-in by email link works (Supabase redirect URLs set for localhost:3000 and the Vercel URL).
 
+## Shelf, Routine and fit checks (branch `shelf-and-routine`, Nov 2026)
+- **Shelf** (`app/saved/SavedView.tsx`): products stand on three wooden shelves (Using now / Owned / Wishlist). Tap to edit (`components/ShelfEditor.tsx`), drag between shelves on desktop. "How much is left" slider (Low under 20%), price watch for wishlist items. Drawn bottles (`components/Bottle.tsx`) until we have real images.
+- **Routine** tab (`app/routine/`, `lib/routine.ts`): built from Using now; steps in the usual order; check-offs and streaks; cautious tips.
+- **How this fits your routine** on product pages (`components/RoutineFit.tsx`, `lib/fit.ts`): where it goes, what it replaces, whether it adds much.
+- **Pairing checks** (`lib/pairing.ts`): retinoid + acid, benzoyl peroxide + retinoid / vitamin C, two exfoliants, and water- vs silicone-based layering (can pill). Layering needs the full ingredient list; without it the page says it can't check yet.
+- Shelf amounts, price watches and routine check-offs are stored in the browser only (not Supabase yet).
+- **Full ingredient lists — TO DO:** every product in `data/seed.json` has `"ingredients": null, "ingredientsUrl": null`. Fill in the full list in label order, copied from the brand's site or the box, e.g. `"ingredients": ["Water", "Glycerin", "Dimethicone"], "ingredientsUrl": "https://..."`. Never from memory. Before the next `npm.cmd run seed`, run `supabase/migrations/0003_ingredients.sql` in the Supabase SQL Editor (the seed stops safely if you forget).
+
 ## Next steps (do ONE per message, research with a cheaper model, one agent at a time)
 1. Research + add **Sunscreen** (7 products), then **Cleanser**, **Concealer** (shadeMax on 0–9 scale), **Leave-in** (hair; skinTypes = hair types). Same JSON shape as `data/seed.json`; append to it.
 2. Code tweak needed before hair: in `matchFor` (lib/scoring.ts) skip the skin-type reason for Hair/Body categories (use hair types instead or nothing).

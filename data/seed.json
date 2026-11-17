@@ -4,7 +4,7 @@
     {
       "id": "neutrogena-hydro-boost-water-gel", "brand": "Neutrogena", "name": "Hydro Boost Water Gel", "size": "1.7 oz", "category": "Moisturizer",
       "texture": "Light gel", "fragrance": true, "essentialOils": false, "skinTypes": ["Normal", "Oily"],
-      "actives": ["hyaluronic acid", "glycerin", "dimethicone"],
+      "actives": ["hyaluronic acid", "glycerin", "dimethicone"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Hyaluronic acid", "does": "Draws in water"}, {"name": "Glycerin", "does": "Attracts moisture"}, {"name": "Dimethicone", "does": "Smooths, locks moisture"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Lightweight and non-greasy; hydrates well and sits nicely under makeup.", "complaint": "Some find the added scent too strong.",
@@ -25,7 +25,7 @@
     {
       "id": "cerave-pm-facial-moisturizing-lotion", "brand": "CeraVe", "name": "PM Facial Moisturizing Lotion", "size": "3 fl oz", "category": "Moisturizer",
       "texture": "Light lotion", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Oily", "Combination"],
-      "actives": ["ceramides", "niacinamide", "hyaluronic acid"],
+      "actives": ["ceramides", "niacinamide", "hyaluronic acid"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Ceramides NP, AP, EOP", "does": "Restore skin barrier"}, {"name": "Niacinamide", "does": "Calms skin"}, {"name": "Hyaluronic acid", "does": "Holds moisture"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Not greasy, absorbs quickly and moisturizes well.", "complaint": "A few find it doesn't last long or feels heavy.",
@@ -45,7 +45,7 @@
     {
       "id": "la-roche-posay-toleriane-double-repair", "brand": "La Roche-Posay", "name": "Toleriane Double Repair Face Moisturizer", "size": "3.38 oz", "category": "Moisturizer",
       "texture": "Light cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Sensitive", "Dry", "Combination"],
-      "actives": ["thermal water", "niacinamide", "ceramides"],
+      "actives": ["thermal water", "niacinamide", "ceramides"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Prebiotic thermal water", "does": "Soothes skin"}, {"name": "Niacinamide", "does": "Calms, evens skin"}, {"name": "Ceramide NP", "does": "Repairs barrier"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Moisturizes well without feeling greasy, and absorbs fast.", "complaint": "Can pill under other products or makeup.",
@@ -66,7 +66,7 @@
     {
       "id": "vanicream-daily-facial-moisturizer", "brand": "Vanicream", "name": "Daily Facial Moisturizer", "size": "3 fl oz", "category": "Moisturizer",
       "texture": "Lightweight lotion", "fragrance": false, "essentialOils": false, "skinTypes": ["Sensitive"],
-      "actives": ["squalane", "hyaluronic acid", "ceramides"],
+      "actives": ["squalane", "hyaluronic acid", "ceramides"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Squalane", "does": "Softens skin"}, {"name": "Hyaluronic acid", "does": "Draws in water"}, {"name": "Ceramides", "does": "Support skin barrier"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Silky, non-greasy, unscented and gentle on sensitive skin.", "complaint": "Some feel it isn't hydrating enough.",
@@ -86,7 +86,7 @@
     {
       "id": "the-ordinary-nmf-ha", "brand": "The Ordinary", "name": "Natural Moisturizing Factors + HA", "size": "3.3 oz", "category": "Moisturizer",
       "texture": "Light cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Combination", "Oily"],
-      "actives": ["amino acids", "hyaluronic acid", "urea"],
+      "actives": ["amino acids", "hyaluronic acid", "urea"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Amino acids", "does": "Hydrate surface"}, {"name": "Hyaluronic acid", "does": "Draws in water"}, {"name": "Urea", "does": "Softens, hydrates"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Lightweight, non-greasy hydration at a low price.", "complaint": "Some find it drying or not moisturizing enough; others find it thick.",
@@ -105,7 +105,7 @@
     {
       "id": "first-aid-beauty-ultra-repair-cream", "brand": "First Aid Beauty", "name": "Ultra Repair Cream Intense Hydration", "size": "6 oz", "category": "Moisturizer",
       "texture": "Rich cream", "fragrance": false, "essentialOils": true, "skinTypes": ["Normal", "Dry", "Combination"],
-      "actives": ["colloidal oatmeal", "shea butter", "ceramides"],
+      "actives": ["colloidal oatmeal", "shea butter", "ceramides"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Colloidal oatmeal 0.5%", "does": "Relieves itch, irritation"}, {"name": "Shea butter", "does": "Deeply moisturizes"}, {"name": "Ceramide NP", "does": "Supports skin barrier"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Very moisturizing; goes on smoothly and soaks in without greasiness.", "complaint": "Some dislike the smell (it has eucalyptus oil) or find it heavy.",
@@ -124,7 +124,7 @@
     {
       "id": "clinique-dramatically-different-moisturizing-gel", "brand": "Clinique", "name": "Dramatically Different Moisturizing Gel", "size": "4.2 oz", "category": "Moisturizer",
       "texture": "Light gel", "fragrance": false, "essentialOils": false, "skinTypes": ["Oily", "Combination"],
-      "actives": ["sunflower seedcake", "barley extract", "hyaluronic acid"],
+      "actives": ["sunflower seedcake", "barley extract", "hyaluronic acid"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Sunflower seedcake", "does": "Strengthens barrier"}, {"name": "Barley extract", "does": "Balances moisture"}, {"name": "Hyaluronic acid", "does": "Attracts moisture"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Goes on smoothly, absorbs fast and isn't greasy; good under makeup.", "complaint": "Hydration doesn't last long for some.",
@@ -143,7 +143,7 @@
     {
       "id": "kiehls-ultra-facial-cream", "brand": "Kiehl's", "name": "Ultra Facial Cream", "size": "1.7 oz", "category": "Moisturizer",
       "texture": "Silky cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Combination", "Oily"],
-      "actives": ["squalane", "glacial glycoprotein", "ceramides"],
+      "actives": ["squalane", "glacial glycoprotein", "ceramides"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Squalane", "does": "Replenishes barrier"}, {"name": "Glacial glycoprotein", "does": "Hydrates"}, {"name": "Pro-ceramide", "does": "Strengthens barrier"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Absorbs quickly and keeps skin moisturized all day.", "complaint": "Pricey for the size.",
@@ -163,7 +163,7 @@
     {
       "id": "drunk-elephant-protini-polypeptide-cream", "brand": "Drunk Elephant", "name": "Protini Polypeptide Cream", "size": "1.69 oz", "category": "Moisturizer",
       "texture": "Lightweight cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Combination", "Oily"],
-      "actives": ["peptides", "pygmy waterlily", "amino acids"],
+      "actives": ["peptides", "pygmy waterlily", "amino acids"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Signal peptides", "does": "Plump, firm skin"}, {"name": "Pygmy waterlily", "does": "Soothes, antioxidant"}, {"name": "Amino acids", "does": "Support hydration"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Soft, lightweight and non-greasy; keeps skin hydrated.", "complaint": "Many feel it's not worth the price; some report breakouts.",
@@ -183,7 +183,7 @@
     {
       "id": "tatcha-the-water-cream", "brand": "Tatcha", "name": "The Water Cream", "size": "1.7 oz", "category": "Moisturizer",
       "texture": "Light gel-cream", "fragrance": true, "essentialOils": false, "skinTypes": ["Normal", "Oily", "Combination"],
-      "actives": ["fermented rice and green tea", "wild rose", "heart leaf"],
+      "actives": ["fermented rice and green tea", "wild rose", "heart leaf"], "ingredients": null, "ingredientsUrl": null,
       "keyIngredients": [{"name": "Hadasei-3 ferment", "does": "Hydrates skin"}, {"name": "Wild rose", "does": "Refines look of pores"}, {"name": "Heart leaf", "does": "Soothes redness"}],
       "shadeMax": null, "whiteCast": false, "imageUrl": null,
       "love": "Silky, lightweight and non-greasy, with a dewy glow.", "complaint": "Some report breakouts.",
