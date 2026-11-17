@@ -1,5 +1,6 @@
-// A drawn product container for the Shelf and Routine. Uses the real product photo when we
-// have one (imageUrl); otherwise a simple drawing whose shape follows the product's texture.
+// A drawn product container, used anywhere a product has no photo yet (Shelf, Routine,
+// product cards). Uses the real photo when we have one (imageUrl). The drawing is shaded
+// like a real object (rounded body, gloss, cap, shadow); its shape follows the texture.
 // The colors are decoration only, not the real packaging.
 
 import type { ReactNode } from 'react';
@@ -25,85 +26,157 @@ export function colorOf(p: Pick<Product, 'id' | 'tint'>): string {
   return PALETTE[h % PALETTE.length];
 }
 
-const SHAPES: Record<Shape, { viewBox: string; body: (c: string) => ReactNode; label: { x: number; y: number; w: number } }> = {
+/** Mixes a hex color toward white (amount > 0) or black (amount < 0). */
+function mix(hex: string, amount: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => Math.round(amount > 0 ? c + (255 - c) * amount : c * (1 + amount)));
+  return `#${ch.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+}
+
+type Geo = {
+  vw: number;
+  vh: number;
+  body: { x: number; y: number; w: number; h: number; r: number; path?: string };
+  cap: (id: string) => ReactNode;
+  label: { y: number; h: number; inset: number };
+};
+
+// Each shape is drawn in its own small coordinate box. Caps use a shared grey "plastic" gradient.
+const GEO: Record<Shape, Geo> = {
   jar: {
-    viewBox: '0 0 64 64',
-    body: (c) => (
+    vw: 80,
+    vh: 72,
+    body: { x: 6, y: 22, w: 68, h: 44, r: 12 },
+    cap: (id) => (
       <>
-        <rect x="6" y="20" width="52" height="42" rx="10" fill={c} />
-        <rect x="3" y="8" width="58" height="15" rx="5" fill={c} />
-        <rect x="3" y="8" width="58" height="15" rx="5" fill="#fff" opacity=".3" />
+        <rect x="3" y="7" width="74" height="18" rx="6" fill={`url(#cap-${id})`} />
+        <rect x="3" y="21" width="74" height="3" fill="#000" opacity=".12" />
+        {Array.from({ length: 11 }, (_, i) => (
+          <rect key={i} x={8 + i * 6.4} y="9" width="1.2" height="12" fill="#fff" opacity=".18" />
+        ))}
       </>
     ),
-    label: { x: 12, y: 32, w: 40 },
+    label: { y: 32, h: 22, inset: 9 },
   },
   pump: {
-    viewBox: '0 0 64 100',
-    body: (c) => (
+    vw: 60,
+    vh: 108,
+    body: { x: 8, y: 26, w: 44, h: 78, r: 11 },
+    cap: (id) => (
       <>
-        <rect x="27" y="0" width="10" height="10" rx="2" fill="#555" />
-        <rect x="16" y="3" width="24" height="6" rx="2" fill="#555" />
-        <rect x="24" y="9" width="16" height="10" fill="#777" />
-        <rect x="10" y="19" width="44" height="80" rx="10" fill={c} />
+        <rect x="24" y="0" width="12" height="6" rx="2" fill={`url(#cap-${id})`} />
+        <path d="M24 2 h-14 a3 3 0 0 0 -3 3 v3 h17 z" fill={`url(#cap-${id})`} />
+        <rect x="26" y="6" width="8" height="10" fill={`url(#cap-${id})`} />
+        <rect x="18" y="15" width="24" height="12" rx="3" fill={`url(#cap-${id})`} />
       </>
     ),
-    label: { x: 15, y: 50, w: 34 },
+    label: { y: 50, h: 30, inset: 7 },
   },
   tube: {
-    viewBox: '0 0 64 100',
-    body: (c) => (
+    vw: 56,
+    vh: 112,
+    body: { x: 6, y: 4, w: 44, h: 84, r: 4, path: 'M6 4 h44 l-4 80 a6 6 0 0 1 -6 6 h-24 a6 6 0 0 1 -6 -6 z' },
+    cap: (id) => (
       <>
-        <path d="M10 4 h44 l-5 78 a6 6 0 0 1 -6 6 h-22 a6 6 0 0 1 -6 -6 z" fill={c} />
-        <path d="M10 4 h44 v6 h-44 z" fill="#fff" opacity=".35" />
-        <rect x="21" y="88" width="22" height="11" rx="2" fill="#666" />
+        <rect x="14" y="89" width="28" height="20" rx="3" fill={`url(#cap-${id})`} />
+        <rect x="6" y="4" width="44" height="5" fill="#000" opacity=".1" />
       </>
     ),
-    label: { x: 16, y: 38, w: 32 },
+    label: { y: 30, h: 30, inset: 9 },
   },
   dropper: {
-    viewBox: '0 0 64 100',
-    body: (c) => (
+    vw: 52,
+    vh: 112,
+    body: { x: 7, y: 36, w: 38, h: 72, r: 8 },
+    cap: (id) => (
       <>
-        <rect x="24" y="0" width="16" height="16" rx="7" fill="#333" />
-        <rect x="21" y="14" width="22" height="12" rx="2" fill="#222" />
-        <rect x="12" y="26" width="40" height="73" rx="8" fill={c} />
+        <rect x="17" y="0" width="18" height="22" rx="9" fill="#2A2A2A" />
+        <rect x="20" y="3" width="4" height="15" rx="2" fill="#fff" opacity=".2" />
+        <rect x="13" y="20" width="26" height="17" rx="2" fill={`url(#cap-${id})`} />
       </>
     ),
-    label: { x: 16, y: 54, w: 32 },
+    label: { y: 58, h: 30, inset: 6 },
   },
 };
 
-/**
- * A product standing up. `left` (0–100) shows how much is left as a lighter empty part at the top.
- * Decorative: the parent gives the accessible name.
- */
-export function Bottle({ product: p, left, height = 96, className = '' }: { product: Product; left?: number; height?: number; className?: string }) {
+type Props = {
+  product: Pick<Product, 'id' | 'brand' | 'category' | 'texture' | 'tint' | 'imageUrl'>;
+  /** How much is left (0–100): shown as a lighter empty part at the top of the body. */
+  left?: number;
+  /** Height in pixels. Leave out with `fluid` to size it with CSS instead. */
+  height?: number;
+  /** Size with className (e.g. "h-[70%] w-auto") instead of a fixed height. */
+  fluid?: boolean;
+  className?: string;
+};
+
+/** A product standing up, with a soft shadow. Decorative: the parent gives the accessible name. */
+export function Bottle({ product: p, left, height = 96, fluid = false, className = '' }: Props) {
   if (p.imageUrl) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={p.imageUrl} alt="" aria-hidden style={{ height }} className={`w-auto object-contain ${className}`} />;
+    return <img src={p.imageUrl} alt="" aria-hidden style={fluid ? undefined : { height }} className={`w-auto object-contain ${className}`} />;
   }
   const shape = shapeOf(p);
-  const s = SHAPES[shape];
-  const [, , vw, vh] = s.viewBox.split(' ').map(Number);
-  const width = (height * vw) / vh;
-  const id = `clip-${p.id}-${shape}`;
-  const top = shape === 'jar' ? 20 : shape === 'pump' ? 19 : shape === 'dropper' ? 26 : 4;
-  const bottom = shape === 'tube' ? 88 : vh - 1;
+  const g = GEO[shape];
+  const c = colorOf(p);
+  const id = `${p.id}-${shape}`.replace(/[^a-z0-9-]/gi, '');
+  const b = g.body;
+  const bodyEl = (fill: string) => (b.path ? <path d={b.path} fill={fill} /> : <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.r} fill={fill} />);
+  const top = b.y + (shape === 'tube' ? 5 : 0);
+  const bottom = b.y + b.h;
   const emptyTo = left === undefined ? top : bottom - ((bottom - top) * Math.max(4, left)) / 100;
-  // Fit the whole brand name on the label: smaller type for longer names.
-  const fontSize = Math.min(7.5, (s.label.w - 4) / (p.brand.length * 0.56));
+  const lx = b.x + g.label.inset;
+  const lw = b.w - g.label.inset * 2;
+  const brandSize = Math.min(8, (lw - 4) / (p.brand.length * 0.56));
+  const pad = 6; // room for the shadow under the product
+  const sizeProps = fluid ? {} : { height, width: (height * g.vw) / (g.vh + pad) };
 
   return (
-    <svg width={width} height={height} viewBox={s.viewBox} aria-hidden className={className}>
+    <svg viewBox={`0 0 ${g.vw} ${g.vh + pad}`} {...sizeProps} aria-hidden className={className}>
       <defs>
-        <clipPath id={id}>{s.body('#000')}</clipPath>
+        <linearGradient id={`body-${id}`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor={mix(c, -0.28)} />
+          <stop offset=".18" stopColor={c} />
+          <stop offset=".38" stopColor={mix(c, 0.28)} />
+          <stop offset=".62" stopColor={c} />
+          <stop offset="1" stopColor={mix(c, -0.34)} />
+        </linearGradient>
+        <linearGradient id={`cap-${id}`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#4A4A4A" />
+          <stop offset=".35" stopColor="#9A9A9A" />
+          <stop offset=".5" stopColor="#C9C9C9" />
+          <stop offset="1" stopColor="#3C3C3C" />
+        </linearGradient>
+        <linearGradient id={`label-${id}`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#E9E9E6" />
+          <stop offset=".4" stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#DADAD6" />
+        </linearGradient>
+        <clipPath id={`clip-${id}`}>{bodyEl('#000')}</clipPath>
+        <filter id={`soft-${id}`} x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur stdDeviation="2" />
+        </filter>
       </defs>
-      {s.body(colorOf(p))}
-      {emptyTo > top && <rect x="0" y={top} width={vw} height={emptyTo - top} fill="#fff" opacity=".5" clipPath={`url(#${id})`} />}
-      <rect x={s.label.x} y={s.label.y} width={s.label.w} height="15" rx="2" fill="#fff" opacity=".92" />
-      <text x={vw / 2} y={s.label.y + 7.5} dominantBaseline="central" textAnchor="middle" fontSize={fontSize} fontWeight="700" fill="#111" fontFamily="Inter, system-ui, sans-serif">
+
+      {/* shadow on the shelf */}
+      <ellipse cx={g.vw / 2} cy={g.vh + 1} rx={g.vw * 0.42} ry="3.2" fill="#000" opacity=".22" filter={`url(#soft-${id})`} />
+
+      {bodyEl(`url(#body-${id})`)}
+      <g clipPath={`url(#clip-${id})`}>
+        {/* empty part, then gloss and a soft bottom shade */}
+        {emptyTo > top && <rect x="0" y={top} width={g.vw} height={emptyTo - top} fill="#fff" opacity=".45" />}
+        <rect x={b.x + b.w * 0.2} y={b.y + 3} width={b.w * 0.07} height={b.h - 8} rx="2" fill="#fff" opacity=".45" />
+        <rect x={b.x + b.w * 0.3} y={b.y + 3} width={b.w * 0.025} height={b.h - 8} rx="1" fill="#fff" opacity=".3" />
+        <rect x="0" y={bottom - 6} width={g.vw} height="6" fill="#000" opacity=".08" />
+      </g>
+      {g.cap(id)}
+
+      {/* label */}
+      <rect x={lx} y={g.label.y} width={lw} height={g.label.h} rx="2" fill={`url(#label-${id})`} opacity=".96" />
+      <text x={g.vw / 2} y={g.label.y + g.label.h * 0.42} dominantBaseline="central" textAnchor="middle" fontSize={brandSize} fontWeight="800" fill="#111" fontFamily="Inter, system-ui, sans-serif">
         {p.brand}
       </text>
+      <rect x={g.vw / 2 - lw * 0.28} y={g.label.y + g.label.h * 0.7} width={lw * 0.56} height="1.4" fill="#111" opacity=".35" />
     </svg>
   );
 }

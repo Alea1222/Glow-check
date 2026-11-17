@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
-import { Thumb, TrustMark, ytThumb } from '@/components/ProductBits';
+import { Thumb, TrustMark, VideoPoster } from '@/components/ProductBits';
 import { CheckIcon, ChevronIcon, PlayIcon, SearchIcon } from '@/components/Icons';
 import { CATEGORY_TREE, slugify } from '@/lib/constants';
 import { lowestPrice, matchFor } from '@/lib/scoring';
@@ -181,12 +181,10 @@ export function HomeView({ products }: { products: Product[] }) {
           </div>
           <div className="no-scrollbar flex gap-6 overflow-x-auto pr-5 md:pr-10">
             {trending.map(({ p, v }) => {
-              const img = ytThumb(v);
               return (
                 <Link key={p.id + v.url} href={`/p/${p.id}#videos`} className="flex w-[300px] shrink-0 flex-col gap-3">
                   <div className="relative aspect-video overflow-hidden bg-soft">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {img && <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />}
+                    <VideoPoster v={v} />
                     <span className="absolute left-2 top-2">
                       <TrustMark sponsored={v.sponsored} light />
                     </span>

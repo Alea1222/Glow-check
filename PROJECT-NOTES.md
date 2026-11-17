@@ -53,6 +53,11 @@ A beauty price-comparison web app: lowest price across stores, reviews from many
 - Shelf amounts, price watches and routine check-offs are stored in the browser only (not Supabase yet).
 - **Full ingredient lists — TO DO:** every product in `data/seed.json` has `"ingredients": null, "ingredientsUrl": null`. Fill in the full list in label order, copied from the brand's site or the box, e.g. `"ingredients": ["Water", "Glycerin", "Dimethicone"], "ingredientsUrl": "https://..."`. Never from memory. Before the next `npm.cmd run seed`, run `supabase/migrations/0003_ingredients.sql` in the Supabase SQL Editor (the seed stops safely if you forget).
 
+## Videos, product look and photos (Nov 2026)
+- **TikTok videos**: 26 real TikTok reviews added across the 10 moisturizers (found by web search, Nov 17 2026), after the YouTube ones. They play in TikTok's official embed player. `sponsored`: true when the caption says #ad / #partner / gifted / PR or it's the brand's own account; false only when the caption says it isn't sponsored; otherwise null ("Not checked").
+- **Drawn products** (`components/Bottle.tsx`): shaded jars, pumps, tubes and droppers with caps, gloss and a shadow, used everywhere a product has no photo.
+- **Real photos**: `npm.cmd run images` looks up each product on Open Beauty Facts and prints matches (changes nothing). Check the photo links, then `npm.cmd run images -- --write` (skip wrong ones with `--skip id1,id2`), then `npm.cmd run seed`. The product page credits "Photo: Open Beauty Facts".
+
 ## Next steps (do ONE per message, research with a cheaper model, one agent at a time)
 1. Research + add **Sunscreen** (7 products), then **Cleanser**, **Concealer** (shadeMax on 0–9 scale), **Leave-in** (hair; skinTypes = hair types). Same JSON shape as `data/seed.json`; append to it.
 2. Code tweak needed before hair: in `matchFor` (lib/scoring.ts) skip the skin-type reason for Hair/Body categories (use hair types instead or nothing).

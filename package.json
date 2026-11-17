@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node scripts/seed.mjs",
+    "images": "node scripts/find-images.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

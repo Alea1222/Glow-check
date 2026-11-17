@@ -5,6 +5,7 @@ import { glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
 import { useProfile } from './ProfileProvider';
 import { AlertIcon, CheckIcon, PlayIcon } from './Icons';
+import { Bottle } from './Bottle';
 
 /** Product photo, or a neutral drawn placeholder until real images are added. */
 export function Thumb({ p, className = '' }: { p: Product; className?: string }) {
@@ -12,14 +13,10 @@ export function Thumb({ p, className = '' }: { p: Product; className?: string })
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={p.imageUrl} alt={p.name} className={`bg-soft object-contain ${className}`} />;
   }
+  // No photo yet: a drawn product, standing in a soft studio light.
   return (
-    <div className={`flex items-center justify-center bg-soft ${className}`} aria-hidden>
-      <svg viewBox="0 0 54 110" className="h-[70%] max-h-28">
-        <rect x="9" y="2" width="36" height="12" rx="2" fill="#D9D9D6" />
-        <path d="M6 14 h42 l-3 92 a3 3 0 0 1 -3 3 h-30 a3 3 0 0 1 -3 -3 z" fill="#FFFFFF" stroke="#D9D9D6" strokeWidth="1.5" />
-        <rect x="14" y="34" width="26" height="3" fill="#C9C9C5" />
-        <rect x="14" y="42" width="18" height="3" fill="#C9C9C5" />
-      </svg>
+    <div className={`flex items-end justify-center bg-[radial-gradient(ellipse_at_50%_35%,#FFFFFF_0%,#F3F3F1_62%,#E9E8E4_100%)] pb-[6%] ${className}`} aria-hidden>
+      <Bottle product={p} fluid className="h-[72%] max-h-56 w-auto" />
     </div>
   );
 }
@@ -111,5 +108,24 @@ export function ProductCard({ p, all, showCompare = true }: { p: Product; all: P
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * The still image for a video. YouTube has thumbnail images we can load directly;
+ * TikTok doesn't, so TikTok gets a drawn cover with the creator and title.
+ */
+export function VideoPoster({ v, compact = false }: { v: Video; compact?: boolean }) {
+  const img = ytThumb(v);
+  // eslint-disable-next-line @next/next/no-img-element
+  if (img) return <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />;
+  return (
+    <span className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#111] p-3 text-left text-white">
+      <span aria-hidden className="absolute -right-6 -top-8 h-28 w-28 rounded-full bg-[#25F4EE] opacity-30 blur-2xl" />
+      <span aria-hidden className="absolute -bottom-10 -left-6 h-28 w-28 rounded-full bg-[#FE2C55] opacity-30 blur-2xl" />
+      <span className="relative text-[10px] font-extrabold uppercase tracking-[0.12em] text-white/70">{v.platform}</span>
+      {!compact && <span className="relative mt-1 line-clamp-2 font-display text-[17px] font-bold leading-snug">{v.title}</span>}
+      <span className={`relative ${compact ? 'text-[10px]' : 'mt-1 text-xs'} font-semibold text-white/80`}>{v.creator}</span>
+    </span>
   );
 }

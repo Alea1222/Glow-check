@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
-import { Reasons, Thumb, TrustMark, ytThumb } from '@/components/ProductBits';
+import { Reasons, Thumb, TrustMark, VideoPoster } from '@/components/ProductBits';
 import { BackIcon, ChevronIcon, HeartIcon, PlayIcon } from '@/components/Icons';
 import { ShelfPicker } from '@/components/ShelfPicker';
 import { RoutineFit } from '@/components/RoutineFit';
@@ -61,7 +61,15 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
         {/* left: header */}
         <div className="flex min-w-0 flex-col">
           <div className="flex gap-3.5 px-4 pt-4 md:px-0">
-            <Thumb p={p} className="h-[132px] w-[108px] shrink-0 rounded-md md:h-56 md:w-44" />
+            <div className="flex shrink-0 flex-col gap-1">
+              <Thumb p={p} className="h-[132px] w-[108px] rounded-md md:h-56 md:w-44" />
+              {p.imageUrl?.includes('openbeautyfacts.org') && (
+                // Open Beauty Facts photos are CC BY-SA: credit the source.
+                <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer" className="text-[10px] text-muted underline">
+                  Photo: Open Beauty Facts
+                </a>
+              )}
+            </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1 pt-1">
               <span className="text-sm text-muted">{p.brand}</span>
               <h1 className="font-display text-[25px] font-extrabold leading-[1.05] tracking-tight">{p.name}</h1>
@@ -152,7 +160,7 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                 </div>
 
                 {vid && (
-                  <div className="relative aspect-video w-full bg-black">
+                  <div className={`relative w-full bg-black ${playing && vid.platform === 'TikTok' ? 'mx-auto aspect-[9/16] max-h-[640px] max-w-[360px]' : 'aspect-video'}`}>
                     {playing && vid.platform === 'YouTube' && vid.videoId ? (
                       <iframe
                         className="absolute inset-0 h-full w-full"
@@ -161,10 +169,18 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                         allow="autoplay; encrypted-media; picture-in-picture"
                         allowFullScreen
                       />
+                    ) : playing && vid.platform === 'TikTok' && vid.videoId ? (
+                      // TikTok's official embed player.
+                      <iframe
+                        className="absolute inset-0 h-full w-full"
+                        src={`https://www.tiktok.com/player/v1/${vid.videoId}?autoplay=1&rel=0&description=1`}
+                        title={vid.title}
+                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      />
                     ) : (
                       <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${vid.title}`} className="absolute inset-0 h-full w-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {ytThumb(vid) && <img src={ytThumb(vid)!} alt="" className="h-full w-full object-cover opacity-90" />}
+                        <VideoPoster v={vid} />
                         <span className="absolute inset-0 flex items-center justify-center">
                           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-night">
                             <PlayIcon size={26} />
@@ -193,7 +209,6 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                 )}
                 <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pb-4 pt-3">
                   {list.map((v, k) => {
-                    const img = ytThumb(v);
                     const on = k === Math.min(vi, list.length - 1);
                     return (
                       <button
@@ -204,8 +219,7 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                         onClick={() => pick(k)}
                         className={`relative aspect-video w-[120px] shrink-0 overflow-hidden rounded border-2 ${on ? 'border-white' : 'border-transparent opacity-80'}`}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {img && <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />}
+                        <VideoPoster v={v} compact />
                         <span className="absolute bottom-1 left-1 rounded-sm bg-black/75 px-1 text-[10px] font-bold">{v.type === 'review' ? 'Review' : 'How-to'}</span>
                       </button>
                     );
