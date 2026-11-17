@@ -20,7 +20,11 @@ export type Routine = (typeof ROUTINES)[number];
 export const SHELF_FILTERS = ['all', ...SHELF_STATUSES] as const;
 export type ShelfFilter = (typeof SHELF_FILTERS)[number];
 
-export type ShelfEntry = { status: ShelfStatus; routine: Routine[] };
+/**
+ * left: how much of the product is left, 0–100, set by the user (owned and using only).
+ * watchFrom: the lowest price when the user started watching it (wishlist only).
+ */
+export type ShelfEntry = { status: ShelfStatus; routine: Routine[]; left?: number; watchFrom?: number };
 export type Shelf = Record<string, ShelfEntry>;
 
 export const DEFAULT_ENTRY: ShelfEntry = { status: 'later', routine: [] };
@@ -32,7 +36,11 @@ export function entryFor(shelf: Shelf, id: string): ShelfEntry {
 
 /** Changing the status. Only "using" keeps a routine; owned and later clear it. */
 export function withStatus(entry: ShelfEntry, status: ShelfStatus): ShelfEntry {
-  return { status, routine: status === 'using' ? entry.routine : [] };
+  const next: ShelfEntry = { status, routine: status === 'using' ? entry.routine : [] };
+  // "How much is left" only means something for products you have; a price watch only for the wishlist.
+  if (status !== 'later' && entry.left !== undefined) next.left = entry.left;
+  if (status === 'later' && entry.watchFrom !== undefined) next.watchFrom = entry.watchFrom;
+  return next;
 }
 
 /** Turning a routine on or off. Assigning one marks the product "using". */
@@ -41,7 +49,7 @@ export function withRoutine(entry: ShelfEntry, routine: Routine): ShelfEntry {
   const next = on ? entry.routine.filter((r) => r !== routine) : [...entry.routine, routine];
   const ordered = ROUTINES.filter((r) => next.includes(r));
   const status = ordered.length > 0 ? 'using' : entry.status;
-  return { status, routine: ordered };
+  return { ...withStatus(entry, status), routine: ordered };
 }
 
 /**
@@ -59,7 +67,12 @@ export function sanitizeShelf(raw: unknown, savedIds: string[]): Shelf {
     const status = (SHELF_STATUSES as readonly unknown[]).includes(v.status) ? (v.status as ShelfStatus) : 'later';
     const routines = Array.isArray(v.routine) ? (v.routine as unknown[]) : [];
     const routine = ROUTINES.filter((r) => routines.includes(r));
-    out[id] = withStatus({ status, routine }, status);
+    const entry: ShelfEntry = { status, routine };
+    const left = (v as { left?: unknown }).left;
+    if (typeof left === 'number' && Number.isFinite(left)) entry.left = Math.round(Math.min(100, Math.max(0, left)));
+    const watchFrom = (v as { watchFrom?: unknown }).watchFrom;
+    if (typeof watchFrom === 'number' && Number.isFinite(watchFrom) && watchFrom > 0) entry.watchFrom = watchFrom;
+    out[id] = withStatus(entry, status);
   }
   return out;
 }
@@ -80,9 +93,38 @@ export function choiceOf(entry: ShelfEntry): RoutineChoice | null {
 }
 
 /** Sets when a product is used. Choosing a routine always means "using". */
-export function withRoutineChoice(_entry: ShelfEntry, choice: RoutineChoice): ShelfEntry {
+export function withRoutineChoice(entry: ShelfEntry, choice: RoutineChoice): ShelfEntry {
   const routine: Routine[] = choice === 'both' ? ['morning', 'evening'] : [choice];
-  return { status: 'using', routine };
+  return { ...withStatus(entry, 'using'), routine };
+}
+
+// ---- how much is left, and price watch ----
+
+/** Below this much left, a product counts as running low. */
+export const LOW_AT = 20;
+
+/** Sets how much is left (0–100). Only for products you have; wishlist items ignore it. */
+export function withLeft(entry: ShelfEntry, left: number): ShelfEntry {
+  if (entry.status === 'later') return entry;
+  return { ...entry, left: Math.round(Math.min(100, Math.max(0, left))) };
+}
+
+/** True when the user said there is little left. Unknown amounts are never "low". */
+export function isLow(entry: ShelfEntry): boolean {
+  return entry.status !== 'later' && entry.left !== undefined && entry.left < LOW_AT;
+}
+
+/** Starts (with today's lowest price) or stops watching the price of a wishlist product. */
+export function withWatch(entry: ShelfEntry, lowestNow: number | null): ShelfEntry {
+  if (entry.status !== 'later') return entry;
+  const { watchFrom: _old, ...rest } = entry;
+  return lowestNow === null ? rest : { ...rest, watchFrom: lowestNow };
+}
+
+/** How the lowest price changed since the user started watching. Negative = cheaper now. */
+export function priceChange(entry: ShelfEntry, lowestNow: number): number | null {
+  if (entry.watchFrom === undefined) return null;
+  return Math.round((lowestNow - entry.watchFrom) * 100) / 100;
 }
 
 /** Same rule as the Shelf page: only "using" keeps a routine. */

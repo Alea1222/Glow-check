@@ -10,7 +10,8 @@ import type { User } from '@supabase/supabase-js';
 import { DEFAULT_PROFILE } from '@/lib/constants';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import type { Profile } from '@/lib/types';
-import { sanitizeShelf, type Shelf, type ShelfEntry } from '@/lib/shelf';
+import { sanitizeShelf, type Routine, type Shelf, type ShelfEntry } from '@/lib/shelf';
+import { dayKey, sanitizeLog, toggleCheck, type RoutineLog } from '@/lib/routine';
 
 type Ctx = {
   ready: boolean;
@@ -21,6 +22,9 @@ type Ctx = {
   toggleSaved: (id: string) => void;
   shelf: Shelf;
   setShelfEntry: (id: string, entry: ShelfEntry) => void;
+  routineLog: RoutineLog;
+  /** Checks a product off (or back on) in today's routine. routineIds: every product in that routine. */
+  toggleRoutineCheck: (routine: Routine, productId: string, routineIds: string[]) => void;
   compare: string[];
   toggleCompare: (id: string) => void;
   clearCompare: () => void;
@@ -31,8 +35,8 @@ type Ctx = {
 const ProfileContext = createContext<Ctx | null>(null);
 const LS_KEY = 'glowcheck:v1';
 
-// Shelf details are kept in this browser only for now (not synced to Supabase yet).
-type Local = { profile: Profile; saved: string[]; compare: string[]; shelf: Shelf };
+// Shelf details and routine check-offs are kept in this browser only for now (not synced to Supabase yet).
+type Local = { profile: Profile; saved: string[]; compare: string[]; shelf: Shelf; routineLog: RoutineLog };
 
 function readLocal(): Local {
   try {
@@ -40,12 +44,18 @@ function readLocal(): Local {
     if (raw) {
       const v = JSON.parse(raw);
       const saved: string[] = v.saved ?? [];
-      return { profile: { ...DEFAULT_PROFILE, ...v.profile }, saved, compare: v.compare ?? [], shelf: sanitizeShelf(v.shelf, saved) };
+      return {
+        profile: { ...DEFAULT_PROFILE, ...v.profile },
+        saved,
+        compare: v.compare ?? [],
+        shelf: sanitizeShelf(v.shelf, saved),
+        routineLog: sanitizeLog(v.routineLog, dayKey(new Date())),
+      };
     }
   } catch {
     /* storage blocked — fall through */
   }
-  return { profile: DEFAULT_PROFILE, saved: [], compare: [], shelf: {} };
+  return { profile: DEFAULT_PROFILE, saved: [], compare: [], shelf: {}, routineLog: {} };
 }
 
 function writeLocal(v: Local) {
@@ -93,6 +103,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [shelf, setShelf] = useState<Shelf>({});
+  const [routineLog, setRoutineLog] = useState<RoutineLog>({});
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 1. load from this browser
@@ -102,13 +113,14 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     setSaved(l.saved);
     setCompare(l.compare);
     setShelf(l.shelf);
+    setRoutineLog(l.routineLog);
     setReady(true);
   }, []);
 
   // 2. keep the browser copy up to date
   useEffect(() => {
-    if (ready) writeLocal({ profile, saved, compare, shelf });
-  }, [ready, profile, saved, compare, shelf]);
+    if (ready) writeLocal({ profile, saved, compare, shelf, routineLog });
+  }, [ready, profile, saved, compare, shelf, routineLog]);
 
   // 3. when logged in, sync with Supabase
   const loadRemote = useCallback(
@@ -188,6 +200,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     setShelf((prev) => ({ ...prev, [id]: entry }));
   }, []);
 
+  const toggleRoutineCheck = useCallback((routine: Routine, productId: string, routineIds: string[]) => {
+    setRoutineLog((prev) => toggleCheck(prev, dayKey(new Date()), routine, productId, routineIds));
+  }, []);
+
   const toggleCompare = useCallback((id: string) => {
     setCompare((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 3 ? prev : [...prev, id]));
   }, []);
@@ -202,6 +218,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       toggleSaved,
       shelf,
       setShelfEntry,
+      routineLog,
+      toggleRoutineCheck,
       compare,
       toggleCompare,
       clearCompare: () => setCompare([]),
@@ -214,9 +232,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         setSaved([]);
         setCompare([]);
         setShelf({});
+        setRoutineLog({});
       },
     }),
-    [ready, user, profile, updateProfile, saved, toggleSaved, shelf, setShelfEntry, compare, toggleCompare, supabase],
+    [ready, user, profile, updateProfile, saved, toggleSaved, shelf, setShelfEntry, routineLog, toggleRoutineCheck, compare, toggleCompare, supabase],
   );
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;

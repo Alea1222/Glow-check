@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HeartIcon, SearchIcon, UserIcon } from './Icons';
+import { SearchIcon, ShelfIcon, SunMoonIcon, UserIcon } from './Icons';
 
 const HIDE_ON = ['/', '/login', '/onboarding', '/onboarding/done'];
 
 const TABS = [
   { href: '/home', label: 'Explore', Icon: SearchIcon, match: ['/home', '/c/', '/p/', '/compare', '/how-we-score'] },
-  { href: '/saved', label: 'Shelf', Icon: HeartIcon, match: ['/saved'] },
+  { href: '/saved', label: 'Shelf', Icon: ShelfIcon, match: ['/saved'] },
+  { href: '/routine', label: 'Routine', Icon: SunMoonIcon, match: ['/routine'] },
   { href: '/profile', label: 'Profile', Icon: UserIcon, match: ['/profile'] },
 ];
 
@@ -40,7 +41,7 @@ export function TabBar() {
           </nav>
         </div>
       </header>
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid h-[72px] grid-cols-3 border-t border-line bg-white pb-2 md:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid h-[72px] grid-cols-4 border-t border-line bg-white pb-2 md:hidden">
         {TABS.map((t) => (
           <Link
             key={t.href}
