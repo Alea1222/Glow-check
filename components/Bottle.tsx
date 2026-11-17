@@ -26,6 +26,11 @@ export function colorOf(p: Pick<Product, 'id' | 'tint'>): string {
   return PALETTE[h % PALETTE.length];
 }
 
+/** A soft pastel of the product's color, for the backdrop behind its photo or drawing. */
+export function tintOf(p: Pick<Product, 'id' | 'tint'>): string {
+  return mix(colorOf(p), 0.8);
+}
+
 /** Mixes a hex color toward white (amount > 0) or black (amount < 0). */
 function mix(hex: string, amount: number): string {
   const n = parseInt(hex.slice(1), 16);

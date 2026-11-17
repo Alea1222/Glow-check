@@ -5,23 +5,25 @@ import { glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
 import { useProfile } from './ProfileProvider';
 import { AlertIcon, CheckIcon, PlayIcon } from './Icons';
-import { Bottle } from './Bottle';
+import { Bottle, tintOf } from './Bottle';
 
 /** Product photo, or a neutral drawn placeholder until real images are added. */
 export function Thumb({ p, className = '' }: { p: Product; className?: string }) {
+  // A soft pastel backdrop in the product's own color, lit from above like a studio shot.
+  // Photos usually have a white background: "multiply" blends it into the backdrop.
+  const backdrop = { background: `radial-gradient(ellipse at 50% 30%, #FFFFFF 0%, ${tintOf(p)} 70%)` };
   if (p.imageUrl) {
-    // eslint-disable-next-line @next/next/no-img-element
-    // Product photos usually have a white background: "multiply" blends it into the soft studio backdrop.
     return (
-      <div className={`flex items-center justify-center bg-[radial-gradient(ellipse_at_50%_35%,#FFFFFF_0%,#F3F3F1_62%,#E9E8E4_100%)] p-[8%] ${className}`}>
+      <div style={backdrop} className={`flex items-center justify-center p-[9%] ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.imageUrl} alt={p.name} className="h-full w-full object-contain mix-blend-multiply" />
       </div>
     );
   }
-  // No photo yet: a drawn product, standing in a soft studio light.
+  // No photo yet: a drawn product.
   return (
-    <div className={`flex items-end justify-center bg-[radial-gradient(ellipse_at_50%_35%,#FFFFFF_0%,#F3F3F1_62%,#E9E8E4_100%)] pb-[6%] ${className}`} aria-hidden>
-      <Bottle product={p} fluid className="h-[72%] max-h-56 w-auto" />
+    <div style={backdrop} className={`flex items-end justify-center pb-[7%] ${className}`} aria-hidden>
+      <Bottle product={p} fluid className="h-[70%] max-h-56 w-auto" />
     </div>
   );
 }

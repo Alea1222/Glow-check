@@ -99,7 +99,8 @@ export function SavedView({ products }: { products: Product[] }) {
             </div>
           )}
 
-          <div className="flex flex-col gap-12">
+          {/* the wall the shelves hang on: soft peach tiles */}
+          <div className="-mx-5 flex flex-col gap-12 bg-[linear-gradient(180deg,#FFE6D5_0%,#FCE4EA_100%)] px-5 py-8 md:mx-0 md:rounded-3xl md:px-8 [background-size:100%_100%]">
             {SHELVES.map((s) => {
               // Running-low products stand first, so they're easy to spot.
               const here = shown

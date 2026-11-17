@@ -49,14 +49,13 @@ export function HomeView({ products }: { products: Product[] }) {
   }
 
   const name = profile.displayName.trim();
-  const [lead, ...rest] = top;
 
   return (
     <div className="flex flex-col">
       {/* what the site is about, visible on arrival */}
-      <Link href="/how-we-score" className="mx-5 mt-6 flex items-center justify-between gap-3 border-y border-line py-4 md:mx-10">
+      <Link href="/how-we-score" className="mx-5 mt-6 flex items-center justify-between gap-3 rounded-2xl bg-mint px-4 py-4 md:mx-10">
         <span className="flex items-center gap-3">
-          <span className="flex h-7 w-7 items-center justify-center bg-ink text-white">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-good text-white">
             <CheckIcon size={15} />
           </span>
           <span>
@@ -68,14 +67,15 @@ export function HomeView({ products }: { products: Product[] }) {
       </Link>
 
       {/* masthead: the question, search, then the category tabs */}
-      <section className="px-5 pt-10 md:px-10 md:pt-14">
-        <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-muted">Hi {name || 'there'}</p>
-          <h1 className="mt-4 font-display text-[54px] font-extrabold leading-[0.9] tracking-[-0.045em] md:text-[128px]">
+      <section className="px-5 pt-6 md:px-10 md:pt-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#FCE4EA_0%,#ECE6FF_55%,#FFE6D5_100%)] px-5 pb-8 pt-8 md:px-10 md:pb-12 md:pt-12">
+          <span aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/50 blur-2xl" />
+          <p className="relative text-[12px] font-bold uppercase tracking-[0.14em] text-ink/60">Hi {name || 'there'}</p>
+          <h1 className="relative mt-4 font-display text-[48px] font-extrabold leading-[0.9] tracking-[-0.045em] md:text-[104px]">
             What are you shopping for?
           </h1>
-          <form onSubmit={search} role="search" className="mt-8 max-w-xl">
-            <label className="flex h-14 items-center gap-3 border-b-2 border-ink text-muted">
+          <form onSubmit={search} role="search" className="relative mt-8 max-w-xl">
+            <label className="flex h-14 items-center gap-3 rounded-full bg-white px-5 text-muted shadow-[0_6px_20px_-8px_rgba(80,40,120,.35)]">
               <SearchIcon />
               <span className="sr-only">Search a product, brand or category</span>
               <input
@@ -90,7 +90,7 @@ export function HomeView({ products }: { products: Product[] }) {
 
         {/* category tabs: hover a title (or focus it, or tap it on a touch screen) to see its categories */}
         <div className="relative mt-10" onMouseLeave={() => setOpen(null)}>
-          <div role="tablist" aria-label="Categories" className="no-scrollbar -mx-5 flex gap-6 overflow-x-auto border-b border-line px-5 md:mx-0 md:gap-10 md:px-0">
+          <div role="tablist" aria-label="Categories" className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 md:mx-0 md:gap-3 md:px-0">
             {Object.keys(CATEGORY_TREE).map((g) => (
               <button
                 key={g}
@@ -101,7 +101,8 @@ export function HomeView({ products }: { products: Product[] }) {
                 onMouseEnter={() => setOpen(g)}
                 onFocus={() => setOpen(g)}
                 onClick={() => setOpen(open === g ? null : g)}
-                className={`-mb-px shrink-0 border-b-2 pb-3 font-display text-[22px] font-bold tracking-[-0.02em] md:text-[26px] ${open === g ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+                style={{ background: CATEGORY_TREE[g].tint }}
+                className={`shrink-0 rounded-full px-5 py-2.5 font-display text-[19px] font-bold tracking-[-0.01em] text-ink transition-shadow md:text-[22px] ${open === g ? 'ring-2 ring-ink' : 'hover:ring-2 hover:ring-ink/20'}`}
               >
                 {g}
               </button>
@@ -109,7 +110,7 @@ export function HomeView({ products }: { products: Product[] }) {
           </div>
 
           {open && (
-            <div className="absolute inset-x-0 top-full z-20 mt-1 border border-line bg-white p-5 shadow-[0_12px_32px_rgba(17,17,17,0.08)]">
+            <div className="absolute inset-x-0 top-full z-20 mt-2 rounded-2xl border border-line bg-white p-5 shadow-[0_12px_32px_rgba(17,17,17,0.1)]">
               <p className="mb-2 font-display text-[18px] font-bold">{open}</p>
               <ul className="grid grid-cols-2 gap-x-8">
                 {CATEGORY_TREE[open].subs.map((c) => (
@@ -129,45 +130,33 @@ export function HomeView({ products }: { products: Product[] }) {
         </div>
       </section>
 
-      {/* top matches: one large lead product, the rest staggered beside it */}
-      {lead && (
-        <section aria-label="Top matches for you" className="mt-16 px-5 md:px-10">
-          <div className="flex items-baseline justify-between border-b border-ink pb-3">
+      {/* top matches: equal cards, each on a pastel in the product's own color */}
+      {top.length > 0 && (
+        <section aria-label="Top matches for you" className="mt-14 px-5 md:px-10">
+          <div className="flex items-baseline justify-between">
             <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Top matches for you</h2>
             <Link href={profile.onboarded ? '/c/moisturizer' : '/onboarding'} className="text-sm font-semibold underline underline-offset-4">
               {profile.onboarded ? 'See all' : 'Take the quiz'}
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-12">
-            <Link href={`/p/${lead.p.id}`} className="flex flex-col gap-4 md:col-span-7">
-              <div className="relative">
-                <Thumb p={lead.p} className="h-[380px] w-full rounded-none md:h-[560px]" />
-                <span className="absolute left-3 top-3 bg-ink px-2.5 py-1 text-sm font-bold text-white">{lead.m}% match</span>
-              </div>
-              <p className="text-sm text-muted">{lead.p.brand}</p>
-              <p className="font-display text-[34px] font-bold leading-[1.02] tracking-[-0.03em] md:text-[52px]">{lead.p.name}</p>
-              <p className="text-[15px]">
-                <strong>${lowestPrice(lead.p).price.toFixed(2)}</strong>
-                {lead.p.videos.length > 0 && <span className="text-muted"> · ▶ {lead.p.videos.length} videos</span>}
-              </p>
-            </Link>
-
-            <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:col-span-5 md:mt-40 md:grid-cols-2">
-              {rest.slice(0, 4).map(({ p, m }) => (
-                <Link key={p.id} href={`/p/${p.id}`} className="flex flex-col gap-3">
-                  <div className="relative">
-                    <Thumb p={p} className="h-[200px] w-full rounded-none md:h-[230px]" />
-                    <span className="absolute left-2 top-2 bg-ink px-2 py-0.5 text-xs font-bold text-white">{m}%</span>
-                  </div>
-                  <p className="text-[13px] text-muted">{p.brand}</p>
-                  <p className="font-display text-[19px] font-bold leading-tight">{p.name}</p>
-                  <p className="text-sm">
-                    <strong>${lowestPrice(p).price.toFixed(2)}</strong>
-                  </p>
-                </Link>
-              ))}
-            </div>
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
+            {top.map(({ p, m }) => (
+              <Link key={p.id} href={`/p/${p.id}`} className="group flex flex-col gap-2.5">
+                <div className="relative overflow-hidden rounded-2xl">
+                  <Thumb p={p} className="h-[190px] w-full transition-transform duration-300 group-hover:scale-[1.03] md:h-[240px]" />
+                  <span className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-xs font-bold ${m >= 70 ? 'bg-good text-white' : m >= 50 ? 'bg-white text-ink' : 'bg-white/80 text-muted'}`}>
+                    {m}% match
+                  </span>
+                </div>
+                <p className="text-[13px] text-muted">{p.brand}</p>
+                <p className="line-clamp-2 font-display text-[18px] font-bold leading-tight">{p.name}</p>
+                <p className="text-sm">
+                  <strong>${lowestPrice(p).price.toFixed(2)}</strong>
+                  {p.videos.length > 0 && <span className="text-muted"> · ▶ {p.videos.length}</span>}
+                </p>
+              </Link>
+            ))}
           </div>
         </section>
       )}
@@ -183,7 +172,7 @@ export function HomeView({ products }: { products: Product[] }) {
             {trending.map(({ p, v }) => {
               return (
                 <Link key={p.id + v.url} href={`/p/${p.id}#videos`} className="flex w-[300px] shrink-0 flex-col gap-3">
-                  <div className="relative aspect-video overflow-hidden bg-soft">
+                  <div className="relative aspect-video overflow-hidden rounded-2xl bg-soft">
                     <VideoPoster v={v} />
                     <span className="absolute left-2 top-2">
                       <TrustMark sponsored={v.sponsored} light />

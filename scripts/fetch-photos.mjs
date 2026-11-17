@@ -38,12 +38,13 @@ async function isPlainBackground(buf) {
   return corners.filter((v) => v >= 240).length / corners.length > 0.9;
 }
 
-/** Trim pure-white borders only, keep a margin, cap the size, save as WebP. Returns [buffer, extension]. */
+/** Trim the plain background, keep a margin, cap the size, save as WebP. Returns [buffer, extension]. */
 async function finish(buf, ext) {
   if (!sharp) return [buf, ext];
   try {
-    // A low threshold, so white caps and light packaging are never shaved off.
-    const trimmed = await sharp(buf).flatten({ background: '#ffffff' }).trim({ background: '#ffffff', threshold: 4 }).toBuffer();
+    // Trim against the photo's own corner color (handles off-white backgrounds), with a threshold
+    // low enough that white caps and light packaging, which have shading, are kept.
+    const trimmed = await sharp(buf).flatten({ background: '#ffffff' }).trim({ threshold: 12 }).toBuffer();
     const { width = 0, height = 0 } = await sharp(trimmed).metadata();
     const m = Math.round(Math.max(width, height) * 0.08);
     const out = await sharp(trimmed)
