@@ -36,10 +36,10 @@ const check = (label, { error }) => {
 
 // Check the database has the ingredient columns BEFORE deleting anything,
 // so a missing migration can't leave the live site with no products.
-const probe = await db.from('products').select('ingredients, ingredients_url, base').limit(1);
+const probe = await db.from('products').select('ingredients, ingredients_url, base, awards').limit(1);
 if (probe.error) {
-  console.error('✗ The database is missing the ingredient columns.');
-  console.error('  In Supabase: SQL Editor → New query → paste supabase/migrations/0003_ingredients.sql → Run. Then run the seed again.');
+  console.error('✗ The database is missing some new columns.');
+  console.error('  In Supabase: SQL Editor → New query → paste supabase/migrations/0003_ingredients.sql and 0004_awards.sql → Run. Then run the seed again.');
   process.exit(1);
 }
 
@@ -56,7 +56,7 @@ check('products', await db.from('products').insert(products.map((p) => ({
   rating_clean: p.ratingClean, rating_all: p.ratingAll, review_count: p.reviewCount,
   site_count: p.siteCount, how_to: p.howTo, is_sample: p.isSample,
   size: p.size ?? null, essential_oils: !!p.essentialOils, actives: p.actives ?? [], rating_source: p.ratingSource ?? null, rating_url: p.ratingUrl ?? null,
-  ingredients: p.ingredients ?? null, ingredients_url: p.ingredientsUrl ?? null, base: p.base ?? null,
+  ingredients: p.ingredients ?? null, ingredients_url: p.ingredientsUrl ?? null, base: p.base ?? null, awards: p.awards ?? [],
 }))));
 
 check('prices', await insertSome('prices', rowsOf((p) =>

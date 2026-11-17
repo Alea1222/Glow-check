@@ -1,6 +1,9 @@
 // Shared types for the whole app. These mirror the Supabase tables in
 // supabase/migrations/0001_init.sql + 0002_real_products.sql.
 
+/** A real award, e.g. Allure Best of Beauty. Only add ones you have checked, with a link to the source. */
+export type Award = { name: string; year: number; url: string };
+
 /** What a product is mostly made of. Matters when layering products (water vs silicone can pill). */
 export type ProductBase = 'water' | 'silicone' | 'oil';
 
@@ -52,6 +55,7 @@ export type Product = {
   ingredients?: string[] | null;
   ingredientsUrl?: string; // where the list was copied from
   base?: ProductBase; // set only to override what lib/pairing.ts works out from the list
+  awards?: Award[]; // checked awards only, each with a link to the announcement
   keyIngredients: KeyIngredient[];
   shadeMax: number | null;
   whiteCast: boolean;

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
 import { Thumb, TrustMark, VideoPoster } from '@/components/ProductBits';
 import { SaveButton } from '@/components/SaveButton';
+import { AwardWinners, FillRoutine, QuizCard, RoutineToday, SpendLess, UnderBudget, WorthReading } from '@/components/home/HomeSections';
 import { CheckIcon, ChevronIcon, PlayIcon, SearchIcon } from '@/components/Icons';
 import { CATEGORY_TREE, slugify } from '@/lib/constants';
 import { lowestPrice, matchFor } from '@/lib/scoring';
@@ -131,6 +132,12 @@ export function HomeView({ products }: { products: Product[] }) {
         </div>
       </section>
 
+      {/* for returning shelf users: today's routine; for new users: the quiz */}
+      <div className="mt-10 flex flex-col gap-6 empty:hidden">
+        <QuizCard />
+        <RoutineToday products={products} />
+      </div>
+
       {/* top matches: equal cards, each on a pastel in the product's own color */}
       {top.length > 0 && (
         <section aria-label="Top matches for you" className="mt-14 px-5 md:px-10">
@@ -165,12 +172,16 @@ export function HomeView({ products }: { products: Product[] }) {
         </section>
       )}
 
+      <div className="mt-14 flex flex-col gap-14 empty:hidden">
+        <FillRoutine products={products} />
+      </div>
+
       {/* trending: wide video frames, no boxes */}
       {trending.length > 0 && (
-        <section aria-label="Trending products" className="mt-20 border-t border-line py-10 pl-5 md:pl-10">
+        <section aria-label="Trending products" className="mt-14 py-2 pl-5 md:pl-10">
           <div className="mb-6 flex items-baseline justify-between pr-5 md:pr-10">
-            <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Trending</h2>
-            <span className="text-[13px] text-muted">Swipe for more</span>
+            <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Trending on TikTok &amp; YouTube</h2>
+            <span className="hidden text-[13px] text-muted md:inline">Swipe for more</span>
           </div>
           <div className="no-scrollbar flex gap-6 overflow-x-auto pr-5 md:pr-10">
             {trending.map(({ p, v }) => {
@@ -201,7 +212,14 @@ export function HomeView({ products }: { products: Product[] }) {
         </section>
       )}
 
-      <div className="h-12" />
+      <div className="mt-14 flex flex-col gap-16">
+        <SpendLess products={products} />
+        <UnderBudget products={products} />
+        <AwardWinners products={products} />
+        <WorthReading />
+      </div>
+
+      <div className="h-16" />
     </div>
   );
 }

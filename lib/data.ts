@@ -32,6 +32,7 @@ function fromRow(r: any): Product {
     ingredients: r.ingredients ?? null,
     ingredientsUrl: r.ingredients_url ?? undefined,
     base: r.base ?? undefined,
+    awards: r.awards ?? [],
     ratingSource: r.rating_source ?? undefined,
     ratingUrl: r.rating_url ?? undefined,
     expertTake: r.expert_take,

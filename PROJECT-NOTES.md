@@ -59,6 +59,11 @@ A beauty price-comparison web app: lowest price across stores, reviews from many
 - **Brand photos (demo)**: `npm.cmd run photos` downloads each product's official photo from its brand page (listed in `scripts/product-pages.json`) into `public/products/` and sets imageUrl. It only keeps a product shot on a plain white background (styled ad photos are skipped), and trims only pure-white edges. If a site blocks it or has no plain shot, save the photo by hand as `public/products/<product-id>.jpg` and run it again. Then `npm.cmd run seed`, commit `public/products`, deploy.
 - **Open Beauty Facts photos** (free, licensed alternative): `npm.cmd run images` looks up each product on Open Beauty Facts and prints matches (changes nothing). Check the photo links, then `npm.cmd run images -- --write` (skip wrong ones with `--skip id1,id2`), then `npm.cmd run seed`. The product page credits "Photo: Open Beauty Facts".
 
+## Home page sections (Nov 2026)
+Order: search + categories → Quiz card (new users) / Your routine today (shelf users) → Top matches → Fill your routine → Trending on TikTok & YouTube → Spend less → Great under $15 → Award winners → Worth reading. Code: `components/home/HomeSections.tsx`, picks in `lib/home.ts`. Sections with nothing real to show are hidden.
+- **Awards**: products have `"awards": []`. Add only checked awards with a link, e.g. `{"name": "Allure Best of Beauty", "year": 2025, "url": "https://..."}`. None added yet: Allure blocks automated search, and no award could be confirmed for our 10 products. The Award winners row and product-page badges appear automatically once awards are added. Before seeding, run `supabase/migrations/0004_awards.sql`.
+- **Worth reading**: `data/articles.json`, 5 real American Academy of Dermatology articles (links only, never copy text).
+
 ## Next steps (do ONE per message, research with a cheaper model, one agent at a time)
 1. Research + add **Sunscreen** (7 products), then **Cleanser**, **Concealer** (shadeMax on 0–9 scale), **Leave-in** (hair; skinTypes = hair types). Same JSON shape as `data/seed.json`; append to it.
 2. Code tweak needed before hair: in `matchFor` (lib/scoring.ts) skip the skin-type reason for Hair/Body categories (use hair types instead or nothing).

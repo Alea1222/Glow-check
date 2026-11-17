@@ -8,6 +8,7 @@ import { Reasons, Thumb, TrustMark, VideoPoster } from '@/components/ProductBits
 import { BackIcon, ChevronIcon, HeartIcon, PlayIcon } from '@/components/Icons';
 import { ShelfPicker } from '@/components/ShelfPicker';
 import { RoutineFit } from '@/components/RoutineFit';
+import { AwardBadge } from '@/components/home/HomeSections';
 import { toFitProduct, type FitProduct } from '@/lib/fit';
 import { dupesFor, glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
@@ -77,6 +78,13 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
             <div className="flex min-w-0 flex-1 flex-col gap-1 pt-1">
               <span className="text-sm text-muted">{p.brand}</span>
               <h1 className="font-display text-[25px] font-extrabold leading-[1.05] tracking-tight">{p.name}</h1>
+              {(p.awards ?? []).length > 0 && (
+                <span className="mt-1 flex flex-wrap gap-1.5">
+                  {p.awards!.map((aw) => (
+                    <AwardBadge key={`${aw.name}-${aw.year}`} award={aw} />
+                  ))}
+                </span>
+              )}
               <span className="mt-1 text-sm text-muted">
                 {[p.size, p.fragrance ? 'contains fragrance' : 'fragrance-free'].filter(Boolean).join(' · ')}
               </span>
