@@ -22,13 +22,30 @@ try {
   console.log('(sharp not found: photos will be saved untrimmed)');
 }
 
-/** Trim white borders, keep a small margin, cap the size, save as WebP. Returns [buffer, extension]. */
+/**
+ * True when the photo is a product shot on a plain white (or see-through) background:
+ * all four corners are near-white. Styled ad photos with grey or colored backgrounds fail.
+ */
+async function isPlainBackground(buf) {
+  if (!sharp) return true;
+  const { data, info } = await sharp(buf).flatten({ background: '#ffffff' }).resize(64, 64, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+  const px = (x, y) => {
+    const i = (y * info.width + x) * info.channels;
+    return Math.min(data[i], data[i + 1], data[i + 2]);
+  };
+  const corners = [];
+  for (const [cx, cy] of [[0, 0], [56, 0], [0, 56], [56, 56]]) for (let y = cy; y < cy + 8; y++) for (let x = cx; x < cx + 8; x++) corners.push(px(x, y));
+  return corners.filter((v) => v >= 240).length / corners.length > 0.9;
+}
+
+/** Trim pure-white borders only, keep a margin, cap the size, save as WebP. Returns [buffer, extension]. */
 async function finish(buf, ext) {
   if (!sharp) return [buf, ext];
   try {
-    const trimmed = await sharp(buf).flatten({ background: '#ffffff' }).trim({ background: '#ffffff', threshold: 18 }).toBuffer();
+    // A low threshold, so white caps and light packaging are never shaved off.
+    const trimmed = await sharp(buf).flatten({ background: '#ffffff' }).trim({ background: '#ffffff', threshold: 4 }).toBuffer();
     const { width = 0, height = 0 } = await sharp(trimmed).metadata();
-    const m = Math.round(Math.max(width, height) * 0.04);
+    const m = Math.round(Math.max(width, height) * 0.08);
     const out = await sharp(trimmed)
       .extend({ top: m, bottom: m, left: m, right: m, background: '#ffffff' })
       .resize({ width: 900, height: 900, fit: 'inside', withoutEnlargement: true })
@@ -59,7 +76,29 @@ const HEADERS = {
 };
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
 
-/** The page's main product image: og:image, then twitter:image, then the product's structured data. */
+/**
+ * Candidate product photos from the page, best first: the product's structured data
+ * (usually the clean packshot), then the share image (og:image / twitter:image), which
+ * some brands set to a styled ad photo.
+ */
+function findImages(html, base) {
+  const out = [];
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const items = [JSON.parse(m[1])].flat().flatMap((x) => x['@graph'] ?? [x]);
+      for (const prod of items.filter((x) => String(x['@type']).includes('Product') && x.image)) {
+        for (const img of [prod.image].flat()) out.push(typeof img === 'string' ? img : img?.url);
+      }
+    } catch {
+      /* not valid JSON: skip */
+    }
+  }
+  const share = findImage(html, base);
+  if (share) out.push(share);
+  return [...new Set(out.filter(Boolean).map((u) => new URL(u.replace(/&amp;/g, '&'), base).href))];
+}
+
+/** The page's share image: og:image, then twitter:image, then the product's structured data. */
 function findImage(html, base) {
   const meta = (key) => {
     const a = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]+content=["']([^"']+)["']`, 'i'));
@@ -126,12 +165,22 @@ for (const p of products) {
   try {
     const res = await fetch(page, { headers: HEADERS, redirect: 'follow' });
     if (!res.ok) throw new Error(`the brand site answered ${res.status}`);
-    const img = findImage(await res.text(), res.url);
-    if (!img) throw new Error('no product photo found on the page');
-    const pic = await fetch(img, { headers: { ...HEADERS, Referer: page } });
-    const type = (pic.headers.get('content-type') ?? '').split(';')[0];
-    if (!pic.ok || !EXT[type]) throw new Error(`the photo didn't download (${pic.status} ${type || 'unknown type'})`);
-    const [buf, ext] = await finish(Buffer.from(await pic.arrayBuffer()), EXT[type]);
+    const candidates = findImages(await res.text(), res.url);
+    if (candidates.length === 0) throw new Error('no product photo found on the page');
+    let img = null;
+    let raw = null;
+    let type = '';
+    for (const url of candidates.slice(0, 6)) {
+      const pic = await fetch(url, { headers: { ...HEADERS, Referer: page } });
+      const t = (pic.headers.get('content-type') ?? '').split(';')[0];
+      if (!pic.ok || !EXT[t]) continue;
+      const b = Buffer.from(await pic.arrayBuffer());
+      if (!(await isPlainBackground(b))) continue; // an ad or lifestyle photo, not the product on white
+      [img, raw, type] = [url, b, t];
+      break;
+    }
+    if (!raw) throw new Error(`no plain product photo on the page (found ${candidates.length}, all styled photos or failed downloads)`);
+    const [buf, ext] = await finish(raw, EXT[type]);
     const file = `${p.id}.${ext}`;
     writeFileSync(`${DIR}/${file}`, buf);
     setImageUrl(p.id, `/products/${file}`);
