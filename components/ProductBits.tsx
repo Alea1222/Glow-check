@@ -6,6 +6,7 @@ import type { Product, Video } from '@/lib/types';
 import { useProfile } from './ProfileProvider';
 import { AlertIcon, CheckIcon, PlayIcon } from './Icons';
 import { Bottle, tintOf } from './Bottle';
+import { SaveButton } from './SaveButton';
 
 /** Product photo, or a neutral drawn placeholder until real images are added. */
 export function Thumb({ p, className = '' }: { p: Product; className?: string }) {
@@ -69,10 +70,11 @@ export function ProductCard({ p, all, showCompare = true }: { p: Product; all: P
   const vids = p.videos.length;
 
   return (
-    <div className="flex flex-col gap-3.5 border-b border-line py-5">
+    <div className="relative flex flex-col gap-3.5 border-b border-line py-5">
+      <SaveButton productId={p.id} name={p.name} className="right-0 top-5" />
       <Link href={`/p/${p.id}`} className="flex gap-4 text-ink">
-        <Thumb p={p} className="h-[100px] w-[84px] shrink-0 rounded" />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <Thumb p={p} className="h-[100px] w-[84px] shrink-0 rounded-xl" />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 pr-12">
           <span className="text-sm text-muted">{p.brand}</span>
           <span className="font-display text-[20px] font-extrabold leading-tight">{p.name}</span>
           <span className="mt-1 text-[15px]">

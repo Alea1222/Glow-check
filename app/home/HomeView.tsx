@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
 import { Thumb, TrustMark, VideoPoster } from '@/components/ProductBits';
+import { SaveButton } from '@/components/SaveButton';
 import { CheckIcon, ChevronIcon, PlayIcon, SearchIcon } from '@/components/Icons';
 import { CATEGORY_TREE, slugify } from '@/lib/constants';
 import { lowestPrice, matchFor } from '@/lib/scoring';
@@ -142,7 +143,9 @@ export function HomeView({ products }: { products: Product[] }) {
 
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
             {top.map(({ p, m }) => (
-              <Link key={p.id} href={`/p/${p.id}`} className="group flex flex-col gap-2.5">
+              <div key={p.id} className="relative">
+              <SaveButton productId={p.id} name={p.name} className="right-2.5 top-2.5" />
+              <Link href={`/p/${p.id}`} className="group flex flex-col gap-2.5">
                 <div className="relative overflow-hidden rounded-2xl">
                   <Thumb p={p} className="h-[190px] w-full transition-transform duration-300 group-hover:scale-[1.03] md:h-[240px]" />
                   <span className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-xs font-bold ${m >= 70 ? 'bg-good text-white' : m >= 50 ? 'bg-white text-ink' : 'bg-white/80 text-muted'}`}>
@@ -156,6 +159,7 @@ export function HomeView({ products }: { products: Product[] }) {
                   {p.videos.length > 0 && <span className="text-muted"> · ▶ {p.videos.length}</span>}
                 </p>
               </Link>
+              </div>
             ))}
           </div>
         </section>
