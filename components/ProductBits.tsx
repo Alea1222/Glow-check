@@ -11,7 +11,12 @@ import { Bottle } from './Bottle';
 export function Thumb({ p, className = '' }: { p: Product; className?: string }) {
   if (p.imageUrl) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={p.imageUrl} alt={p.name} className={`bg-soft object-contain ${className}`} />;
+    // Product photos usually have a white background: "multiply" blends it into the soft studio backdrop.
+    return (
+      <div className={`flex items-center justify-center bg-[radial-gradient(ellipse_at_50%_35%,#FFFFFF_0%,#F3F3F1_62%,#E9E8E4_100%)] p-[8%] ${className}`}>
+        <img src={p.imageUrl} alt={p.name} className="h-full w-full object-contain mix-blend-multiply" />
+      </div>
+    );
   }
   // No photo yet: a drawn product, standing in a soft studio light.
   return (

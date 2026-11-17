@@ -69,6 +69,10 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                   Photo: Open Beauty Facts
                 </a>
               )}
+              {p.imageUrl?.startsWith('/products/') && (
+                // Official brand photos, used for the demo only (scripts/fetch-photos.mjs).
+                <span className="max-w-[108px] text-[10px] leading-tight text-muted md:max-w-44">Photo © {p.brand}. Demo only.</span>
+              )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1 pt-1">
               <span className="text-sm text-muted">{p.brand}</span>

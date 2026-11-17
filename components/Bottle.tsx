@@ -113,8 +113,14 @@ type Props = {
 /** A product standing up, with a soft shadow. Decorative: the parent gives the accessible name. */
 export function Bottle({ product: p, left, height = 96, fluid = false, className = '' }: Props) {
   if (p.imageUrl) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={p.imageUrl} alt="" aria-hidden style={fluid ? undefined : { height }} className={`w-auto object-contain ${className}`} />;
+    return (
+      <span className="relative inline-flex items-end" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.imageUrl} alt="" style={fluid ? undefined : { height }} className={`relative w-auto object-contain mix-blend-multiply ${className}`} />
+        {/* soft shadow where it stands */}
+        <span className="absolute -bottom-1 left-[12%] right-[12%] h-2 rounded-[50%] bg-black/20 blur-[3px]" />
+      </span>
+    );
   }
   const shape = shapeOf(p);
   const g = GEO[shape];

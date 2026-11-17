@@ -7,6 +7,8 @@ import { hasSupabase } from '@/lib/supabase/config';
 export const metadata: Metadata = {
   title: 'Glow Check — every beauty review in one place',
   description: 'Compare beauty products by price, real reviews and expert opinion. No ads, no paid rankings.',
+  // Demo: the site uses brands' product photos, so ask search engines not to list it.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };

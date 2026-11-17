@@ -38,7 +38,7 @@ A beauty price-comparison web app: lowest price across stores, reviews from many
 - Only real, verified data. Never invent prices, ratings, quotes, videos or expert opinions. Unknown = null.
 - `expertRating` is null for all products now → score = users × 2/3 + price × 1/3, page says "expert rating pending".
 - Ratings come from ONE named retailer each (`ratingSource`, `ratingUrl`); sponsored filtering not yet applied to those numbers.
-- Product images: only Open Beauty Facts (CC-licensed) or null (drawn placeholder). Don't hotlink retailer images.
+- Product images (demo): official brand photos, downloaded with `npm.cmd run photos` into `public/products/` (never hotlinked), credited "Photo © brand. Demo only." The site is set to noindex. Before a public launch, replace them with licensed images (affiliate feeds, brand permission, Open Beauty Facts or our own photos). Products without a photo show a drawn product.
 - Videos: real YouTube ids; `sponsored` true for brand channels / disclosed ads, false only if the description was checked.
 
 ## Current status (Oct 2026)
@@ -56,7 +56,8 @@ A beauty price-comparison web app: lowest price across stores, reviews from many
 ## Videos, product look and photos (Nov 2026)
 - **TikTok videos**: 26 real TikTok reviews added across the 10 moisturizers (found by web search, Nov 17 2026), after the YouTube ones. They play in TikTok's official embed player. `sponsored`: true when the caption says #ad / #partner / gifted / PR or it's the brand's own account; false only when the caption says it isn't sponsored; otherwise null ("Not checked").
 - **Drawn products** (`components/Bottle.tsx`): shaded jars, pumps, tubes and droppers with caps, gloss and a shadow, used everywhere a product has no photo.
-- **Real photos**: `npm.cmd run images` looks up each product on Open Beauty Facts and prints matches (changes nothing). Check the photo links, then `npm.cmd run images -- --write` (skip wrong ones with `--skip id1,id2`), then `npm.cmd run seed`. The product page credits "Photo: Open Beauty Facts".
+- **Brand photos (demo)**: `npm.cmd run photos` downloads each product's official photo from its brand page (listed in `scripts/product-pages.json`) into `public/products/` and sets imageUrl. If a site blocks it, save the photo by hand as `public/products/<product-id>.jpg` and run it again. Then `npm.cmd run seed`, commit `public/products`, deploy.
+- **Open Beauty Facts photos** (free, licensed alternative): `npm.cmd run images` looks up each product on Open Beauty Facts and prints matches (changes nothing). Check the photo links, then `npm.cmd run images -- --write` (skip wrong ones with `--skip id1,id2`), then `npm.cmd run seed`. The product page credits "Photo: Open Beauty Facts".
 
 ## Next steps (do ONE per message, research with a cheaper model, one agent at a time)
 1. Research + add **Sunscreen** (7 products), then **Cleanser**, **Concealer** (shadeMax on 0–9 scale), **Leave-in** (hair; skinTypes = hair types). Same JSON shape as `data/seed.json`; append to it.
