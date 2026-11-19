@@ -1,5 +1,5 @@
 {
-  "_note": "Real products researched on 2026-10-27. Prices change often; re-check before relying on them. Ratings are from ONE named retailer each (see ratingSource/ratingUrl); sponsored reviews have NOT been filtered for these numbers yet. expertRating is null where no numeric expert rating exists.",
+  "_note": "Real products researched on 2026-10-27. Prices change often; re-check before relying on them. Ratings are from ONE named retailer each (see ratingSource/ratingUrl); sponsored reviews have NOT been filtered for these numbers yet. expertRating is null where no numeric expert rating exists. Sunscreens and cleansers added 2026-11-19: price, rating, reviews and most ingredient lists copied by script from each product's Ulta page (CeraVe lists from cerave.com); TikTok videos checked against TikTok's own page data. The two CeraVe cleanser ratings are Ulta's combined CeraVe cleanser reviews, not product-specific. Supergoop Unseen has no ingredient list yet: Ulta's copy leaves out the active filters.",
   "products": [
     {
       "id": "neutrogena-hydro-boost-water-gel", "brand": "Neutrogena", "name": "Hydro Boost Water Gel", "size": "1.7 oz", "category": "Moisturizer",
@@ -11,7 +11,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 88254, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B00NR1YQHM",
       "howTo": ["Cleanse your face", "Smooth evenly over face and neck", "Use morning and night"],
-      "prices": [{"store": "Amazon", "price": 18.12, "url": "https://www.amazon.com/dp/B00NR1YQHM"}, {"store": "Walmart", "price": 19.97, "url": "https://www.walmart.com/ip/Neutrogena-Hydro-Boost-Water-Gel-Face-Moisturizer-Lotion-with-Hyaluronic-Acid-1-7-oz/40488263"}],
+      "prices": [{"store": "Amazon", "price": 18.12, "url": "https://www.amazon.com/dp/B00NR1YQHM"}, {"store": "Walmart", "price": 19.97, "url": "https://www.walmart.com/ip/Neutrogena-Hydro-Boost-Water-Gel-Face-Moisturizer-Lotion-with-Hyaluronic-Acid-1-7-oz/40488263"}], "pricesChecked": "2026-10-27",
       "reviews": [],
       "experts": [{"who": "Jessie Cheung, MD (board-certified dermatologist)", "source": "Who What Wear", "take": "A great everyday hydrator for normal-to-oily or combination skin that wants light moisture.", "verdict": "recommends", "url": "https://www.whowhatwear.com/beauty/skin/neutrogena-hydro-boost-water-gel-review"}],
       "videos": [
@@ -35,7 +35,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 63991, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B00365DABC",
       "howTo": ["Cleanse at night", "Apply generously to face and neck", "Use every night"],
-      "prices": [{"store": "Amazon", "price": 13.62, "url": "https://www.amazon.com/dp/B00365DABC"}, {"store": "Walmart", "price": 14.97, "url": "https://www.walmart.com/ip/CeraVe-PM-Lotion-Face-Moisturizer-Lotion-for-Night-Use-3-fl-oz/13903360"}, {"store": "Ulta", "price": 19.99, "url": "https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422"}],
+      "prices": [{"store": "Amazon", "price": 13.62, "url": "https://www.amazon.com/dp/B00365DABC"}, {"store": "Walmart", "price": 14.97, "url": "https://www.walmart.com/ip/CeraVe-PM-Lotion-Face-Moisturizer-Lotion-for-Night-Use-3-fl-oz/13903360"}, {"store": "Ulta", "price": 19.99, "url": "https://www.ulta.com/p/pm-facial-moisturizing-lotion-xlsImpprod5140067?sku=2254422"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "3_KkUtwEG5g", "url": "https://www.youtube.com/watch?v=3_KkUtwEG5g", "title": "CeraVe PM Facial Moisturizing Lotion Review | Best for Sensitive & Acne-Prone Skin?", "creator": "selfcare tune", "type": "review", "sponsored": false},
@@ -58,7 +58,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 52522, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B01N9SPQHQ",
       "howTo": ["Cleanse your face", "Apply to face and neck", "Use morning, night or both"],
-      "prices": [{"store": "Amazon", "price": 24.97, "url": "https://www.amazon.com/dp/B01N9SPQHQ"}, {"store": "Walmart", "price": 24.97, "url": "https://www.walmart.com/ip/La-Roche-Posay-Toleriane-Double-Repair-Moisturizer-3-38-fl-oz/355912434"}, {"store": "Ulta", "price": 25.99, "url": "https://www.ulta.com/p/toleriane-double-repair-face-moisturizer-with-niacinamide-xlsImpprod16011007?sku=2509730"}],
+      "prices": [{"store": "Amazon", "price": 24.97, "url": "https://www.amazon.com/dp/B01N9SPQHQ"}, {"store": "Walmart", "price": 24.97, "url": "https://www.walmart.com/ip/La-Roche-Posay-Toleriane-Double-Repair-Moisturizer-3-38-fl-oz/355912434"}, {"store": "Ulta", "price": 25.99, "url": "https://www.ulta.com/p/toleriane-double-repair-face-moisturizer-with-niacinamide-xlsImpprod16011007?sku=2509730"}], "pricesChecked": "2026-10-27",
       "reviews": [],
       "experts": [{"who": "Corey L. Hartman, MD, FAAD", "source": "Who What Wear", "take": "Calls it the best moisturizer at the drugstore: rich-feeling but oil-free, and helps restore the skin barrier.", "verdict": "recommends", "url": "https://www.whowhatwear.com/dermatologist-recommended-moisturizers"}],
       "videos": [
@@ -81,7 +81,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 26363, "siteCount": 1, "ratingSource": "Amazon", "ratingUrl": "https://www.amazon.com/dp/B08BW46XXK",
       "howTo": ["Cleanse your face", "Apply a thin layer", "Use day or night as needed"],
-      "prices": [{"store": "Amazon", "price": 13.97, "url": "https://www.amazon.com/dp/B08BW46XXK"}, {"store": "Ulta", "price": 18.99, "url": "https://www.ulta.com/p/daily-facial-moisturizer-with-hyaluronic-acid-ceramides-pimprod2042403?sku=2619671"}],
+      "prices": [{"store": "Amazon", "price": 13.97, "url": "https://www.amazon.com/dp/B08BW46XXK"}, {"store": "Ulta", "price": 18.99, "url": "https://www.ulta.com/p/daily-facial-moisturizer-with-hyaluronic-acid-ceramides-pimprod2042403?sku=2619671"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "jBze-X9J-nI", "url": "https://www.youtube.com/watch?v=jBze-X9J-nI", "title": "Vanicream daily facial moisturizer review & Vanicream favorites", "creator": "Dr Dray", "type": "review", "sponsored": false},
@@ -103,7 +103,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 2236, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/natural-moisturizing-factors-hyaluronic-acid-daily-moisturizer-pimprod2007113?sku=2551163",
       "howTo": ["Apply serums first", "Smooth all over your face", "Use as needed"],
-      "prices": [{"store": "Sephora", "price": 12.50, "url": "https://www.sephora.com/product/the-ordinary-deciem-natural-moisturizing-factors-ha-P427414"}, {"store": "Ulta", "price": 12.50, "url": "https://www.ulta.com/p/natural-moisturizing-factors-hyaluronic-acid-daily-moisturizer-pimprod2007113?sku=2551163"}, {"store": "Amazon", "price": 12.50, "url": "https://www.amazon.com/dp/B07N74F8NP"}],
+      "prices": [{"store": "Sephora", "price": 12.50, "url": "https://www.sephora.com/product/the-ordinary-deciem-natural-moisturizing-factors-ha-P427414"}, {"store": "Ulta", "price": 12.50, "url": "https://www.ulta.com/p/natural-moisturizing-factors-hyaluronic-acid-daily-moisturizer-pimprod2007113?sku=2551163"}, {"store": "Amazon", "price": 12.50, "url": "https://www.amazon.com/dp/B07N74F8NP"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "6gQDmFkMBfE", "url": "https://www.youtube.com/watch?v=6gQDmFkMBfE", "title": "How to use The Ordinary Natural Moisturizing Factors + HA | Honest Review", "creator": "Oluchi Onuigbo", "type": "howto", "sponsored": false},
@@ -125,7 +125,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.5, "ratingAll": 4.5, "reviewCount": 5672, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/ultra-repair-cream-intense-hydration-moisturizer-xlsImpprod13491031?sku=2295764",
       "howTo": ["Cleanse your skin", "Apply to face or body", "Use at least twice a day"],
-      "prices": [{"store": "Sephora", "price": 42.00, "url": "https://www.sephora.com/product/ultra-repair-cream-intense-hydration-P248407?skuId=2940161"}, {"store": "Ulta", "price": 42.00, "url": "https://www.ulta.com/p/ultra-repair-cream-intense-hydration-moisturizer-xlsImpprod13491031?sku=2295764"}],
+      "prices": [{"store": "Sephora", "price": 42.00, "url": "https://www.sephora.com/product/ultra-repair-cream-intense-hydration-P248407?skuId=2940161"}, {"store": "Ulta", "price": 42.00, "url": "https://www.ulta.com/p/ultra-repair-cream-intense-hydration-moisturizer-xlsImpprod13491031?sku=2295764"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "HteBpGsUt70", "url": "https://www.youtube.com/watch?v=HteBpGsUt70", "title": "First Aid Beauty Ultra Repair Cream REVIEW and DEMO!", "creator": "Shundara", "type": "review", "sponsored": false},
@@ -147,7 +147,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 4365, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/dramatically-differentmoisturizing-gel-face-xlsImpprod10791745?sku=2153924",
       "howTo": ["Cleanse your face", "Smooth over face and throat", "Use twice a day"],
-      "prices": [{"store": "Ulta", "price": 34.00, "url": "https://www.ulta.com/p/dramatically-differentmoisturizing-gel-face-xlsImpprod10791745?sku=2153924"}, {"store": "Amazon", "price": 34.00, "url": "https://www.amazon.com/dp/B003JRI3OG"}],
+      "prices": [{"store": "Ulta", "price": 34.00, "url": "https://www.ulta.com/p/dramatically-differentmoisturizing-gel-face-xlsImpprod10791745?sku=2153924"}, {"store": "Amazon", "price": 34.00, "url": "https://www.amazon.com/dp/B003JRI3OG"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "l4kGCw8-3Ts", "url": "https://www.youtube.com/watch?v=l4kGCw8-3Ts", "title": "Review of Clinique Dramatically Different Moisturizing Gel For Oily Skin", "creator": "Family Hughs Reviews", "type": "review", "sponsored": false},
@@ -167,7 +167,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 7208, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/ultra-facial-cream-with-squalane-pimprod2002804?sku=2540233",
       "howTo": ["Cleanse and tone", "Apply a dime-sized amount", "Use morning and night"],
-      "prices": [{"store": "Amazon", "price": 29.25, "url": "https://www.amazon.com/dp/B004JVSGWU"}, {"store": "Sephora", "price": 39.00, "url": "https://www.sephora.com/product/ultra-facial-cream-P421996"}, {"store": "Ulta", "price": 39.00, "url": "https://www.ulta.com/p/ultra-facial-cream-with-squalane-pimprod2002804?sku=2540233"}],
+      "prices": [{"store": "Amazon", "price": 29.25, "url": "https://www.amazon.com/dp/B004JVSGWU"}, {"store": "Sephora", "price": 39.00, "url": "https://www.sephora.com/product/ultra-facial-cream-P421996"}, {"store": "Ulta", "price": 39.00, "url": "https://www.ulta.com/p/ultra-facial-cream-with-squalane-pimprod2002804?sku=2540233"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "P1GtAJMBPYs", "url": "https://www.youtube.com/watch?v=P1GtAJMBPYs", "title": "Kiehl's Ultra Facial Cream: Worth the Hype? Honest Review + Tutorial", "creator": "Katie Hoke", "type": "howto", "sponsored": false},
@@ -190,7 +190,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 8651, "siteCount": 1, "ratingSource": "Sephora", "ratingUrl": "https://www.sephora.com/product/protini-tm-polypeptide-cream-P427421",
       "howTo": ["Cleanse and dry your skin", "Apply morning and night", "Can be mixed with other serums"],
-      "prices": [{"store": "Amazon", "price": 53.70, "url": "https://www.amazon.com/dp/B07934S6WK"}, {"store": "Sephora", "price": 72.00, "url": "https://www.sephora.com/product/protini-tm-polypeptide-cream-P427421"}, {"store": "Ulta", "price": 72.00, "url": "https://www.ulta.com/p/protini-polypeptide-firming-moisturizer-pimprod2028061?sku=2588434"}],
+      "prices": [{"store": "Amazon", "price": 53.70, "url": "https://www.amazon.com/dp/B07934S6WK"}, {"store": "Sephora", "price": 72.00, "url": "https://www.sephora.com/product/protini-tm-polypeptide-cream-P427421"}, {"store": "Ulta", "price": 72.00, "url": "https://www.ulta.com/p/protini-polypeptide-firming-moisturizer-pimprod2028061?sku=2588434"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "EdNj-sNLG0Q", "url": "https://www.youtube.com/watch?v=EdNj-sNLG0Q", "title": "Drunk Elephant Protini Polypeptide Cream Review", "creator": "AlexyaTV", "type": "review", "sponsored": false},
@@ -213,7 +213,7 @@
       "expertRating": null, "expertTake": "",
       "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 4986, "siteCount": 1, "ratingSource": "Sephora", "ratingUrl": "https://www.sephora.com/product/the-water-cream-P418218",
       "howTo": ["Scoop a pearl-sized amount", "Massage onto face and neck in upward strokes", "Use morning and night"],
-      "prices": [{"store": "Sephora", "price": 74.00, "url": "https://www.sephora.com/product/the-water-cream-P418218"}, {"store": "Amazon", "price": 74.00, "url": "https://www.amazon.com/dp/B072NNC2LR"}],
+      "prices": [{"store": "Sephora", "price": 74.00, "url": "https://www.sephora.com/product/the-water-cream-P418218"}, {"store": "Amazon", "price": 74.00, "url": "https://www.amazon.com/dp/B072NNC2LR"}], "pricesChecked": "2026-10-27",
       "reviews": [], "experts": [],
       "videos": [
         {"platform": "YouTube", "videoId": "6jQ3B7RpGR0", "url": "https://www.youtube.com/watch?v=6jQ3B7RpGR0", "title": "Tatcha Water Cream Review — is it worth it?", "creator": "Trevor Ritchie", "type": "review", "sponsored": false},
@@ -224,6 +224,333 @@
         {"platform": "TikTok", "videoId": "7132282551258942763", "url": "https://www.tiktok.com/@millennialrx/video/7132282551258942763", "title": "A pharmacist's take on The Water Cream ingredients", "creator": "@millennialrx", "type": "review", "sponsored": null},
         {"platform": "TikTok", "videoId": "7404952177136995615", "url": "https://www.tiktok.com/@golloria/video/7404952177136995615", "title": "Tatcha Water Cream hydration review", "creator": "@golloria", "type": "review", "sponsored": null},
         {"platform": "TikTok", "videoId": "7151522336569609514", "url": "https://www.tiktok.com/@meganmauk/video/7151522336569609514", "title": "Trying the $69 Tatcha Water Cream", "creator": "@meganmauk", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "la-roche-posay-anthelios-melt-in-milk-spf-60", "brand": "La Roche-Posay", "name": "Anthelios Melt-In Milk Sunscreen SPF 60", "size": "3.0 oz", "category": "Sunscreen",
+      "texture": "Velvety lotion", "fragrance": false, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["avobenzone", "homosalate", "octisalate", "octocrylene", "glycerin"], "awards": [],
+      "ingredients": ["Avobenzone 3%", "Homosalate 10%", "Octisalate 5%", "Octocrylene 7%", "Water", "Styrene/Acrylates Copolymer", "Dimethicone", "Polymethylsilsesquioxane", "Butyloctyl Salicylate", "Glycerin", "Alcohol Denat", "Poly C10-30 Alkyl Acrylate", "Caprylyl Methicone", "Trisiloxane", "Acrylates/Dimethicone Copolymer", "Diethylhexyl Syringylidenemalonate", "Peg-100 Stearate", "Glyceryl Stearate", "Phenoxyethanol", "Potassium Cetyl Phosphate", "Propylene Glycol", "Caprylyl Glycol", "Peg-8 Laurate", "Acrylates/C10-30 Alkyl Acrylate Crosspolymer", "Triethanolamine", "Tocopherol", "Inulin Lauryl Carbamate", "Disodium Edta", "P-Anisic Acid", "Caprylic/Capric Triglyceride", "Xanthan Gum", "Cassia Alata Leaf Extract", "Maltodextrin", "Sodium Dodecylbenzenesulfonate"], "ingredientsUrl": "https://www.ulta.com/p/anthelios-melt-in-milk-body-face-sunscreen-spf-60-pimprod2018267?sku=2570181",
+      "keyIngredients": [{"name": "Cell-Ox Shield", "does": "UVA/UVB filters plus antioxidants"}, {"name": "Senna alata extract", "does": "Antioxidant, defends against free radicals"}, {"name": "Thermal spring water", "does": "Soothes"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Smooth and non-greasy on many skin types, including sensitive skin.", "complaint": "Some with oily skin find it heavy or greasy, and it can pill.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.4, "ratingAll": 4.4, "reviewCount": 2077, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/anthelios-melt-in-milk-body-face-sunscreen-spf-60-pimprod2018267?sku=2570181",
+      "howTo": ["Apply generously 15 minutes before sun exposure", "Reapply after 80 minutes of swimming or sweating, right after towel drying, or at least every 2 hours"],
+      "prices": [{"store": "Ulta", "price": 28.99, "url": "https://www.ulta.com/p/anthelios-melt-in-milk-body-face-sunscreen-spf-60-pimprod2018267?sku=2570181"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 1, "body": "This sunscreen is NOT good it feels so heavy on the skin and pills also it stinks like chemicals and dried my skin out.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "all time favorite sunscreen!! i have tan sensitive skin (eczema, acne prone) and this sunscreen has made my life so much better. doesn't burn or feel greasy, on the contrary my skin feels smooth!! no white cast either!!", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "Not only is this moisturizing, it also protects my skin from the sun and I have no sensitivities to it. It's feels so lightweight it's a part of my daily routine now", "skinType": null, "flag": "free"},
+        {"source": "Ulta", "rating": 5, "body": "I have always loved La Roche-Posay products and was so excited to try this one out. It did not disappoint! I love this product and the fact that it doesn't feel like an ordinary sunscreen", "skinType": null, "flag": "free"}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7377495601010789675", "url": "https://www.tiktok.com/@skenwithken/video/7377495601010789675", "title": "Anthelios Melt-in Milk SPF 60 review (oily, acne-prone skin)", "creator": "@skenwithken", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7376613215943281966", "url": "https://www.tiktok.com/@._taramd/video/7376613215943281966", "title": "Dermatologist tries Anthelios Melt-In Milk: cast test", "creator": "@._taramd", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7232822117048323370", "url": "https://www.tiktok.com/@albert.tina/video/7232822117048323370", "title": "Anthelios Melt-In Milk SPF 60 review", "creator": "@albert.tina", "type": "review", "sponsored": false},
+        {"platform": "TikTok", "videoId": "7237856514529037614", "url": "https://www.tiktok.com/@brownskinderm/video/7237856514529037614", "title": "Anthelios Melt-in Milk for summer", "creator": "@brownskinderm", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "supergoop-unseen-sunscreen-spf-50", "brand": "Supergoop!", "name": "Unseen Sunscreen SPF 50", "size": "1.7 oz", "category": "Sunscreen",
+      "texture": "Clear gel", "fragrance": false, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["bisabolol", "meadowfoam seed oil", "dimethicone"], "awards": [],
+      "ingredients": null,
+      "keyIngredients": [{"name": "Bisabolol + licorice root", "does": "Soothes, helps skin clarity"}, {"name": "Meadowfoam seed oil", "does": "Locks in moisture"}, {"name": "Marine algae", "does": "Antioxidant"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Weightless, non-greasy and works as a primer under makeup.", "complaint": "",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.7, "ratingAll": 4.7, "reviewCount": 1109, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/unseen-sunscreen-spf-50-invisible-sun-protection-pimprod2049447?sku=2632648",
+      "howTo": ["Apply generously and evenly to face and neck as the last skincare step", "Wait 30 seconds before makeup", "If it is your only SPF: apply 15 minutes before sun; reapply at least every 2 hours or after 40 minutes of swimming or sweating"],
+      "prices": [{"store": "Ulta", "price": 38.0, "url": "https://www.ulta.com/p/unseen-sunscreen-spf-50-invisible-sun-protection-pimprod2049447?sku=2632648"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "Unseen is my favorite, I wear sunscreen all year long every3 hours of exposed to sunlight. I have tried so many different options with matte effect and came to the conclusion that I wouldn't change unseen sunscreen with anything!!!", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "This stuff is so lightweight and comfortable are we SURE this has UVA/UVB protection?? Because it is so comfortable!!!", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I have used anout 15 differwnt brands for facial sunscren now, this is my absolute go to for a good primer/spf mix. The texture alsmot reminds me of a smashbox primer, goes on absolutely clear and feels extrmely lightweight its practically unoticable. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I bought the mini to try it out on a recent trip. I absolutely loved it!!! Super weighless, non-greasy. Most othe sun screens tend to drip into my eyes and irritate them, not this one. I could reapply without worrying if I had white cast somewhere on my face. …", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7644696915409472782", "url": "https://www.tiktok.com/@tyshonlawrence/video/7644696915409472782", "title": "Trying Supergoop Unseen for the first time", "creator": "@tyshonlawrence", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7460717172780780831", "url": "https://www.tiktok.com/@whitneymadueke/video/7460717172780780831", "title": "Unseen Sunscreen SPF 50 with makeup", "creator": "@whitneymadueke", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7546020465114877191", "url": "https://www.tiktok.com/@missdarcei/video/7546020465114877191", "title": "Unseen Sunscreen SPF 50: clear on every skin tone?", "creator": "@missdarcei", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "cerave-hydrating-mineral-sunscreen-spf-30-sheer-tint", "brand": "CeraVe", "name": "Hydrating Mineral Sunscreen SPF 30 Sheer Tint", "size": "1.7 oz", "category": "Sunscreen",
+      "texture": "Tinted lotion", "fragrance": false, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["zinc oxide", "titanium dioxide", "ceramides", "niacinamide", "hyaluronic acid"], "awards": [],
+      "ingredients": ["Titanium Dioxide 5.5%", "Zinc Oxide 10%", "Water", "C12-15 Alkyl Benzoate", "Isohexadecane", "Isononyl Isononanoate", "Dicaprylyl Ether", "Peg-30 Dipolyhydroxystearate", "Triethylhexanoin", "Polyglyceryl-4 Isostearate", "Dicaprylyl Carbonate", "Ethylene/Acrylic Acid Copolymer", "Triethanolamine", "Silica", "Poly C10-30 Alkyl Acrylate", "Stearic Acid", "Ceramide NP", "Ceramide AP", "Ceramide EOP", "Carbomer", "Niacinamide", "Cetearyl Alcohol", "Triethoxycaprylylsilane", "Behentrimonium Methosulfate", "Sodium Chloride", "Salicylic Acid", "Sodium Hyaluronate", "Sodium Lauroyl Lactylate", "Cholesterol", "Aluminum Stearate", "Alumina", "Aluminum Hydroxide", "Iron Oxides", "Phenoxyethanol", "P-Anisic Acid", "Chlorphenesin", "Tocopherol", "Disodium EDTA", "Disodium Stearoyl Glutamate", "Propylene Carbonate", "Citric Acid", "Caprylyl Glycol", "Capryloyl Salicylic Acid", "Caprylic/Capric Triglyceride", "Diethylhexyl Syringylidenemalonate", "Disteardimonium Hectorite", "Xanthan Gum", "Phytosphingosine", "Polyhydroxystearic Acid", "Ethylhexylglycerin"], "ingredientsUrl": "https://www.cerave.com/sunscreen/face/hydrating-mineral-sunscreen-spf-30-face-sheer-tint-medium",
+      "keyIngredients": [{"name": "Zinc oxide + titanium dioxide", "does": "Mineral UV filters"}, {"name": "Ceramides", "does": "Support the skin barrier"}, {"name": "Niacinamide", "does": "Calms skin"}, {"name": "Hyaluronic acid", "does": "Holds in moisture"}],
+      "shadeMax": null, "whiteCast": true, "imageUrl": "/products/cerave-hydrating-mineral-sunscreen-spf-30-sheer-tint.webp",
+      "love": "Some buyers call it a staple they will keep using.", "complaint": "Some find it heavy or greasy, and the deep shade can look grey on darker skin.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.1, "ratingAll": 4.1, "reviewCount": 1939, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/hydrating-mineral-sunscreen-face-lotion-with-sheer-tint-spf-30-pimprod2013299?sku=2559459",
+      "howTo": ["Apply liberally 15 minutes before sun exposure", "Reapply at least every 2 hours", "Not water resistant: use a water-resistant sunscreen if swimming or sweating"],
+      "prices": [{"store": "Ulta", "price": 16.99, "url": "https://www.ulta.com/p/hydrating-mineral-sunscreen-face-lotion-with-sheer-tint-spf-30-pimprod2013299?sku=2559459"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 2, "body": "THEN DEFINITELY GRAB THIS! The smell is crazy. It is also greasier than rubbing a McDonalds goodmorning breakfast hashbrown on your face.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 2, "body": "Tint color was decent, spreads fairly easily but the finish is very heavy and greasy feeling/looking. Also I noticed it makes my face sweat more than usual, feels very occlusive. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 1, "body": "I am shade 470/480 in Haus Labs Foundation. I used this on my face in the deep shade and while it feels nice on the skin, it leaves a noticeable hue. Like a blue/gray/purple tint that is seen and very apparent if you're in the sun or well lit areas.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "a staple - only sunscreen i used and will use forever, hope it never discontinues", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "6961133904069807365", "url": "https://www.tiktok.com/@bloves.beauty/video/6961133904069807365", "title": "CeraVe sheer tint mineral sunscreen try-on", "creator": "@bloves.beauty", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7487276438828305710", "url": "https://www.tiktok.com/@sb143x/video/7487276438828305710", "title": "CeraVe sheer tint hydrating sunscreen", "creator": "@sb143x", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7375404995153349931", "url": "https://www.tiktok.com/@dermdude/video/7375404995153349931", "title": "Dermatologist on CeraVe Mineral Sheer Tint", "creator": "@dermdude", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "black-girl-sunscreen-spf-30", "brand": "Black Girl Sunscreen", "name": "Moisturizing Sunscreen Lotion SPF 30", "size": "3.0 oz", "category": "Sunscreen",
+      "texture": "Sheer lotion", "fragrance": false, "essentialOils": false, "skinTypes": [],
+      "actives": ["avobenzone", "homosalate", "octisalate", "octocrylene", "jojoba oil", "avocado oil"], "awards": [],
+      "ingredients": ["Avobenzone 3%", "Homosalate 10%", "Octisalate 5%", "Octocrylene 2.75%", "Acrylates/C10-30 Alkyl Acrylate Crosspolymer", "Acrylates/C12-22 Alkyl Methacrylate Copolymer", "Aloe Barbadensis Leaf Juice", "Butylphthalimide", "Carbomer", "Daucus Carota Sativa (Carrot) Seed Oil", "Disodium EDTA", "Ethylhexylglycerin", "Helianthus Anuus (Sunflower) Seed Oil", "Hydroxypropyl Methylcellulose", "Isopropylphthalimide", "Lecithin", "Persea Gratissima (Avocado) Oil", "Phenoxyethanol", "Propylene Glycol", "Simmondsia Chinensis (Jojoba) Seed Oil", "Sodium Hydroxide", "Sorbitan Oleate", "Theobroma Cacao (Cocoa) Seed Butter", "Tocopheryl Acetate", "Water"], "ingredientsUrl": "https://www.ulta.com/p/moisturizing-sunscreen-lotion-spf-30-pimprod2021860?sku=2577186",
+      "keyIngredients": [{"name": "Jojoba, cacao and avocado", "does": "Moisturize"}, {"name": "Sheer chemical filters", "does": "Dry clear with no white cast"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Goes on sheer with no white cast and leaves a moisturized glow.", "complaint": "",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 1225, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/moisturizing-sunscreen-lotion-spf-30-pimprod2021860?sku=2577186",
+      "howTo": ["Apply 15 minutes before sun exposure", "Reapply after 80 minutes of swimming or sweating, and at least every 2 hours"],
+      "prices": [{"store": "Ulta", "price": 16.99, "url": "https://www.ulta.com/p/moisturizing-sunscreen-lotion-spf-30-pimprod2021860?sku=2577186"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "This sunscreen is made for us with black skin. It provides sun protection but eliminates the white film and drying effect. It contains oils that moisturize our skin and it doesn't feel like you are wearing sunscreen at all. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I haven't bought a lot of sunscreen, so I have little to compare this against. But it goes on smoothly, leaves a nice glow with no white cast, and seems to work well. I use it on my body (and use another brand's SPF 30 facial lotion) with no issues.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "i absolutely love this sunscreen because it goes on sheer without any white residue. I'm encouraged to use it regularly because of its consistency and lack of fragrancee. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I absolutely love this sunscreen. It is moisturizing and feels great on the skin. This is my first time purchasing this sunscreen and I am glad I did.", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7298582154647260447", "url": "https://www.tiktok.com/@dermdude/video/7298582154647260447", "title": "Dermatologist’s honest thoughts on Black Girl Sunscreen", "creator": "@dermdude", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7273998833221242155", "url": "https://www.tiktok.com/@tiffanicvd/video/7273998833221242155", "title": "Trying Black Girl Sunscreen: honest review", "creator": "@tiffanicvd", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7633880861301132557", "url": "https://www.tiktok.com/@tyshonlawrence/video/7633880861301132557", "title": "Black Girl Sunscreen first try: cast test", "creator": "@tyshonlawrence", "type": "review", "sponsored": null}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "la-roche-posay-anthelios-uv-air-spf-50", "brand": "La Roche-Posay", "name": "Anthelios UV Air Serum Sunscreen SPF 50", "size": "1.7 oz", "category": "Sunscreen",
+      "texture": "Light serum", "fragrance": false, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["avobenzone", "homosalate", "octisalate", "octocrylene", "niacinamide", "glycerin"], "awards": [],
+      "ingredients": ["Avobenzone 3%", "Homosalate 7%", "Octisalate 5%", "Octocrylene 7%", "Water", "Glycerin", "C15-19 Alkane", "Niacinamide", "Propanediol", "C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer", "Tocopherol", "Caprylic/Capric Triglyceride", "Caprylyl Glycol", "Cassia Alata Leaf Extract", "Cetearyl Alcohol", "Citric Acid", "Diethylhexyl Syringylidenemalonate", "Glyceryl Stearate", "Helianthus Annuus (Sunflower) Seed Wax", "Hydroxyacetophenone", "Hydroxypropyl Starch Phosphate", "Jojoba Esters", "Maltodextrin", "Pentylene Glycol", "Polyglycerin-3", "Sclerotium Gum", "Sodium Hyaluronate", "Sodium Hydroxide", "Sodium Starch Octenylsuccinate", "Sodium Stearoyl Glutamate", "Trisodium Ethylenediamine Disuccinate"], "ingredientsUrl": "https://www.ulta.com/p/anthelios-uv-air-daily-supercharged-serum-sunscreen-spf-50-pimprod2056248?sku=2650484",
+      "keyIngredients": [{"name": "Cell-Ox Shield", "does": "UVA/UVB filters plus antioxidants"}, {"name": "Niacinamide", "does": "Helps even skin tone"}, {"name": "Glycerin + sodium hyaluronate", "does": "Hydrate"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Very lightweight, blends in with no white cast.", "complaint": "Some find it sticky or shiny under makeup.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.8, "ratingAll": 4.8, "reviewCount": 1721, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/anthelios-uv-air-daily-supercharged-serum-sunscreen-spf-50-pimprod2056248?sku=2650484",
+      "howTo": ["Apply generously 15 minutes before sun exposure", "Use as the last skincare step, alone or under makeup", "Reapply at least every 2 hours"],
+      "prices": [{"store": "Ulta", "price": 39.99, "url": "https://www.ulta.com/p/anthelios-uv-air-daily-supercharged-serum-sunscreen-spf-50-pimprod2056248?sku=2650484"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "been using this brand for years, ultra light ultra soft and not oily at all! perfect!", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 2, "body": "very sticky, doesnt feel great under make up, makes me look so oily.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "Anthelios UVAir mineral sunscreen is truly light as air. The mineral sunscreen doesnt leave any white hues, leaves the skin with a sheen finish. Worked well on my sensitive skin.", "skinType": null, "flag": "free"},
+        {"source": "Ulta", "rating": 5, "body": "This is super lightweight sunscreen it didn't leave me a white cast it went on super smooth the texture is thin and i would say it looks super good underneath makeup!", "skinType": null, "flag": "free"}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7523280432809512214", "url": "https://www.tiktok.com/@abs.tract_/video/7523280432809512214", "title": "Anthelios UV Air on dark skin", "creator": "@abs.tract_", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7537655974966889758", "url": "https://www.tiktok.com/@glowbyramon/video/7537655974966889758", "title": "Anthelios UV Air SPF 50 review: worth it?", "creator": "@glowbyramon", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7635007513422826766", "url": "https://www.tiktok.com/@sarahpalmyra/video/7635007513422826766", "title": "Anthelios UV Air over makeup", "creator": "@sarahpalmyra", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7500928549151329543", "url": "https://www.tiktok.com/@simonescribes/video/7500928549151329543", "title": "Anthelios UV Air review", "creator": "@simonescribes", "type": "review", "sponsored": null}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "vacation-shake-shake-spf-50-mineral-milk", "brand": "Vacation", "name": "Shake Shake SPF 50 Mineral Milk", "size": "1.7 oz", "category": "Sunscreen",
+      "texture": "Watery milk", "fragrance": true, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["zinc oxide", "niacinamide", "hyaluronic acid", "ceramides", "squalane"], "awards": [],
+      "ingredients": ["Zinc Oxide 20.5%", "Aloe Barbadensis (Aloe Vera) Leaf Juice", "Butyloctyl Salicylate", "Butyrospermum Parkii (Shea) Oil", "C12-15 Alkyl Benzoate", "Camellia Sinensis (White Tea) Leaf Extract", "Caprylhydroxamic Acid", "Caprylic/Capric Triglyceride", "Carbomer", "Ceramide AP", "Ceramide EOP", "Ceramide NP", "Cholesterol", "Cucumis Sativus (Cucumber) Fruit Extract", "Dihydro Myrcenol", "Diisostearoyl Polyglyceryl-3 Dimer Dilinoleate", "Dimethicone", "Ethylhexyl Methoxycrylene", "Ethylhexyl Olivate", "Ethylhexylglycerin", "Ferulic Acid", "Floralozone", "Glycerin", "Gossypium Herbaceum (Cotton) Seed Oil", "Hexyl Cinnamic Aldehyde", "Hyaluronic Acid", "Isododecane", "Magnesium Sulfate", "Methyl Octyne Carbonate", "Niacinamide (Vitamin B3)", "Passiflora Edulis (Passion Fruit) Seed Oil", "Phenoxyethanol", "Phytosphingosine", "Polyglyceryl-3 Oleate", "Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate", "Polyglyceryl-4 Isostearate", "Polyhydroxystearic Acid", "Scentenal", "Sodium Benzoate", "Sodium Gluconate", "Sodium Lauroyl Lactylate", "Squalane", "sr-Hydrozoan Polypeptide-1", "Tocopherol (Vitamin E)", "Triethoxycaprylylsilane", "Undecavertol", "Water", "Xanthan Gum"], "ingredientsUrl": "https://www.ulta.com/p/shake-shake-spf-50-mineral-milk-face-sunscreen-pimprod2044960?sku=2623029",
+      "keyIngredients": [{"name": "Non-nano zinc oxide", "does": "Mineral UV filter"}, {"name": "Hyaluronic acid + niacinamide", "does": "Hydrate"}, {"name": "Ceramides + peptides", "does": "Support the skin barrier"}],
+      "shadeMax": null, "whiteCast": true, "imageUrl": null,
+      "love": "Light for a mineral sunscreen and gentle on sensitive skin.", "complaint": "Some feel oily all day or see a white cast.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.5, "ratingAll": 4.5, "reviewCount": 541, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/shake-shake-spf-50-mineral-milk-face-sunscreen-pimprod2044960?sku=2623029",
+      "howTo": ["Shake hard", "Apply liberally 15 minutes before sun as the last skincare step", "Reapply every 2 hours; not water resistant"],
+      "prices": [{"store": "Ulta", "price": 27.0, "url": "https://www.ulta.com/p/shake-shake-spf-50-mineral-milk-face-sunscreen-pimprod2044960?sku=2623029"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 3, "body": "The milky consistency made me think it would just be apply and go…. However it just doesn't absorb or melt with your skin. It sits there and leaves this weird oily film that just makes my make up slide off", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "This sunscreen blends in really well and sits great under makeup. It smells great and is lightweight for a mineral sunscreen. It runs a bit on the dewy side so if i wear by itself I tap on a pressed powder on my t-zone.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 1, "body": "I was excited to try this because I love mineral sunscreens for my face, and I thought it might be like a cheaper option for the Shiseido Urban Environment sunscreen. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 4, "body": "Pros: doesnt burn my sensitive skin and does provide sun protection \nCons: I feel very oily all day until I remove it and there is a white cast.", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7360116387471232298", "url": "https://www.tiktok.com/@krystalkbeauty/video/7360116387471232298", "title": "In-depth review: Vacation Shake Shake SPF 50", "creator": "@krystalkbeauty", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7358938460650097963", "url": "https://www.tiktok.com/@shelbo519/video/7358938460650097963", "title": "Shake Shake after an hour in direct sun", "creator": "@shelbo519", "type": "review", "sponsored": null}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "tula-protect-glow-spf-30", "brand": "TULA", "name": "Protect + Glow Daily Sunscreen Gel SPF 30", "size": "1.7 oz", "category": "Sunscreen",
+      "texture": "Glowy gel", "fragrance": true, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["avobenzone", "homosalate", "octisalate", "ectoin", "lactococcus ferment lysate"], "awards": [],
+      "ingredients": ["Avobenzone 3%", "Homosalate 10%", "Octisalate 5%", "Aqua/Water/Eau", "Butyloctyl Salicylate", "Pentylene Glycol", "Lactococcus Ferment Lysate", "1,2-Hexanediol", "Silica", "Ectoin", "Glycerin", "Arginine", "Hydroxyectoin", "Ananas Sativus (Pineapple) Fruit Extract", "Carica Papaya (Papaya) Fruit Extract", "Lactic Acid", "Camellia Sinensis Leaf Extract", "Hedychium Coronarium Root Extract", "Triethyl Citrate", "Citrus Aurantium Dulcis (Orange) Peel Extract", "Citrus Limon (Lemon) Peel Extract", "Pyrus Communis (Pear) Fruit Extract", "Pyrus Malus (Apple) Fruit Extract", "Rubus Idaeus (Raspberry) Fruit Extract", "Vanilla Planifolia Fruit Extract", "Pimpinella Anisum Fruit Extract", "Mica", "Tocopherol", "Ammonium Acryloyldimethyltaurate/VP Copolymer", "Synthetic Fluorphlogopite", "Hydrolyzed Wheat Protein/PVP Crosspolymer", "Carbomer", "Dibutyl Lauroyl Glutamide", "Dibutyl Ethylhexanoyl Glutamide", "Propanediol", "Trisodium Ethylenediamine Disuccinate", "Sodium Chloride", "Sodium Benzoate", "Ethylhexylglycerin", "Tin Oxide", "Phenoxyethanol", "Titanium Dioxide (CI 77891) (may contain)"], "ingredientsUrl": "https://www.ulta.com/p/protect-glow-daily-sunscreen-gel-broad-spectrum-spf-30-pimprod2016249?sku=2562776",
+      "keyIngredients": [{"name": "Prebiotics", "does": "Help keep skin balanced"}, {"name": "Butterfly ginger root", "does": "Antioxidant against blue light and pollution"}, {"name": "Pineapple + papaya", "does": "Help even skin tone"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Hydrating with a dewy glow and no white cast.", "complaint": "Some had pilling, greasiness or itching.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.5, "ratingAll": 4.5, "reviewCount": 3404, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/protect-glow-daily-sunscreen-gel-broad-spectrum-spf-30-pimprod2016249?sku=2562776",
+      "howTo": ["Apply liberally to face as the last skincare step, 15 minutes before sun", "Reapply every 2 hours"],
+      "prices": [{"store": "Ulta", "price": 38.0, "url": "https://www.ulta.com/p/protect-glow-daily-sunscreen-gel-broad-spectrum-spf-30-pimprod2016249?sku=2562776"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "Ive been buying this product for 2-3 years now. This a staple in my skin care regimen. It leaves your skin feeling hydrated without being heavy. The glow is BEAUTIFUL and can be worn by itself but is also great under makeup. 10/10", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 1, "body": "Thanks goodness I got this at a discount because after using this within my routine, it was the worse product ever to touch my face. It left my skin greasy, the formula pilled, and there was white cast even though the brand claims it to be gel. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 1, "body": "The very first use it was chunky and made my skin itch. I thought i just needed to massage the sunscreen more since it was the first use. I gave it another chance and massaged it for a good 10 minutes and NOPE! It was still chunky and left me GREASY. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 3, "body": "like the title said, i wanted to love this. it ended up just looking greasy instead of glowy, and it pilled on my skin which is just gross.", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7097377672916929834", "url": "https://www.tiktok.com/@mekaelafarris/video/7097377672916929834", "title": "TULA Protect + Glow on oily, acne-prone skin", "creator": "@mekaelafarris", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7489275770444074286", "url": "https://www.tiktok.com/@cydsimone/video/7489275770444074286", "title": "TULA Protect + Glow: no white cast", "creator": "@cydsimone", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7477676480244305198", "url": "https://www.tiktok.com/@queencitytrends/video/7477676480244305198", "title": "TULA Protect + Glow for the whole family", "creator": "@queencitytrends", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "cerave-hydrating-facial-cleanser", "brand": "CeraVe", "name": "Hydrating Facial Cleanser", "size": "8.0 oz", "category": "Cleanser",
+      "texture": "Lotion cleanser", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Sensitive"],
+      "actives": ["ceramides", "hyaluronic acid", "glycerin"], "awards": [],
+      "ingredients": ["Aqua / Water / Eau", "Glycerin", "Cetearyl Alcohol", "Peg-40 Stearate", "Stearyl Alcohol", "Potassium Phosphate", "Ceramide NP", "Ceramide AP", "Ceramide EOP", "Carbomer", "Glyceryl Stearate", "Behentrimonium Methosulfate", "Sodium Lauroyl Lactylate", "Sodium Hyaluronate", "Cholesterol", "Phenoxyethanol", "Disodium EDTA", "Dipotassium Phosphate", "Tocopherol", "Phytosphingosine", "Xanthan Gum", "Cetyl Alcohol", "Polysorbate 20", "Ethylhexylglycerin"], "ingredientsUrl": "https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser",
+      "keyIngredients": [{"name": "Ceramides", "does": "Help restore the skin barrier"}, {"name": "Hyaluronic acid", "does": "Holds in moisture"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": "/products/cerave-hydrating-facial-cleanser.webp",
+      "love": "", "complaint": "",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 19260, "siteCount": 1, "ratingSource": "Ulta (shared across CeraVe cleanser listings)", "ratingUrl": "https://www.ulta.com/p/hydrating-facial-cleanser-xlsImpprod4190255?sku=2559841",
+      "howTo": ["Wet skin with lukewarm water", "Massage in gentle circles", "Rinse"],
+      "prices": [{"store": "Ulta", "price": 15.99, "url": "https://www.ulta.com/p/hydrating-facial-cleanser-xlsImpprod4190255?sku=2559841"}], "pricesChecked": "2026-11-19",
+      "reviews": [],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7423787060542278958", "url": "https://www.tiktok.com/@cerave/video/7423787060542278958", "title": "CeraVe on its Hydrating Facial Cleanser", "creator": "@cerave", "type": "howto", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7189652061611363626", "url": "https://www.tiktok.com/@cerave/video/7189652061611363626", "title": "Hydrating Facial Cleanser for normal to dry skin", "creator": "@cerave", "type": "howto", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "cerave-foaming-facial-cleanser", "brand": "CeraVe", "name": "Foaming Facial Cleanser", "size": "12.0 oz", "category": "Cleanser",
+      "texture": "Gel foam", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Combination", "Oily"],
+      "actives": ["ceramides", "niacinamide", "hyaluronic acid"], "awards": [],
+      "ingredients": ["AQUA / WATER / EAU", "COCAMIDOPROPYL HYDROXYSULTAINE", "GLYCERIN", "SODIUM LAUROYL SARCOSINATE", "PEG-150 PENTAERYTHRITYL TETRASTEARATE", "NIACINAMIDE", "PEG-6 CAPRYLIC/CAPRIC GLYCERIDES", "SODIUM METHYL COCOYL TAURATE", "PROPYLENE GLYCOL", "CERAMIDE NP", "CERAMIDE AP", "CERAMIDE EOP", "CARBOMER", "METHYLPARABEN", "SODIUM CHLORIDE", "SODIUM LAUROYL LACTYLATE", "CHOLESTEROL", "DISODIUM EDTA", "PROPYLPARABEN", "CITRIC ACID", "TETRASODIUM EDTA", "HYDROLYZED HYALURONIC ACID", "PHYTOSPHINGOSINE", "XANTHAN GUM"], "ingredientsUrl": "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser",
+      "keyIngredients": [{"name": "Ceramides", "does": "Help keep the skin barrier intact"}, {"name": "Niacinamide", "does": "Calms skin"}, {"name": "Hyaluronic acid", "does": "Holds in moisture"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": "/products/cerave-foaming-facial-cleanser.webp",
+      "love": "Works well for normal to oily skin, says one oily-combination reviewer.", "complaint": "",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 19260, "siteCount": 1, "ratingSource": "Ulta (shared across CeraVe cleanser listings)", "ratingUrl": "https://www.ulta.com/p/foaming-facial-cleanser-xlsImpprod5140065?sku=2254420",
+      "howTo": ["Wet skin with lukewarm water", "Massage onto skin in gentle circles as it foams", "Rinse well and pat dry"],
+      "prices": [{"store": "Ulta", "price": 16.99, "url": "https://www.ulta.com/p/foaming-facial-cleanser-xlsImpprod5140065?sku=2254420"}], "pricesChecked": "2026-11-19",
+      "reviews": [],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7563696105540619541", "url": "https://www.tiktok.com/@akwaugoj/video/7563696105540619541", "title": "CeraVe Foaming Cleanser review: oily-combination skin", "creator": "@akwaugoj", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7597807001724259602", "url": "https://www.tiktok.com/@nipunkapur/video/7597807001724259602", "title": "CeraVe Foaming vs Bioderma Sensibio Gel Moussant", "creator": "@nipunkapur", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "la-roche-posay-toleriane-hydrating-gentle-cleanser", "brand": "La Roche-Posay", "name": "Toleriane Hydrating Gentle Cleanser", "size": "6.7 oz", "category": "Cleanser",
+      "texture": "Milky cream", "fragrance": false, "essentialOils": false, "skinTypes": ["Normal", "Dry", "Sensitive"],
+      "actives": ["ceramides", "niacinamide", "glycerin", "thermal water"], "awards": [],
+      "ingredients": ["Aqua / Water / Eau (La Roche-Posay Prebiotic Thermal Water)", "Glycerin", "Pentaerythrityl Tetraethylhexanoate", "Propylene Glycol", "Ammonium Polyacryloyldimethyl Taurate", "Polysorbate 60", "Ceramide Np", "Niacinamide", "Sodium Chloride", "Coco-Betaine", "Disodium Edta", "Caprylyl Glycol", "Panthenol", "T-Butyl Alcohol", "Tocopherol"], "ingredientsUrl": "https://www.ulta.com/p/toleriane-hydrating-gentle-face-cleanser-dry-skin-xlsImpprod15321285?sku=2577602",
+      "keyIngredients": [{"name": "Ceramide-3", "does": "Part of the skin barrier"}, {"name": "Niacinamide", "does": "Soothes"}, {"name": "Glycerin", "does": "Hydrates"}, {"name": "Thermal spring water", "does": "Soothes"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Gentle on very sensitive skin and never leaves it tight.", "complaint": "One buyer had trouble with the refill pouch.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.3, "ratingAll": 4.3, "reviewCount": 2699, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/toleriane-hydrating-gentle-face-cleanser-dry-skin-xlsImpprod15321285?sku=2577602",
+      "howTo": ["Wet skin with lukewarm water", "Work into a lather and massage in gentle circles", "Rinse and pat dry", "Morning and/or evening"],
+      "prices": [{"store": "Ulta", "price": 16.99, "url": "https://www.ulta.com/p/toleriane-hydrating-gentle-face-cleanser-dry-skin-xlsImpprod15321285?sku=2577602"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "This is a superb cleanser. No fragrance, parabens, sulfates and is a lotion type cleanser that has ceramides, vitamin B3 and prebiotic thermal spring water. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I can not give this cleanser enough stars!!! It's gentle, it works, my skin never feels tight after using it, and I've been using this cleanser for over a year, my daughter does too now, and I'll never buy a different facial cleanser for as long as this stays …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 1, "body": "I've been using this wash for a while now & really love it. Stumbled upon these refill bags while in the store & bought one. I refilled my bottle no problem, everything was great & the next day went to use it & the consistency turned to water.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "Best Cleanser for my MATURE HIGHLY-SENSITIVE SKIN. I absolutely love La Rosche Posay products and what they have done for me. I have extremely sensitive (to everything) skin which is also OILY. This is the perfect wash for my skin. …", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7398639680490671391", "url": "https://www.tiktok.com/@rachelshea_/video/7398639680490671391", "title": "Toleriane Hydrating for sensitive skin", "creator": "@rachelshea_", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7129335277457296686", "url": "https://www.tiktok.com/@dr.tomassian/video/7129335277457296686", "title": "Which Toleriane cleanser is right for you?", "creator": "@dr.tomassian", "type": "review", "sponsored": true},
+        {"platform": "TikTok", "videoId": "7548176507969998093", "url": "https://www.tiktok.com/@bruna.conce/video/7548176507969998093", "title": "Toleriane Hydrating Gentle Cleanser", "creator": "@bruna.conce", "type": "review", "sponsored": true}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "vanicream-gentle-facial-cleanser", "brand": "Vanicream", "name": "Gentle Facial Cleanser", "size": "8.0 oz", "category": "Cleanser",
+      "texture": "Gel cleanser", "fragrance": false, "essentialOils": false, "skinTypes": ["Sensitive", "Dry"],
+      "actives": ["glycerin", "coco-glucoside"], "awards": [],
+      "ingredients": ["Water", "Glycerin", "Coco-Glucoside", "Sodium Cocoyl Glycinate", "Acrylates Copolymer", "Caprylyl Glycol", "Mica", "Sodium Chloride", "1,2-Hexanediol", "Titanium Dioxide", "Sodium Hydroxide", "Disodium EDTA"], "ingredientsUrl": "https://www.ulta.com/p/gentle-facial-cleanser-sensitive-skin-pimprod2042401?sku=2619669",
+      "keyIngredients": [{"name": "Glycerin", "does": "Hydrates"}, {"name": "Mild cleansers (coco-glucoside)", "does": "Clean without harsh soap"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Gentle on sensitive skin and doesn’t leave it tight.", "complaint": "One reviewer found it very drying.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 229, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/gentle-facial-cleanser-sensitive-skin-pimprod2042401?sku=2619669",
+      "howTo": ["Apply a generous amount to wet skin", "Lather, rinse and pat dry", "Fine for daily use"],
+      "prices": [{"store": "Ulta", "price": 12.99, "url": "https://www.ulta.com/p/gentle-facial-cleanser-sensitive-skin-pimprod2042401?sku=2619669"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 3, "body": "I purchased this under the impression it would help with my sensitive skin. Unfortunately, it dried my skin so terribly and formed many drying red patches on my face. This is not sensitive/dry skin friendly, I would not repurchase.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I've used this face wash forever! It cleans so well and doesn't irritate my sensitive skin! love!", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I was looking for an alternative to Cerave and found this. I use it either as the second step in a double cleanse or a single cleanse option. Gentle and effective in both cases.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I had a CO2 laser procedure and I was advised to use Vanicream Gentle Facial Cleanser and  3 months later I'm still purchasing it!", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7388685532018232622", "url": "https://www.tiktok.com/@sandydarcy81/video/7388685532018232622", "title": "Vanicream cleanser for eczema-prone skin", "creator": "@sandydarcy81", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7173325707345448234", "url": "https://www.tiktok.com/@ericanic0le/video/7173325707345448234", "title": "Vanicream Gentle Facial Cleanser for acne-prone skin", "creator": "@ericanic0le", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7670825817924029727", "url": "https://www.tiktok.com/@tchaoskin/video/7670825817924029727", "title": "A controversial take on the Vanicream cleanser", "creator": "@tchaoskin", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7511554025150565637", "url": "https://www.tiktok.com/@nataleedus/video/7511554025150565637", "title": "Vanicream cleanser review", "creator": "@nataleedus", "type": "review", "sponsored": null}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "the-ordinary-squalane-cleanser", "brand": "The Ordinary", "name": "Squalane Cleanser", "size": "1.7 oz", "category": "Cleanser",
+      "texture": "Balm-to-oil", "fragrance": false, "essentialOils": false, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["squalane", "glycerin"], "awards": [],
+      "ingredients": ["Squalane", "Aqua (water)", "Coco-caprylate/caprate", "Glycerin", "Sucrose Stearate", "Ethyl Macadamiate", "Caprylic/capric Triglyceride", "Sucrose Laurate", "Hydrogenated Starch Hydrolysate", "Sucrose Dilaurate", "Sucrose Trilaurate", "Polyacrylate Crosspolymer-6", "Isoceteth-20", "Sodium Polyacrylate", "Tocopherol", "Hydroxymethoxyphenyl Decanone", "Trisodium Ethylenediamine Disuccinate", "Malic Acid", "Ethylhexylglycerin", "Chlorphenesin"], "ingredientsUrl": "https://www.ulta.com/p/squalane-cleanser-hydrating-makeup-remover-pimprod2007098?sku=2551159",
+      "keyIngredients": [{"name": "Squalane", "does": "Dissolves makeup, keeps skin soft"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Melts off makeup and sunscreen, even waterproof mascara.", "complaint": "Broke some people out; small tube for the price.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.3, "ratingAll": 4.3, "reviewCount": 1726, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/squalane-cleanser-hydrating-makeup-remover-pimprod2007098?sku=2551159",
+      "howTo": ["Rub between hands to warm it into an oil", "Massage onto dry face", "Rinse with warm water"],
+      "prices": [{"store": "Ulta", "price": 10.5, "url": "https://www.ulta.com/p/squalane-cleanser-hydrating-makeup-remover-pimprod2007098?sku=2551159"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "as soon as I tried it I knew I needed to get a bigger bottle. I love it. my skin has been struggling for so long and I'm really happy I found this.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 2, "body": "this product broke me out so bad every time i used this. (i used it as a back up) and i dont know if my face just wasnt used to it or ehat because i dont usually have tons of acne but i did whenever i used this.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 4, "body": "This cleanser acts like an oil cleanser, but it actually oil free.  It does a good job removing make up and sunscreen.  Make sure you read the instructions first, because you don't immediately wet it down. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 2, "body": "It does remove your makeup and is not harsh. I use it in the shower so I can wash any remaining makeup off. However, I do not think it is a good value. The container is only half full. I know it's inexpensive, but it should be filled more. …", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "6857660231221038341", "url": "https://www.tiktok.com/@madihearts/video/6857660231221038341", "title": "Esthetician on The Ordinary Squalane Cleanser", "creator": "@madihearts", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7606607131931938078", "url": "https://www.tiktok.com/@tchaoskin/video/7606607131931938078", "title": "Why I don’t recommend the Squalane Cleanser", "creator": "@tchaoskin", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7321300188805532930", "url": "https://www.tiktok.com/@misspeytonsmith/video/7321300188805532930", "title": "How to use the Squalane Cleanser", "creator": "@misspeytonsmith", "type": "howto", "sponsored": null}
+      ],
+      "isSample": false
+    },
+    {
+      "id": "peach-and-lily-power-calm-hydrating-gel-cleanser", "brand": "Peach & Lily", "name": "Power Calm Hydrating Gel Cleanser", "size": "3.38 oz", "category": "Cleanser",
+      "texture": "Gel cleanser", "fragrance": false, "essentialOils": true, "skinTypes": ["Combination", "Dry", "Normal", "Oily", "Sensitive"],
+      "actives": ["centella asiatica", "hyaluronic acid", "glycerin", "panthenol"], "awards": [],
+      "ingredients": ["DI Water", "Glycerin", "Sorbitol", "Coco-Glucoside", "Tea-Cocoyl Glutamate", "Sodium Citrate", "Butylene Glycol", "Camellia Japonica Flower Extract", "Camellia Sinensis Leaf Extract", "Centella Asiatica Extract", "Chamomilla Recutita (Matricaria) Flower Extract", "Glycyrrhiza Glabra (Licorice) Root Extract", "Scutellaria Baicalensis Root Extract", "Panthenol", "Cucumis Sativus (Cucumber) Fruit Extract", "Prunus Persica (Peach) Fruit Extract", "Hydrolyzed Hyaluronic Acid", "Sodium Hyaluronate", "Tocopherol", "Sodium Acetylated Hyaluronate", "Zingiber Officinale (Ginger) Root Extract", "Propanediol", "Aloe Barbadensis Leaf Juice Powder", "Rosmarinus Officinalis (Rosemary) Leaf Extract", "Cellulose Gum", "Ethylhexylglycerin", "Polygonum Cuspidatum Root Extract", "1,2-Hexanediol", "Pantolactone", "Chlorphenesin", "Dipotassium Glycyrrhizate", "Polyglyceryl-10 Caprylate/Caprate", "Acrylates/C10-30 Alkyl Acrylate Crosspolymer", "Trisodium Ethylenediamine Disuccinate", "Polyglyceryl-10 Laurate", "Lavandula Angustifolia (Lavender) Oil", "Pelargonium Graveolens Flower Oil"], "ingredientsUrl": "https://www.ulta.com/p/power-calm-hydrating-gel-cleanser-pimprod2004468?sku=2541744",
+      "keyIngredients": [{"name": "Cica (centella)", "does": "Calms redness"}, {"name": "Chamomile", "does": "Soothes"}, {"name": "Camellia", "does": "Antioxidant, moisturizes"}],
+      "shadeMax": null, "whiteCast": false, "imageUrl": null,
+      "love": "Cleans without drying, calm on sensitive and acne-prone skin.", "complaint": "One reviewer didn’t like the scent.",
+      "expertRating": null, "expertTake": "",
+      "ratingClean": 4.6, "ratingAll": 4.6, "reviewCount": 3446, "siteCount": 1, "ratingSource": "Ulta", "ratingUrl": "https://www.ulta.com/p/power-calm-hydrating-gel-cleanser-pimprod2004468?sku=2541744",
+      "howTo": ["Lather a dime-sized amount with water", "Apply to face", "Rinse with warm water and pat dry", "Morning and night"],
+      "prices": [{"store": "Ulta", "price": 29.0, "url": "https://www.ulta.com/p/power-calm-hydrating-gel-cleanser-pimprod2004468?sku=2541744"}], "pricesChecked": "2026-11-19",
+      "reviews": [
+        {"source": "Ulta", "rating": 5, "body": "Power Calm Hydrating Gel Cleanser is my go-to face wash. It doesn't dry out my skin but leaves it feeling clean and smooth. I have occasional eczema outbreaks and this product has helped solve the problem. …", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "i dont know why but this is the BEST cleanser ive found for my hormonal cystic acne. i switched back to this and my partner even noticed how much calmer my skin looked after using it for 1 day.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "Peach & Lily leaves my face feeling fresh and clean. I actually look forward to washing my face in the mornings and evenings.  Great product with natural ingredients.", "skinType": null, "flag": null},
+        {"source": "Ulta", "rating": 5, "body": "I have dry, sensitive skin and rosacea and this cleanser makes my skin feel clean and hydrated without irriating it. I've also noticed less redness! A little goes a long way, all you need is a tiny dot!", "skinType": null, "flag": null}
+      ],
+      "experts": [],
+      "videos": [
+        {"platform": "TikTok", "videoId": "7362180720887926021", "url": "https://www.tiktok.com/@victoriahui/video/7362180720887926021", "title": "Peach & Lily Power Calm cleanser: empties review", "creator": "@victoriahui", "type": "review", "sponsored": null},
+        {"platform": "TikTok", "videoId": "7165546187691511083", "url": "https://www.tiktok.com/@iiheartbeauties/video/7165546187691511083", "title": "Does Power Calm Gel Cleanser foam up?", "creator": "@iiheartbeauties", "type": "howto", "sponsored": null}
       ],
       "isSample": false
     }

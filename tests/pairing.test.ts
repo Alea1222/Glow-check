@@ -26,6 +26,12 @@ test('base: silicone near the top wins, then water first, then oil first', () =>
   assert.equal(baseOf({ ingredients: [], base: 'oil' }), 'oil', 'a base set by hand wins');
 });
 
+test('base: a sunscreen’s leading active filters (with %) are skipped', () => {
+  assert.equal(baseOf({ ingredients: ['Zinc Oxide 10%', 'Water', 'Glycerin', 'Niacinamide'] }), 'water');
+  assert.equal(baseOf({ ingredients: ['Avobenzone 3%', 'Homosalate 10%', 'Water', 'Dimethicone'] }), 'silicone');
+  assert.equal(baseOf({ ingredients: ['Avobenzone 3%', 'Homosalate 10%'] }), null, 'actives only: unknown');
+});
+
 test('actives are found in the full list, actives or key ingredients', () => {
   assert.deepEqual([...groupsOf(make('r', 'Serum', ['retinol']))], ['retinoid']);
   assert.deepEqual([...groupsOf(make('v', 'Serum', [], ['Water', 'Ascorbic Acid']))], ['vitc']);

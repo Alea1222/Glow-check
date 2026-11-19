@@ -58,6 +58,10 @@ const BASELINE: Record<string, Record<string, number>> = {
 };
 
 const base = (id: string, key: keyof typeof LEGACY_PROFILES) => BASELINE[key][id];
+// The products the baseline was recorded for (products added later have no "before" to compare to).
+const baselined = all.filter((p) => p.id in BASELINE.default);
+// "Before" for any product: the recorded baseline, or (for products added later) its match with the optional answers skipped.
+const before = (p: Product, key: keyof typeof LEGACY_PROFILES) => BASELINE[key][p.id] ?? matchFor(p, LEGACY_PROFILES[key]).match;
 const withAnswers = (key: keyof typeof LEGACY_PROFILES, extra: Partial<Profile>): Profile => ({ ...LEGACY_PROFILES[key], ...extra } as Profile);
 const pointsOf = (reasons: { good: boolean; points?: number }[]) => reasons.reduce((s, r) => s + (r.points ?? (r.good ? 6 : -13)), 0);
 const optionalPoints = (reasons: { text: string; points?: number }[]) =>
@@ -66,8 +70,9 @@ const optionalPoints = (reasons: { text: string; points?: number }[]) =>
 // ---- skipping ----
 
 test('profiles without the optional answers keep every match exactly as before', () => {
+  assert.equal(baselined.length, Object.keys(BASELINE.default).length, 'every baselined product is still in the seed');
   for (const key of Object.keys(LEGACY_PROFILES) as (keyof typeof LEGACY_PROFILES)[]) {
-    for (const p of all) {
+    for (const p of baselined) {
       assert.equal(matchFor(p, LEGACY_PROFILES[key]).match, base(p.id, key), `${key} / ${p.id}`);
     }
   }
@@ -76,7 +81,7 @@ test('profiles without the optional answers keep every match exactly as before',
 test('empty optional answers (the "skipped" state) keep every match exactly as before', () => {
   for (const key of Object.keys(LEGACY_PROFILES) as (keyof typeof LEGACY_PROFILES)[]) {
     const skipped = withAnswers(key, { concerns: [], climate: '', finishes: [] });
-    for (const p of all) {
+    for (const p of baselined) {
       const m = matchFor(p, skipped);
       assert.equal(m.match, base(p.id, key), `${key} / ${p.id}`);
       assert.ok(!m.reasons.some((r) => r.points !== undefined), `${key} / ${p.id} has a reason from a skipped question`);
@@ -91,7 +96,7 @@ test('default profile ships with the optional answers empty', () => {
 });
 
 test('"Mixed" climate changes nothing', () => {
-  for (const p of all) {
+  for (const p of baselined) {
     assert.equal(matchFor(p, withAnswers('default', { climate: 'Mixed' })).match, base(p.id, 'default'), p.id);
   }
 });
@@ -123,7 +128,7 @@ test('sensitivity counts fragrance-free products, not fragranced ones', () => {
 test('concerns never lower any match, and several concerns add only one reason', () => {
   for (const c of CONCERNS) {
     for (const p of all) {
-      assert.ok(matchFor(p, withAnswers('default', { concerns: [c] })).match >= base(p.id, 'default'), `${c} / ${p.id}`);
+      assert.ok(matchFor(p, withAnswers('default', { concerns: [c] })).match >= before(p, 'default'), `${c} / ${p.id}`);
     }
   }
   const many = matchFor(byId(NEUTROGENA), withAnswers('default', { concerns: [...CONCERNS] }));
@@ -202,7 +207,7 @@ test('every change caused by optional answers is exactly explained by its reason
   const answers = withAnswers('default', { concerns: ['Dryness'], climate: 'Dry', finishes: ['Rich'] });
   for (const p of all) {
     const m = matchFor(p, answers);
-    const change = m.match - base(p.id, 'default');
+    const change = m.match - before(p, 'default');
     // Reasons from the optional answers must add up to the whole change.
     assert.equal(change, optionalPoints(m.reasons), `${p.id}: change ${change} is not explained by its reasons`);
   }

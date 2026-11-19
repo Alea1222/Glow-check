@@ -44,7 +44,7 @@ export function CompareView({ products }: { products: Product[] }) {
     { label: 'Fragrance', cells: info.map((x) => (x.p.fragrance ? 'Added fragrance' : 'Fragrance-free')), values: info.map((x) => (x.p.fragrance ? 0 : 1)), higherIsBetter: true },
     { label: 'Texture', cells: info.map((x) => x.p.texture) },
     { label: 'Key ingredients', cells: info.map((x) => x.p.keyIngredients.slice(0, 2).map((k) => k.name).join(', ')) },
-    { label: 'Top complaint', cells: info.map((x) => x.p.complaint) },
+    { label: 'Top complaint', cells: info.map((x) => x.p.complaint || 'None found yet') },
   ];
 
   const best = (r: Row) => {

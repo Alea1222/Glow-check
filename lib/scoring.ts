@@ -68,7 +68,10 @@ export function matchFor(p: Product, me: Profile): Match {
   else if (!p.fragrance && noFragrance) good('Fragrance-free, like you prefer');
   if (p.essentialOils && me.avoid.includes('Essential oils')) warn('Contains an essential oil, which you want to avoid');
 
-  if (p.skinTypes.includes(me.skin)) good(`Rated well by people with ${me.skin.toLowerCase()} skin`);
+  // No skin types listed (the source doesn't say): no reason either way.
+  if (p.skinTypes.length === 0) {
+    /* nothing to say */
+  } else if (p.skinTypes.includes(me.skin)) good(`Rated well by people with ${me.skin.toLowerCase()} skin`);
   else warn(`Mostly loved by ${p.skinTypes.join(' & ').toLowerCase()} skin, not ${me.skin.toLowerCase()}`);
 
   const dryish = me.midday === 'Tight' || me.midday === 'A bit dry';

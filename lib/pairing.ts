@@ -21,6 +21,8 @@ const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 const isSilicone = (i: string) => SILICONES.some((s) => norm(i).includes(s));
 const isWater = (i: string) => WATERS.some((w) => norm(i) === w || norm(i).startsWith(`${w} `) || norm(i).startsWith(`${w}/`) || norm(i).startsWith(`${w} (`));
 const isOil = (i: string) => OILS.some((o) => norm(i).includes(o));
+/** A drug-facts active with its strength, e.g. "Zinc Oxide 10%" or "Avobenzone 3%". */
+const isDrugActive = (i: string) => /\d(\.\d+)?\s*%\)?$/.test(i.trim());
 
 /**
  * What the product is mostly made of, from its full ingredient list.
@@ -32,8 +34,12 @@ const isOil = (i: string) => OILS.some((o) => norm(i).includes(o));
  */
 export function baseOf(p: Pick<P, 'ingredients' | 'base'>): ProductBase | null {
   if (p.base) return p.base;
-  const list = p.ingredients;
-  if (!list || list.length === 0) return null;
+  if (!p.ingredients || p.ingredients.length === 0) return null;
+  // Sunscreen labels list the active UV filters first, with their %, then the inactive ingredients.
+  // The base is what the inactive part is mostly made of, so skip those leading actives.
+  const firstInactive = p.ingredients.findIndex((i) => !isDrugActive(i));
+  const list = firstInactive < 0 ? [] : p.ingredients.slice(firstInactive);
+  if (list.length === 0) return null;
   if (list.slice(0, 5).some(isSilicone)) return 'silicone';
   if (isWater(list[0])) return 'water';
   if (isOil(list[0])) return 'oil';

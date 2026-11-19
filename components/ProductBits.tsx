@@ -15,9 +15,11 @@ export function Thumb({ p, className = '' }: { p: Product; className?: string })
   const backdrop = { background: `radial-gradient(ellipse at 50% 30%, #FFFFFF 0%, ${tintOf(p)} 70%)` };
   if (p.imageUrl) {
     return (
-      <div style={backdrop} className={`flex items-center justify-center p-[9%] ${className}`}>
+      // The photo fills 82% of the box itself. (Percentage padding would be a share of the parent's
+      // width, which in a wide list row left no room for the photo at all.)
+      <div style={backdrop} className={`flex items-center justify-center ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.imageUrl} alt={p.name} className="h-full w-full object-contain mix-blend-multiply" />
+        <img src={p.imageUrl} alt={p.name} className="h-[82%] w-[82%] object-contain mix-blend-multiply" />
       </div>
     );
   }

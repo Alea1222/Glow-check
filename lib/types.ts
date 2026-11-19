@@ -73,6 +73,7 @@ export type Product = {
   ratingUrl?: string;
   howTo: string[];
   prices: Price[];
+  pricesChecked?: string; // date the prices were last checked, YYYY-MM-DD
   reviews: Review[];
   experts: ExpertNote[];
   videos: Video[];

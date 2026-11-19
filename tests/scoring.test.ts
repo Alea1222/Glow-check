@@ -55,3 +55,9 @@ test('dupes are cheaper, same category and share an active', () => {
     assert.ok((p.actives ?? []).includes(x.shared));
   }
 });
+
+test('no skin types listed → no skin-type reason, never an empty "loved by  skin" line', () => {
+  const p = { ...byId('vanicream-daily-facial-moisturizer'), skinTypes: [] };
+  const m = matchFor(p, DEFAULT_PROFILE);
+  assert.ok(!m.reasons.some((r) => /skin, not|people with/.test(r.text)), JSON.stringify(m.reasons));
+});

@@ -13,6 +13,13 @@ import { toFitProduct, type FitProduct } from '@/lib/fit';
 import { dupesFor, glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "2026-11-19" → "Nov 19, 2026" (read as a plain date, so no time zone can shift the day). */
+const formatDay = (iso: string) => {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return y && m && d ? `${MONTHS[m - 1]} ${d}, ${y}` : iso;
+};
+
 type VTab = 'all' | 'review' | 'howto';
 
 export function ProductView({ product: p, sameCategory, catalog }: { product: Product; sameCategory: Product[]; catalog: FitProduct[] }) {
@@ -282,16 +289,23 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                 ` across ${p.siteCount} sites`
               )}
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-5 text-[15px] leading-snug">
-              <div>
-                <p className="mb-1 text-[13px] font-bold text-good">Loved</p>
-                {p.love}
+            {/* Only what a real review or video said; an empty side is hidden, never filled in. */}
+            {(p.love || p.complaint) && (
+              <div className={`mt-4 grid gap-5 text-[15px] leading-snug ${p.love && p.complaint ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {p.love && (
+                  <div>
+                    <p className="mb-1 text-[13px] font-bold text-good">Loved</p>
+                    {p.love}
+                  </div>
+                )}
+                {p.complaint && (
+                  <div className={p.love ? 'border-l border-line pl-5' : ''}>
+                    <p className="mb-1 text-[13px] font-bold text-warn">Watch out</p>
+                    {p.complaint}
+                  </div>
+                )}
               </div>
-              <div className="border-l border-line pl-5">
-                <p className="mb-1 text-[13px] font-bold text-warn">Watch out</p>
-                {p.complaint}
-              </div>
-            </div>
+            )}
             {rev && (
               <div className="mt-5 border-t border-[#F2F2F2] pt-4">
                 <div className="flex justify-between text-[13px] text-muted">
@@ -390,7 +404,7 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
               </div>
             ))}
             <p className="mt-3 text-xs text-muted">
-              Prices checked {p.isSample ? '— sample data' : 'Oct 27, 2026'}. Glow Score {parts.score}
+              Prices checked {p.isSample ? '— sample data' : p.pricesChecked ? formatDay(p.pricesChecked) : 'date not recorded'}. Glow Score {parts.score}
               {parts.expertPending ? ' (expert rating pending)' : ''} ·{' '}
               <Link href="/how-we-score" className="underline">
                 how it works
