@@ -65,9 +65,10 @@ export type Product = {
   complaint: string;
   expertRating: number | null; // 0–10, null = no numeric expert rating yet
   expertTake: string;
-  ratingClean: number; // 0–5, sponsored/free removed (when we can)
-  ratingAll: number; // 0–5, everything
-  reviewCount: number;
+  // null = no rating that is specific to this product (e.g. a store pools several products' reviews).
+  ratingClean: number | null; // 0–5, sponsored/free removed (when we can)
+  ratingAll: number | null; // 0–5, everything
+  reviewCount: number | null;
   siteCount: number;
   ratingSource?: string; // where the rating comes from, e.g. "Amazon"
   ratingUrl?: string;

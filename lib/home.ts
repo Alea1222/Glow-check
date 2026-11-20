@@ -24,6 +24,7 @@ export function underBudget(products: Product[], cap = 15, limit = 8): Product[]
   return products
     .filter((p) => lowestPrice(p).price <= cap)
     .map((p) => ({ p, score: glowScore(p, byCat(p.category)).score }))
+    .filter((x): x is { p: Product; score: number } => x.score !== null) // no score yet: not a "best" pick
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((x) => x.p);

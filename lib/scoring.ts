@@ -9,9 +9,9 @@ import type { Product, Profile } from './types';
 export const WEIGHTS = { expert: 0.4, users: 0.4, price: 0.2 } as const;
 
 export type ScoreParts = {
-  score: number; // 0–100
+  score: number | null; // 0–100; null = no product-specific user rating yet, so no score
   expertPct: number | null; // null = expert rating pending
-  userPct: number;
+  userPct: number | null; // null = user rating pending
   pricePct: number;
   expertPending: boolean;
 };
@@ -32,8 +32,12 @@ export function pricePercent(p: Product, all: Product[]): number {
 }
 
 export function glowScore(p: Product, all: Product[]): ScoreParts {
-  const userPct = Math.round((p.ratingClean / 5) * 100); // sponsored reviews never count
   const pricePct = pricePercent(p, all);
+  if (p.ratingClean === null) {
+    // No rating that belongs to this product: a score from price alone would mislead. Never invent one.
+    return { score: null, expertPct: p.expertRating == null ? null : Math.round(p.expertRating * 10), userPct: null, pricePct, expertPending: p.expertRating == null };
+  }
+  const userPct = Math.round((p.ratingClean / 5) * 100); // sponsored reviews never count
   if (p.expertRating === null || p.expertRating === undefined) {
     // No numeric expert rating yet: never invent one. Reweight the other two
     // parts in the same 40:20 ratio (users 2/3, price 1/3).
@@ -81,8 +85,9 @@ export function matchFor(p: Product, me: Profile): Match {
   if (shiny && /rich/i.test(p.texture)) warn('May feel heavy on skin that gets shiny');
   if (shiny && light) good(`${p.texture} suits skin that gets shiny`);
 
+  // whiteCast = a white cast was reported. Warn deeper shades; never claim "little cast" for lighter ones,
+  // since nobody reported that.
   if (p.whiteCast && me.shade >= 6) warn(`May leave a white cast on ${shadeName}`);
-  else if (p.whiteCast) good(`Little white cast reported on ${shadeName}`);
 
   if (p.shadeMax !== null) {
     if (me.shade <= p.shadeMax) good(`Comes in your shade (${shadeName})`);
@@ -126,10 +131,11 @@ export function dupesFor(p: Product, all: Product[], limit = 2): Dupe[] {
   const mine = new Set(activesOf(p));
   const myPrice = lowestPrice(p).price;
   const myScore = glowScore(p, all).score;
+  if (myScore === null) return []; // "scores nearly as well" can't be checked without a score
   return all
     .filter((d) => d.category === p.category && d.id !== p.id)
     .map((d) => ({ d, shared: activesOf(d).find((a) => mine.has(a)), price: lowestPrice(d).price, score: glowScore(d, all).score }))
-    .filter((x) => x.shared && x.price < myPrice - 1 && x.score >= myScore - 8)
+    .filter((x): x is typeof x & { score: number } => x.score !== null && !!x.shared && x.price < myPrice - 1 && x.score >= myScore - 8)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((x) => ({ product: x.d, shared: x.shared as string, save: +(myPrice - x.price).toFixed(2), score: x.score }));

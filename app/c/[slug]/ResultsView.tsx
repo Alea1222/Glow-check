@@ -22,7 +22,7 @@ export function ResultsView({ category, known, products }: { category: string; k
     let xs = products.map((p) => ({ p, m: matchFor(p, profile).match, s: glowScore(p, products).score, price: lowestPrice(p).price }));
     if (fragranceFree) xs = xs.filter((x) => !x.p.fragrance);
     if (inBudget) xs = xs.filter((x) => !matchFor(x.p, profile).reasons.some((r) => !r.good && r.text.includes('budget')));
-    xs.sort((a, b) => (sort === 'match' ? b.m - a.m : sort === 'score' ? b.s - a.s : a.price - b.price));
+    xs.sort((a, b) => (sort === 'match' ? b.m - a.m : sort === 'score' ? (b.s ?? -1) - (a.s ?? -1) : a.price - b.price));
     return xs.map((x) => x.p);
   }, [products, profile, sort, fragranceFree, inBudget]);
 

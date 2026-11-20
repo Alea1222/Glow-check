@@ -112,8 +112,8 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
               <div className="text-xs">your match</div>
             </div>
             <a href={p.ratingUrl ?? '#reviews'} target={p.ratingUrl ? '_blank' : undefined} rel="noopener noreferrer" className="stat bg-brand-tint">
-              <div className="stat-num">{rating.toFixed(1)}★</div>
-              <div className="text-xs text-[#4A4458]">{p.reviewCount.toLocaleString()} reviews</div>
+              <div className="stat-num">{rating === null ? '—' : `${rating.toFixed(1)}★`}</div>
+              <div className="text-xs text-[#4A4458]">{rating === null || p.reviewCount === null ? 'rating pending' : `${p.reviewCount.toLocaleString()} reviews`}</div>
             </a>
             <a href="#prices" className="stat bg-good-tint">
               <div className="stat-num">${low.price.toFixed(2)}</div>
@@ -276,8 +276,12 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
           <section id="reviews" className="scroll-mt-16 border-b border-line px-4 py-6 md:px-0">
             <h2 className="h2">What people say</h2>
             <p className="mt-1 text-sm text-muted">
-              {rating.toFixed(1)}★ from {p.reviewCount.toLocaleString()} reviews
-              {p.ratingSource ? (
+              {rating === null || p.reviewCount === null
+                ? 'No rating just for this product yet'
+                : `${rating.toFixed(1)}★ from ${p.reviewCount.toLocaleString()} reviews`}
+              {rating === null ? (
+                p.ratingSource ? `. ${p.ratingSource}.` : '.'
+              ) : p.ratingSource ? (
                 <>
                   {' '}
                   on{' '}
@@ -380,7 +384,11 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
                 </Link>
               ))
             ) : (
-              <p className="mt-1 text-[15px] text-muted">Nothing cheaper scores as well. This is already a best-value pick.</p>
+              <p className="mt-1 text-[15px] text-muted">
+                {parts.score === null
+                  ? 'We can’t compare value until this product has a rating of its own.'
+                  : 'Nothing cheaper scores as well. This is already a best-value pick.'}
+              </p>
             )}
           </section>
 
@@ -404,8 +412,8 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
               </div>
             ))}
             <p className="mt-3 text-xs text-muted">
-              Prices checked {p.isSample ? '— sample data' : p.pricesChecked ? formatDay(p.pricesChecked) : 'date not recorded'}. Glow Score {parts.score}
-              {parts.expertPending ? ' (expert rating pending)' : ''} ·{' '}
+              Prices checked {p.isSample ? '— sample data' : p.pricesChecked ? formatDay(p.pricesChecked) : 'date not recorded'}. {parts.score === null ? 'Glow Score pending (no rating just for this product yet)' : `Glow Score ${parts.score}`}
+              {parts.score !== null && parts.expertPending ? ' (expert rating pending)' : ''} ·{' '}
               <Link href="/how-we-score" className="underline">
                 how it works
               </Link>

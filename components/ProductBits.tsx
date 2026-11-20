@@ -99,8 +99,8 @@ export function ProductCard({ p, all, showCompare = true }: { p: Product; all: P
           <div className="text-xs">match</div>
         </div>
         <div className="stat bg-brand-tint">
-          <div className="font-display text-xl font-extrabold">{rating.toFixed(1)}★</div>
-          <div className="text-xs text-[#4A4458]">Score {score}</div>
+          <div className="font-display text-xl font-extrabold">{rating === null ? '—' : `${rating.toFixed(1)}★`}</div>
+          <div className="text-xs text-[#4A4458]">{score === null ? 'Rating pending' : `Score ${score}`}</div>
         </div>
         {showCompare ? (
           <button
