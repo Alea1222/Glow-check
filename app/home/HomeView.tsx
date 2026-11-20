@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
 import { Thumb, TrustMark, VideoPoster } from '@/components/ProductBits';
 import { SaveButton } from '@/components/SaveButton';
-import { AwardWinners, FillRoutine, QuizCard, RoutineToday, SectionHead, SpendLess, UnderBudget, WorthReading } from '@/components/home/HomeSections';
+import { AwardWinners, FillRoutine, QuizCard, RecentlyViewed, RoutineToday, SectionHead, SpendLess, StarterRoutine, UnderBudget, WorthReading } from '@/components/home/HomeSections';
 import { CheckIcon, ChevronIcon, PlayIcon, SearchIcon } from '@/components/Icons';
 import { CATEGORY_TREE, slugify } from '@/lib/constants';
 import { lowestPrice, matchFor } from '@/lib/scoring';
@@ -16,7 +16,6 @@ export function HomeView({ products }: { products: Product[] }) {
   const { profile } = useProfile();
   const router = useRouter();
   const [query, setQuery] = useState('');
-  const withData = new Set(products.map((p) => p.category));
 
   const top = useMemo(
     () => products.map((p) => ({ p, m: matchFor(p, profile).match })).sort((a, b) => b.m - a.m).slice(0, 8),
@@ -50,15 +49,19 @@ export function HomeView({ products }: { products: Product[] }) {
 
   const name = profile.displayName.trim();
 
-  // Categories that have products, most products first, each shown with one of its products.
-  const shopTiles = useMemo(() => {
-    const by = new Map<string, Product[]>();
-    for (const p of products) by.set(p.category, [...(by.get(p.category) ?? []), p]);
-    return [...by.entries()]
-      .sort((a, b) => b[1].length - a[1].length)
-      .map(([category, ps]) => ({ category, count: ps.length, face: ps.find((p) => p.imageUrl) ?? ps[0] }));
-  }, [products]);
-  const [allOpen, setAllOpen] = useState(false);
+  // The four big groups, each with how many products it has, which of its types are live,
+  // and one product photo from each live type.
+  const groups = useMemo(
+    () =>
+      Object.entries(CATEGORY_TREE).map(([g, { tint, subs }]) => {
+        const inGroup = products.filter((p) => subs.includes(p.category));
+        const live = subs.filter((c) => inGroup.some((p) => p.category === c));
+        const faces = live.map((c) => inGroup.find((p) => p.category === c && p.imageUrl) ?? inGroup.find((p) => p.category === c)!).slice(0, 3);
+        return { g, tint, subs, count: inGroup.length, live, faces };
+      }),
+    [products],
+  );
+  const liveTypes = groups.flatMap((x) => x.live);
 
   return (
     <div className="flex flex-col">
@@ -84,55 +87,58 @@ export function HomeView({ products }: { products: Product[] }) {
         </Link>
       </section>
 
-      {/* shop by category: picture tiles for the categories that have products */}
+      {/* shop by category: the four big groups, then quick links to the types that have products */}
       <section aria-label="Shop by category" className="px-5 md:px-10">
         <SectionHead title="Shop by category" />
-        <div className="no-scrollbar -mx-5 mt-4 flex gap-3 overflow-x-auto px-5 pb-1 md:-mx-10 md:px-10">
-          {shopTiles.map((t) => (
-            <Link key={t.category} href={`/c/${slugify(t.category)}`} className="group w-[124px] shrink-0 md:w-[150px]">
-              <div className="overflow-hidden rounded-2xl">
-                <Thumb p={t.face} className="h-[104px] w-full transition-transform duration-300 group-hover:scale-[1.04] md:h-[124px]" />
-              </div>
-              <p className="mt-2 font-display text-[16px] font-bold leading-tight">{t.category}</p>
-              <p className="text-xs text-muted">{t.count} products</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {groups.map(({ g, tint, subs, count, live, faces }) => (
+            <Link
+              key={g}
+              href={`/c/${slugify(g)}`}
+              style={{ background: tint }}
+              className="group relative flex h-[150px] flex-col overflow-hidden rounded-2xl p-4 transition-shadow hover:shadow-[0_10px_24px_-12px_rgba(17,17,17,.35)] md:h-[190px] md:p-5"
+            >
+              <span className="font-display text-[22px] font-extrabold leading-none tracking-[-0.02em] md:text-[26px]">{g}</span>
+              <span className="mt-1 text-[13px] text-ink/70">{count > 0 ? `${count} products` : 'Coming soon'}</span>
+              {faces.length > 0 ? (
+                // a small fan of real product photos, one per live type
+                <span aria-hidden className="absolute -bottom-2 right-2 flex">
+                  {faces.map((p, i) => (
+                    <span
+                      key={p.id}
+                      className="-ml-5 block h-[86px] w-[64px] overflow-hidden rounded-xl bg-white shadow-[0_6px_14px_-8px_rgba(17,17,17,.45)] ring-2 ring-white transition-transform duration-300 group-hover:-translate-y-1 md:h-[110px] md:w-[80px]"
+                      style={{ transform: `rotate(${(i - (faces.length - 1) / 2) * 7}deg)` }}
+                    >
+                      <Thumb p={p} className="h-full w-full" />
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span className="mt-auto line-clamp-2 text-[12px] leading-snug text-ink/55">{subs.slice(0, 4).join(' · ')}</span>
+              )}
+              {live.length > 0 && <span className="sr-only">Live now: {live.join(', ')}</span>}
             </Link>
           ))}
-          <button
-            type="button"
-            aria-expanded={allOpen}
-            onClick={() => setAllOpen(!allOpen)}
-            className="flex h-[104px] w-[124px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-taupe text-sm font-bold md:h-[124px] md:w-[150px]"
-          >
-            All categories
-            <ChevronIcon className={`transition-transform ${allOpen ? '-rotate-90' : 'rotate-90'}`} />
-          </button>
         </div>
-        {allOpen && (
-          <div className="mt-4 grid gap-5 rounded-2xl border border-line p-4 sm:grid-cols-2 md:grid-cols-4">
-            {Object.keys(CATEGORY_TREE).map((g) => (
-              <div key={g}>
-                <p className="mb-1 font-display text-[17px] font-bold">{g}</p>
-                <ul>
-                  {CATEGORY_TREE[g].subs.map((c) => (
-                    <li key={c}>
-                      <Link href={`/c/${slugify(c)}`} className="flex items-center justify-between py-1.5 text-[15px] hover:text-brand">
-                        <span className={withData.has(c) ? 'font-semibold' : 'text-muted'}>{c}</span>
-                        {withData.has(c) && <span className="text-xs font-bold text-good">live</span>}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        {liveTypes.length > 0 && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <span className="text-muted">Live now:</span>
+            {liveTypes.map((c) => (
+              <Link key={c} href={`/c/${slugify(c)}`} className="font-semibold underline underline-offset-4 hover:text-brand">
+                {c}
+              </Link>
             ))}
-          </div>
+          </p>
         )}
       </section>
 
       {/* for you: today's routine (shelf users) or the quiz (new users), then the gaps in the routine */}
       <div className="mt-10 flex flex-col gap-10 empty:hidden">
         <QuizCard />
+        <StarterRoutine products={products} />
         <RoutineToday products={products} />
         <FillRoutine products={products} />
+        <RecentlyViewed products={products} />
       </div>
 
       {/* top matches: equal cards, each on a pastel in the product's own color */}

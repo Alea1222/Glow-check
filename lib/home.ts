@@ -1,10 +1,11 @@
 // Picks for the home page sections (HomeView). Pure functions only (tests/home.test.ts).
 // Every section uses real catalogue data; a section with nothing to show is hidden.
 
-import { dupesFor, glowScore, lowestPrice, type Dupe } from './scoring';
+import { suggestedRoutines, toFitProduct } from './fit';
+import { dupesFor, glowScore, lowestPrice, matchFor, type Dupe } from './scoring';
 import { routineSteps, type Step } from './routine';
 import type { Routine, Shelf } from './shelf';
-import type { Product } from './types';
+import type { Product, Profile } from './types';
 
 /** "Spend less": the best cheaper pick for each pricier product, biggest saving first. One card per cheaper product. */
 export function spendLess(products: Product[], limit = 6): { from: Product; dupe: Dupe }[] {
@@ -61,4 +62,34 @@ export function routineGaps(products: Product[], saved: string[], shelf: Shelf):
     why: b.why,
     available: products.filter((p) => p.category === b.category).length,
   }));
+}
+
+/** The three basic steps of a starter routine, in the order they're used. */
+export const STARTER_STEPS = [
+  { category: 'Cleanser', label: 'Cleanse' },
+  { category: 'Moisturizer', label: 'Moisturize' },
+  { category: 'Sunscreen', label: 'Sunscreen' },
+] as const;
+
+export type StarterPick = { label: string; product: Product; match: number; routines: Routine[] };
+
+/**
+ * "Start a simple routine": the user's best match for each basic step, ready to add in one tap.
+ * Only for people who aren't using anything yet, and only when we have all three steps.
+ * Best match first; ties go to products that work morning and night (so neither routine is left
+ * without the step), then the higher Glow Score, then the lower price.
+ */
+export function starterRoutine(products: Product[], profile: Profile, shelf: Shelf): StarterPick[] | null {
+  if (Object.values(shelf).some((e) => e.status === 'using')) return null;
+  const picks: StarterPick[] = [];
+  for (const step of STARTER_STEPS) {
+    const pool = products.filter((p) => p.category === step.category);
+    if (pool.length === 0) return null;
+    const ranked = pool
+      .map((p) => ({ p, m: matchFor(p, profile).match, r: suggestedRoutines(toFitProduct(p), shelf), s: glowScore(p, pool).score ?? -1, price: lowestPrice(p).price }))
+      .sort((a, b) => b.m - a.m || b.r.length - a.r.length || b.s - a.s || a.price - b.price);
+    const best = ranked[0];
+    picks.push({ label: step.label, product: best.p, match: best.m, routines: best.r });
+  }
+  return picks;
 }

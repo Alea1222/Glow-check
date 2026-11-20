@@ -98,6 +98,12 @@ test('suggested times: sunscreen in the morning, retinoids at night, a set time 
   assert.deepEqual(suggestedRoutines(make('m', 'Moisturizer'), { m: { status: 'using', routine: ['evening'] } }), ['evening']);
 });
 
+test('suggested times: a product named PM or AM goes where its name says', () => {
+  assert.deepEqual(suggestedRoutines({ ...make('pm', 'Moisturizer'), name: 'PM Facial Moisturizing Lotion' }, {}), ['evening']);
+  assert.deepEqual(suggestedRoutines({ ...make('am', 'Moisturizer'), name: 'AM Facial Moisturizing Lotion' }, {}), ['morning']);
+  assert.deepEqual(suggestedRoutines({ ...make('x', 'Moisturizer'), name: 'Camellia Cream' }, {}), ['morning', 'evening'], '"am" inside a word does not count');
+});
+
 test('no routine yet: nothing to fit against', () => {
   assert.equal(fitFor(make('x', 'Serum'), ITEMS, {}), null);
 });

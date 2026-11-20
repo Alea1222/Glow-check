@@ -62,7 +62,7 @@ export function Reasons({ reasons }: { reasons: { text: string; good: boolean }[
 }
 
 /** Row used in results lists. `all` = products in the same category (for the price part of the score). */
-export function ProductCard({ p, all, showCompare = true }: { p: Product; all: Product[]; showCompare?: boolean }) {
+export function ProductCard({ p, all, showCompare = true, showCategory = false }: { p: Product; all: Product[]; showCompare?: boolean; showCategory?: boolean }) {
   const { profile, compare, toggleCompare } = useProfile();
   const { score } = glowScore(p, all);
   const m = matchFor(p, profile);
@@ -72,13 +72,16 @@ export function ProductCard({ p, all, showCompare = true }: { p: Product; all: P
   const vids = p.videos.length;
 
   return (
-    <div className="relative flex flex-col gap-3.5 border-b border-line py-5">
+    <div className="relative flex flex-col gap-3 border-b border-line py-5">
       <SaveButton productId={p.id} name={p.name} className="right-0 top-5" />
       <Link href={`/p/${p.id}`} className="flex gap-4 text-ink">
-        <Thumb p={p} className="h-[100px] w-[84px] shrink-0 rounded-xl" />
+        <Thumb p={p} className="h-[104px] w-[88px] shrink-0 rounded-xl" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 pr-12">
-          <span className="text-sm text-muted">{p.brand}</span>
-          <span className="font-display text-[20px] font-extrabold leading-tight">{p.name}</span>
+          <span className="text-sm text-muted">
+            {p.brand}
+            {showCategory && <> · {p.category}</>}
+          </span>
+          <span className="font-display text-[19px] font-extrabold leading-tight">{p.name}</span>
           <span className="mt-1 text-[15px]">
             <strong>${low.price.toFixed(2)}</strong> <span className="text-muted">{low.store}</span>
           </span>
@@ -93,27 +96,27 @@ export function ProductCard({ p, all, showCompare = true }: { p: Product; all: P
         </div>
       </Link>
       {m.firstWarning && <span className="text-sm font-semibold text-warn">! {m.firstWarning}</span>}
-      <div className="grid grid-cols-3 gap-2">
-        <div className="stat bg-ink text-white">
-          <div className="font-display text-xl font-extrabold">{m.match}%</div>
-          <div className="text-xs">match</div>
-        </div>
-        <div className="stat bg-brand-tint">
-          <div className="font-display text-xl font-extrabold">{rating === null ? '—' : `${rating.toFixed(1)}★`}</div>
-          <div className="text-xs text-[#4A4458]">{score === null ? 'Rating pending' : `Score ${score}`}</div>
-        </div>
+      {/* one compact row: match, rating + score, compare */}
+      <div className="flex items-center gap-2">
+        <span className="rounded-md bg-ink px-2.5 py-1.5 text-white">
+          <span className="font-display text-[16px] font-extrabold">{m.match}%</span> <span className="text-xs">match</span>
+        </span>
+        <span className="rounded-md bg-brand-tint px-2.5 py-1.5">
+          <span className="font-display text-[16px] font-extrabold">{rating === null ? '—' : `${rating.toFixed(1)}★`}</span>{' '}
+          <span className="text-xs text-[#4A4458]">{score === null ? 'rating pending' : `Score ${score}`}</span>
+        </span>
         {showCompare ? (
           <button
             type="button"
             aria-pressed={inCompare}
             onClick={() => toggleCompare(p.id)}
             disabled={!inCompare && compare.length >= 3}
-            className={`rounded-lg border-[1.5px] border-ink text-sm font-bold disabled:opacity-50 ${inCompare ? 'bg-good-tint' : 'bg-white'}`}
+            className={`ml-auto h-9 shrink-0 rounded-full border-[1.5px] border-ink px-3.5 text-[13px] font-bold disabled:opacity-50 ${inCompare ? 'bg-good-tint' : 'bg-white'}`}
           >
             {inCompare ? '✓ Added' : compare.length >= 3 ? 'Full (3)' : '+ Compare'}
           </button>
         ) : (
-          <Link href={`/p/${p.id}`} className="flex items-center justify-center rounded-lg border-[1.5px] border-ink text-sm font-bold">
+          <Link href={`/p/${p.id}`} className="ml-auto flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-ink px-3.5 text-[13px] font-bold">
             View
           </Link>
         )}

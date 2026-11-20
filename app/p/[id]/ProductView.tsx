@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
@@ -12,6 +12,7 @@ import { AwardBadge } from '@/components/home/HomeSections';
 import { JumpNav, type Jump } from '@/components/JumpNav';
 import { Section } from '@/components/Section';
 import { toFitProduct, type FitProduct } from '@/lib/fit';
+import { recordView } from '@/lib/recent';
 import { dupesFor, glowScore, lowestPrice, matchFor } from '@/lib/scoring';
 import type { Product, Video } from '@/lib/types';
 
@@ -55,6 +56,7 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
   const dupes = dupesFor(p, sameCategory);
   const isSaved = saved.includes(p.id);
   const rating = hide ? p.ratingClean : p.ratingAll;
+  useEffect(() => recordView(p.id), [p.id]);
 
   // ---- videos ----
   const [vtab, setVtab] = useState<VTab>('all');

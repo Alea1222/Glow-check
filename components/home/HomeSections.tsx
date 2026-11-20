@@ -4,6 +4,8 @@
 //   RoutineToday  – today's morning or evening routine, check-offs, streak, running low (shelf users)
 //   FillRoutine   – basic steps missing from the routine (shelf users)
 //   QuizCard      – for people who haven't taken the quiz yet
+//   StarterRoutine – best match for cleanse / moisturize / sunscreen, added in one tap (nobody using anything yet)
+//   RecentlyViewed – products opened in this browser
 //   SpendLess     – cheaper picks with a shared key ingredient
 //   UnderBudget   – best products at $15 or less
 //   AwardWinners  – products with checked awards
@@ -16,10 +18,11 @@ import { Bottle } from '../Bottle';
 import { CheckIcon, ChevronIcon } from '../Icons';
 import { Thumb } from '../ProductBits';
 import { SaveButton } from '../SaveButton';
-import { awardWinners, routineGaps, spendLess, underBudget } from '@/lib/home';
+import { awardWinners, routineGaps, spendLess, starterRoutine, underBudget } from '@/lib/home';
+import { readRecent } from '@/lib/recent';
 import { dayKey, dayOf, routineSteps, streak } from '@/lib/routine';
 import { lowestPrice } from '@/lib/scoring';
-import { entryFor, isLow, type Routine } from '@/lib/shelf';
+import { entryFor, isLow, withRoutineChoice, type Routine } from '@/lib/shelf';
 import { slugify } from '@/lib/constants';
 import type { Award, Product } from '@/lib/types';
 import articlesData from '@/data/articles.json';
@@ -186,6 +189,82 @@ export function QuizCard() {
           <ChevronIcon size={20} />
         </span>
       </Link>
+    </section>
+  );
+}
+
+const WHEN: Record<string, string> = { both: 'Morning & night', morning: 'Morning', evening: 'Night' };
+
+export function StarterRoutine({ products }: { products: Product[] }) {
+  const { profile, shelf, saved, toggleSaved, setShelfEntry, ready } = useProfile();
+  if (!ready) return null;
+  const picks = starterRoutine(products, profile, shelf);
+  if (!picks) return null;
+  const total = picks.reduce((s, x) => s + lowestPrice(x.product).price, 0);
+  const choiceOf = (r: Routine[]) => (r.length === 2 ? 'both' : r[0]);
+
+  // Adds all three to the shelf as "using", each in the routine it belongs to.
+  // The routine card then takes this card's place.
+  const addAll = () => {
+    for (const x of picks) {
+      if (!saved.includes(x.product.id)) toggleSaved(x.product.id);
+      setShelfEntry(x.product.id, withRoutineChoice(entryFor(shelf, x.product.id), choiceOf(x.routines)));
+    }
+  };
+
+  return (
+    <section aria-label="Start a simple routine" className="px-5 md:px-10">
+      <SectionHead title="Start a simple routine" sub={profile.onboarded ? 'Three basic steps, with your best match for each.' : 'Three basic steps, with our best match for each. Take the quiz to make them yours.'} />
+      <div className="mt-4 overflow-hidden rounded-2xl border border-line">
+        <ol className="divide-y divide-line">
+          {picks.map((x, i) => (
+            <li key={x.product.id}>
+              <Link href={`/p/${x.product.id}`} className="flex items-center gap-3.5 px-4 py-3 hover:bg-soft">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink font-display text-sm font-extrabold">{i + 1}</span>
+                <Thumb p={x.product} className="h-14 w-12 shrink-0 rounded-lg" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[12px] font-bold uppercase tracking-[0.08em] text-muted">
+                    {x.label} · {WHEN[choiceOf(x.routines)]}
+                  </span>
+                  <span className="block truncate text-[15px] font-bold">{x.product.name}</span>
+                  <span className="block text-[13px] text-muted">
+                    {x.product.brand} · ${lowestPrice(x.product).price.toFixed(2)} · {x.match}% match
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <div className="flex items-center justify-between gap-3 bg-soft px-4 py-3">
+          <span className="text-sm">
+            <strong>${total.toFixed(2)}</strong> <span className="text-muted">for all three</span>
+          </span>
+          <button type="button" onClick={addAll} className="btn-primary h-10 px-5 text-sm">
+            Add to my shelf
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function RecentlyViewed({ products }: { products: Product[] }) {
+  const [ids, setIds] = useState<string[]>([]);
+  useEffect(() => setIds(readRecent()), []);
+  const items = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean) as Product[];
+  if (items.length < 2) return null;
+  return (
+    <section aria-label="Recently viewed" className="px-5 md:px-10">
+      <SectionHead title="Recently viewed" />
+      <Row>
+        {items.map((p) => (
+          <MiniCard key={p.id} p={p}>
+            <p className="text-sm">
+              <strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span>
+            </p>
+          </MiniCard>
+        ))}
+      </Row>
     </section>
   );
 }

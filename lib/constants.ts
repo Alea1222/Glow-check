@@ -46,6 +46,11 @@ export function groupOf(category: string): string {
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
+/** "skincare" → "Skincare": the big groups have pages too (every product in the group). */
+export function groupFromSlug(slug: string): string | null {
+  return Object.keys(CATEGORY_TREE).find((g) => slugify(g) === slug) ?? null;
+}
+
 export function categoryFromSlug(slug: string): string | null {
   for (const g of Object.values(CATEGORY_TREE)) {
     const hit = g.subs.find((c) => slugify(c) === slug);

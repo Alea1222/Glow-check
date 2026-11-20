@@ -54,13 +54,15 @@ export type Fit = {
 
 /**
  * Which routines a product belongs in. If the user already set a time, use that.
- * Otherwise: sunscreen is for the morning; retinoids are usually for the evening;
- * anything else could go in either, so we show both.
+ * Otherwise: sunscreen is for the morning; a product named "PM" or "AM" goes where its name says;
+ * retinoids are usually for the evening; anything else could go in either, so we show both.
  */
 export function suggestedRoutines(p: P, shelf: Shelf): Routine[] {
   const e = entryFor(shelf, p.id);
   if (e.status === 'using' && e.routine.length > 0) return e.routine;
   if (stepOf(p.category).key === 'protect') return ['morning'];
+  if (/\bPM\b/.test(p.name)) return ['evening'];
+  if (/\bAM\b/.test(p.name)) return ['morning'];
   if (groupsOf(p).has('retinoid')) return ['evening'];
   return ['morning', 'evening'];
 }
