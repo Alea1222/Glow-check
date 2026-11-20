@@ -12,6 +12,8 @@ import { getBrowserSupabase } from '@/lib/supabase/client';
 import type { Profile } from '@/lib/types';
 import { sanitizeShelf, type Routine, type Shelf, type ShelfEntry } from '@/lib/shelf';
 import { dayKey, sanitizeLog, toggleCheck, type RoutineLog } from '@/lib/routine';
+import { isCustomProduct, sanitizeCustomList } from '@/lib/custom';
+import type { Product } from '@/lib/types';
 
 type Ctx = {
   ready: boolean;
@@ -22,6 +24,12 @@ type Ctx = {
   toggleSaved: (id: string) => void;
   shelf: Shelf;
   setShelfEntry: (id: string, entry: ShelfEntry) => void;
+  /** Products the user added themselves. Kept in this browser; never shown in Explore. */
+  custom: Product[];
+  addCustom: (p: Product) => void;
+  updateCustom: (p: Product) => void;
+  /** Deletes a user-added product, and takes it off the shelf and routines. */
+  removeCustom: (id: string) => void;
   routineLog: RoutineLog;
   /** Checks a product off (or back on) in today's routine. routineIds: every product in that routine. */
   toggleRoutineCheck: (routine: Routine, productId: string, routineIds: string[]) => void;
@@ -36,13 +44,14 @@ const ProfileContext = createContext<Ctx | null>(null);
 const LS_KEY = 'glowcheck:v1';
 
 // Shelf details and routine check-offs are kept in this browser only for now (not synced to Supabase yet).
-type Local = { profile: Profile; saved: string[]; compare: string[]; shelf: Shelf; routineLog: RoutineLog };
+type Local = { profile: Profile; saved: string[]; compare: string[]; shelf: Shelf; routineLog: RoutineLog; custom: Product[] };
 
 function readLocal(): Local {
   try {
     const raw = window.localStorage.getItem(LS_KEY);
     if (raw) {
       const v = JSON.parse(raw);
+      const custom = sanitizeCustomList(v.custom);
       const saved: string[] = v.saved ?? [];
       return {
         profile: { ...DEFAULT_PROFILE, ...v.profile },
@@ -50,12 +59,13 @@ function readLocal(): Local {
         compare: v.compare ?? [],
         shelf: sanitizeShelf(v.shelf, saved),
         routineLog: sanitizeLog(v.routineLog, dayKey(new Date())),
+        custom,
       };
     }
   } catch {
     /* storage blocked — fall through */
   }
-  return { profile: DEFAULT_PROFILE, saved: [], compare: [], shelf: {}, routineLog: {} };
+  return { profile: DEFAULT_PROFILE, saved: [], compare: [], shelf: {}, routineLog: {}, custom: [] };
 }
 
 function writeLocal(v: Local) {
@@ -104,6 +114,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const [compare, setCompare] = useState<string[]>([]);
   const [shelf, setShelf] = useState<Shelf>({});
   const [routineLog, setRoutineLog] = useState<RoutineLog>({});
+  const [custom, setCustom] = useState<Product[]>([]);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 1. load from this browser
@@ -114,13 +125,14 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     setCompare(l.compare);
     setShelf(l.shelf);
     setRoutineLog(l.routineLog);
+    setCustom(l.custom);
     setReady(true);
   }, []);
 
   // 2. keep the browser copy up to date
   useEffect(() => {
-    if (ready) writeLocal({ profile, saved, compare, shelf, routineLog });
-  }, [ready, profile, saved, compare, shelf, routineLog]);
+    if (ready) writeLocal({ profile, saved, compare, shelf, routineLog, custom });
+  }, [ready, profile, saved, compare, shelf, routineLog, custom]);
 
   // 3. when logged in, sync with Supabase
   const loadRemote = useCallback(
@@ -138,7 +150,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       const { data: savedRows } = await supabase.from('saved_products').select('product_id').eq('user_id', u.id);
       const remote = (savedRows ?? []).map((r: any) => r.product_id as string);
       const merged = Array.from(new Set([...remote, ...local.saved]));
-      const missing = merged.filter((id) => !remote.includes(id));
+      // User-added products stay in this browser for now: the database has no row for them.
+      const missing = merged.filter((id) => !remote.includes(id) && !id.startsWith('custom:'));
       if (missing.length) await supabase.from('saved_products').upsert(missing.map((product_id) => ({ user_id: u.id, product_id })));
       setSaved(merged);
       setShelf((prev) => sanitizeShelf(prev, merged));
@@ -180,7 +193,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     (id: string) => {
       setSaved((prev) => {
         const has = prev.includes(id);
-        if (supabase && user) {
+        // User-added products have no database row yet, so they are only saved in this browser.
+        if (supabase && user && !id.startsWith('custom:')) {
           if (has) supabase.from('saved_products').delete().eq('user_id', user.id).eq('product_id', id).then();
           else supabase.from('saved_products').upsert({ user_id: user.id, product_id: id }).then();
         }
@@ -198,6 +212,26 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
 
   const setShelfEntry = useCallback((id: string, entry: ShelfEntry) => {
     setShelf((prev) => ({ ...prev, [id]: entry }));
+  }, []);
+
+  const addCustom = useCallback((p: Product) => {
+    if (!isCustomProduct(p)) return;
+    setCustom((prev) => (prev.some((x) => x.id === p.id) ? prev : [...prev, p]));
+  }, []);
+
+  const updateCustom = useCallback((p: Product) => {
+    if (!isCustomProduct(p)) return;
+    setCustom((prev) => prev.map((x) => (x.id === p.id ? p : x)));
+  }, []);
+
+  const removeCustom = useCallback((id: string) => {
+    if (!id.startsWith('custom:')) return;
+    setCustom((prev) => prev.filter((x) => x.id !== id));
+    setSaved((prev) => prev.filter((x) => x !== id));
+    setShelf((prev) => {
+      const { [id]: _removed, ...rest } = prev;
+      return rest;
+    });
   }, []);
 
   const toggleRoutineCheck = useCallback((routine: Routine, productId: string, routineIds: string[]) => {
@@ -218,6 +252,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       toggleSaved,
       shelf,
       setShelfEntry,
+      custom,
+      addCustom,
+      updateCustom,
+      removeCustom,
       routineLog,
       toggleRoutineCheck,
       compare,
@@ -233,9 +271,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         setCompare([]);
         setShelf({});
         setRoutineLog({});
+        setCustom([]);
       },
     }),
-    [ready, user, profile, updateProfile, saved, toggleSaved, shelf, setShelfEntry, routineLog, toggleRoutineCheck, compare, toggleCompare, supabase],
+    [ready, user, profile, updateProfile, saved, toggleSaved, shelf, setShelfEntry, custom, addCustom, updateCustom, removeCustom, routineLog, toggleRoutineCheck, compare, toggleCompare, supabase],
   );
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
