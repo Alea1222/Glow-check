@@ -26,12 +26,13 @@ import articlesData from '@/data/articles.json';
 
 type Article = { title: string; source: string; url: string; topic: string };
 
-function SectionHead({ title, sub, href, link }: { title: string; sub?: string; href?: string; link?: string }) {
+/** The same header on every home section: title, a short line under it, and an optional link. */
+export function SectionHead({ title, sub, href, link, dark = false }: { title: string; sub?: string; href?: string; link?: string; dark?: boolean }) {
   return (
     <div className="flex items-end justify-between gap-4">
-      <div>
-        <h2 className="font-display text-[28px] font-bold leading-tight tracking-[-0.02em]">{title}</h2>
-        {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
+      <div className="min-w-0">
+        <h2 className="font-display text-[23px] font-bold leading-tight tracking-[-0.02em] md:text-[28px]">{title}</h2>
+        {sub && <p className={`mt-1 text-sm ${dark ? 'text-[#BDBDBD]' : 'text-muted'}`}>{sub}</p>}
       </div>
       {href && link && (
         <Link href={href} className="shrink-0 text-sm font-semibold underline underline-offset-4">
@@ -60,7 +61,7 @@ function MiniCard({ p, children }: { p: Product; children?: React.ReactNode }) {
 }
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div className="no-scrollbar -mx-5 mt-5 flex gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10">{children}</div>
+  <div className="no-scrollbar -mx-5 mt-4 flex gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10">{children}</div>
 );
 
 // ---- shelf users ----
@@ -91,11 +92,11 @@ export function RoutineToday({ products }: { products: Product[] }) {
 
   return (
     <section aria-label="Your routine today" className="px-5 md:px-10">
-      <div className={`overflow-hidden rounded-3xl ${am ? 'bg-dawn text-dawn-ink' : 'bg-dusk text-dusk-ink'}`}>
+      <div className={`overflow-hidden rounded-2xl ${am ? 'bg-dawn text-dawn-ink' : 'bg-dusk text-dusk-ink'}`}>
         <div className="flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7">
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.14em] opacity-70">Your routine today</p>
-            <h2 className="mt-1 font-display text-[30px] font-extrabold leading-none tracking-[-0.03em]">
+            <h2 className="mt-1 font-display text-[26px] font-extrabold leading-none tracking-[-0.03em]">
               {am ? 'Morning' : 'Evening'} · {doneCount} of {ids.length} done
             </h2>
             {run > 0 && <p className="mt-2 text-sm font-semibold opacity-80">{run}-day streak</p>}
@@ -150,22 +151,23 @@ export function FillRoutine({ products }: { products: Product[] }) {
   return (
     <section aria-label="Fill your routine" className="px-5 md:px-10">
       <SectionHead title="Fill your routine" sub="Basic steps your routine doesn’t have yet." />
-      <div className="mt-5 grid gap-3 md:grid-cols-2">
+      <ul className="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line">
         {gaps.map((g) => (
-          <Link
-            key={`${g.routine}-${g.label}`}
-            href={`/c/${slugify(g.category)}`}
-            className="flex items-center justify-between gap-4 rounded-2xl bg-butter px-5 py-4 transition-shadow hover:shadow-[0_6px_18px_-8px_rgba(120,90,0,.35)]"
-          >
-            <span>
-              <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-ink/60">{g.routine === 'morning' ? 'Morning' : 'Evening'}</span>
-              <span className="block font-display text-[20px] font-bold">Add a {g.label.toLowerCase()}</span>
-              <span className="block text-sm text-ink/70">{g.why}</span>
-            </span>
-            <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-xs font-bold">{g.available > 0 ? `See ${g.available}` : 'Coming soon'}</span>
-          </Link>
+          <li key={`${g.routine}-${g.label}`}>
+            <Link href={`/c/${slugify(g.category)}`} className="flex items-center gap-4 px-4 py-3.5 hover:bg-soft">
+              <span aria-hidden className={`h-9 w-9 shrink-0 rounded-full ${g.routine === 'morning' ? 'bg-dawn' : 'bg-dusk'}`} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-bold">Add a {g.label.toLowerCase()}</span>
+                <span className="block text-[13px] text-muted">
+                  {g.routine === 'morning' ? 'Morning' : 'Evening'} · {g.why}
+                </span>
+              </span>
+              <span className="shrink-0 text-sm font-semibold">{g.available > 0 ? `See ${g.available}` : 'Soon'}</span>
+              <ChevronIcon className="shrink-0 text-muted" />
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -175,9 +177,9 @@ export function QuizCard() {
   if (!ready || profile.onboarded) return null;
   return (
     <section className="px-5 md:px-10">
-      <Link href="/onboarding" className="flex items-center justify-between gap-4 rounded-3xl bg-lilac px-6 py-6 md:px-8">
+      <Link href="/onboarding" className="flex items-center justify-between gap-4 rounded-2xl bg-lilac px-5 py-5 md:px-8">
         <span>
-          <span className="block font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em]">Take the 1-minute quiz</span>
+          <span className="block font-display text-[22px] font-extrabold leading-tight tracking-[-0.02em]">Take the 1-minute quiz</span>
           <span className="mt-1 block text-[15px] text-ink/70">Tell us about your skin and we’ll match every product to you.</span>
         </span>
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white">
@@ -288,7 +290,7 @@ export function WorthReading() {
   return (
     <section aria-label="Worth reading" className="px-5 md:px-10">
       <SectionHead title="Worth reading" sub="Straight from dermatologists. Opens on their site." />
-      <ul className="mt-5 grid gap-3 md:grid-cols-2">
+      <ul className="mt-4 grid gap-3 md:grid-cols-2">
         {articles.map((a) => (
           <li key={a.url}>
             <a href={a.url} target="_blank" rel="noopener noreferrer" className="flex h-full items-center justify-between gap-4 rounded-2xl border border-line px-5 py-4 hover:bg-soft">
