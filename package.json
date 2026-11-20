@@ -10,7 +10,8 @@
     "test": "tsx --test tests/*.test.ts",
     "seed": "node scripts/seed.mjs",
     "images": "node scripts/find-images.mjs",
-    "photos": "node scripts/fetch-photos.mjs"
+    "photos": "node scripts/fetch-photos.mjs",
+    "videos": "tsx scripts/find-videos.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -46,6 +46,27 @@ export function fromRow(r: any): Product {
     prices: byId(r.prices).map((x: any) => ({ store: x.store, price: Number(x.price), url: x.url })),
     reviews: byId(r.reviews).map((x: any) => ({ source: x.source, rating: x.rating, body: x.body, skinType: x.skin_type, flag: x.flag })),
     experts: byId(r.expert_notes).map((x: any) => ({ who: x.who, source: x.source, take: x.take, verdict: x.verdict, url: x.url ?? undefined })),
-    videos: byId(r.videos).map((x: any) => ({ platform: x.platform, videoId: x.video_id ?? undefined, title: x.title, creator: x.creator, url: x.url, type: x.type ?? 'review', sponsored: x.sponsored })),
+    videos: byId(r.videos).map((x: any) => ({
+      platform: x.platform,
+      videoId: x.video_id ?? undefined,
+      title: x.title,
+      creator: x.creator,
+      url: x.url,
+      type: x.type ?? 'review',
+      sponsored: x.sponsored,
+      sponsorReason: x.sponsor_reason ?? undefined,
+      affiliate: x.affiliate ?? undefined,
+      tags: x.tags?.length ? x.tags : undefined,
+      thumbnail: x.thumbnail_url ?? undefined,
+      channelUrl: x.channel_url ?? undefined,
+      publishedAt: x.published_at ?? undefined,
+      durationSec: x.duration_sec ?? undefined,
+      // bigint columns can arrive as strings
+      views: x.views == null ? null : Number(x.views),
+      likes: x.likes == null ? null : Number(x.likes),
+      comments: x.comments == null ? null : Number(x.comments),
+      statsCheckedAt: x.stats_checked_at ?? undefined,
+      source: x.source ?? undefined,
+    })),
   };
 }

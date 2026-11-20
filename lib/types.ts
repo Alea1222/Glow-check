@@ -29,6 +29,9 @@ export type ExpertNote = {
   url?: string;
 };
 
+/** What else a video is, besides a review or how-to. "brand" = posted by the brand itself. */
+export type VideoTag = 'expert' | 'critical' | 'comparison' | 'long-term' | 'brand';
+
 export type Video = {
   platform: 'TikTok' | 'YouTube' | 'Instagram';
   videoId?: string; // YouTube 11-char id or TikTok numeric id
@@ -37,6 +40,20 @@ export type Video = {
   url: string;
   type: 'review' | 'howto';
   sponsored: boolean | null; // null = couldn't check
+  // Filled in by scripts/find-videos.ts (all optional: hand-added videos may not have them).
+  sponsorReason?: string; // the evidence behind `sponsored`, shown to people
+  affiliate?: boolean; // the creator earns from links in the description / caption
+  tags?: VideoTag[];
+  thumbnail?: string;
+  channelUrl?: string;
+  publishedAt?: string; // YYYY-MM-DD
+  durationSec?: number;
+  views?: number | null;
+  likes?: number | null;
+  comments?: number | null;
+  /** When the YouTube numbers were read. YouTube's rules: refresh them within 30 days. */
+  statsCheckedAt?: string;
+  source?: 'youtube-api' | 'web-search' | 'manual';
 };
 
 export type Product = {

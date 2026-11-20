@@ -33,7 +33,14 @@ export function childRows(products) {
     prices: rowsOf((p) => p.prices.map((x) => ({ product_id: p.id, store: x.store, price: x.price, url: x.url }))),
     reviews: rowsOf((p) => p.reviews.map((r) => ({ product_id: p.id, source: r.source, rating: r.rating, body: r.body, skin_type: r.skinType, flag: r.flag }))),
     expert_notes: rowsOf((p) => p.experts.map((e) => ({ product_id: p.id, who: e.who, source: e.source, take: e.take, verdict: e.verdict, url: e.url ?? null }))),
-    videos: rowsOf((p) => p.videos.map((v) => ({ product_id: p.id, platform: v.platform, video_id: v.videoId ?? null, type: v.type ?? 'review', title: v.title, creator: v.creator, url: v.url, sponsored: v.sponsored }))),
+    videos: rowsOf((p) =>
+      p.videos.map((v) => ({
+        product_id: p.id, platform: v.platform, video_id: v.videoId ?? null, type: v.type ?? 'review', title: v.title, creator: v.creator, url: v.url, sponsored: v.sponsored,
+        sponsor_reason: v.sponsorReason ?? null, affiliate: v.affiliate ?? null, tags: v.tags ?? [], thumbnail_url: v.thumbnail ?? null, channel_url: v.channelUrl ?? null,
+        published_at: v.publishedAt ?? null, duration_sec: v.durationSec ?? null, views: v.views ?? null, likes: v.likes ?? null, comments: v.comments ?? null,
+        stats_checked_at: v.statsCheckedAt ?? null, source: v.source ?? null,
+      })),
+    ),
   };
 }
 
@@ -46,6 +53,7 @@ function must(label, { data, error }) {
 /** Reads the database and works out what the seed would change. Writes nothing. */
 export async function plan(db, products) {
   must('check the 0003–0005 columns exist (run those migrations first)', await db.from('products').select('ingredients, ingredients_url, base, awards, prices_checked').limit(1));
+  must('check the 0006 video columns exist (run that migration first)', await db.from('videos').select('sponsor_reason, tags, likes, stats_checked_at, source').limit(1));
   const ids = products.map((p) => p.id);
   if (new Set(ids).size !== ids.length) throw new Error('seed.json has a duplicate product id');
   const live = must('read products', await db.from('products').select('id, is_sample'));

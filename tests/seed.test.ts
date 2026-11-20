@@ -12,7 +12,7 @@ import { fromRow } from '../lib/fromRow';
 type Row = Record<string, any>;
 const POINTS_AT_PRODUCTS = ['prices', 'reviews', 'expert_notes', 'videos', 'saved_products'];
 
-function fakeDb(start: Record<string, Row[]>, opts: { missingColumn?: boolean; failInsertInto?: string } = {}) {
+function fakeDb(start: Record<string, Row[]>, opts: { missingColumn?: boolean; missingVideoColumns?: boolean; failInsertInto?: string } = {}) {
   const tables: Record<string, Row[]> = { products: [], prices: [], reviews: [], expert_notes: [], videos: [], saved_products: [], ...structuredClone(start) };
   let nextId = 1000;
   const writes: string[] = [];
@@ -53,6 +53,9 @@ function fakeDb(start: Record<string, Row[]>, opts: { missingColumn?: boolean; f
         return Promise.resolve({ data: null, error: null });
       },
       then(res: (v: unknown) => void, rej: (e: unknown) => void) {
+        if (opts.missingVideoColumns && t === 'videos' && cols.includes('sponsor_reason')) {
+          return Promise.resolve({ data: null, error: { message: 'column videos.sponsor_reason does not exist' } }).then(res, rej);
+        }
         if (opts.missingColumn && t === 'products' && cols.includes('prices_checked')) {
           return Promise.resolve({ data: null, error: { message: 'column products.prices_checked does not exist' } }).then(res, rej);
         }
@@ -129,6 +132,12 @@ test('a failure half-way never leaves a product without its old videos', async (
 test('a missing migration stops the seed before it writes anything', async () => {
   const { db, writes } = fakeDb(liveToday(), { missingColumn: true });
   await assert.rejects(plan(db, products), /prices_checked/);
+  assert.deepEqual(writes, []);
+});
+
+test('a missing 0006 video migration also stops the seed before it writes anything', async () => {
+  const { db, writes } = fakeDb(liveToday(), { missingVideoColumns: true });
+  await assert.rejects(plan(db, products), /0006/);
   assert.deepEqual(writes, []);
 });
 

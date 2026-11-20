@@ -1,0 +1,330 @@
+// Which videos to show for a product. Pure functions only (tests/videos.test.ts).
+//
+// Input: candidate videos found by scripts/find-videos.ts (YouTube Data API, and TikTok via a
+// web search API). Output: a short, varied list, best first.
+//
+// The rules, in order:
+//   1. Only videos whose own title (or TikTok caption) names this exact product. The brand alone,
+//      or a sister product ("Water Cream" when we sell "Water Gel"), isn't enough.
+//   2. Sponsorship from evidence only: YouTube's "paid promotion" label, a disclosure in the
+//      description/caption, or the brand's own channel → sponsored. "Not sponsored" only when the
+//      creator says so. Otherwise unknown ("Not checked"). Affiliate links are noted separately.
+//   3. Ranked by how many people found it worth engaging with (likes, then comments, then views),
+//      how clearly it's about the product, and a small penalty for sponsored or brand videos.
+//   4. Varied: one video per creator, at most a few sponsored, at most one from the brand, and
+//      the best critical, expert, how-to and comparison videos get a place when they exist.
+
+import type { Product, Video, VideoTag } from '../types';
+
+export type Candidate = {
+  platform: 'YouTube' | 'TikTok';
+  videoId: string;
+  url: string;
+  title: string;
+  /** YouTube description, or the TikTok caption from the search result. */
+  description: string;
+  creator: string;
+  creatorId: string; // channel id or TikTok handle: used for "one per creator"
+  channelUrl?: string;
+  /** The channel's own description (YouTube), used to recognise dermatologists etc. */
+  channelAbout?: string;
+  thumbnail?: string;
+  publishedAt?: string; // YYYY-MM-DD
+  durationSec?: number;
+  views?: number | null;
+  likes?: number | null;
+  comments?: number | null;
+  /** YouTube's own "includes paid promotion" label. */
+  paidPromotion?: boolean;
+  /** Position in the search results (0 = first). */
+  searchRank?: number;
+  /**
+   * A video that was already checked by hand (e.g. its full caption was read): its type and
+   * sponsorship are kept as they were, and it doesn't need to pass the title check again.
+   */
+  preset?: Pick<Video, 'type' | 'sponsored' | 'tags' | 'sponsorReason'>;
+};
+
+export type Picked = Video & { score: number };
+
+// ---- words ----
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9+]+/g, ' ')
+    .trim();
+const words = (s: string) => norm(s).split(' ').filter(Boolean);
+
+// Words that say what kind of product it is but not which one.
+const GENERIC = new Set([
+  'the', 'a', 'an', 'and', 'with', 'for', 'of', 'to', 'in', 'by', 'face', 'facial', 'daily', 'broad', 'spectrum', 'spf',
+  'sunscreen', 'sun', 'screen', 'cleanser', 'moisturizer', 'moisturiser', 'moisturizing', 'lotion', 'cream', 'gel', 'serum',
+  'oz', 'fl', 'ml', 'skin', 'sensitive', 'dry', 'oily', 'new', 'body',
+]);
+// Numbers like the 30 in "SPF 30" don't identify a product on their own.
+const isDistinct = (w: string) => !GENERIC.has(w) && !/^\d+$/.test(w);
+
+/** The words that identify this product (from its name), and its brand as one string. */
+export function productTerms(p: Pick<Product, 'brand' | 'name'>) {
+  const brand = norm(p.brand).replace(/\s+/g, ' ');
+  const distinct = [...new Set(words(p.name).filter(isDistinct))];
+  // Products whose name is only generic words ("Gentle Facial Cleanser"): use every name word.
+  const nameWords = words(p.name).filter((w) => !/^\d+$/.test(w) && !['the', 'a', 'and', 'with', 'for', 'of'].includes(w));
+  return { brand, distinct: distinct.length ? distinct : nameWords };
+}
+
+/**
+ * Extra checks for one product (data/video-rules.json, plus ones worked out from the catalog):
+ *   must    – every one of these words must appear
+ *   mustAny – at least one must appear (e.g. "cleanser" / "face wash" when the name is mostly generic)
+ *   mustNot – none may appear, unless the video is a comparison (e.g. a sister product's name)
+ */
+export type Rules = {
+  must?: string[];
+  mustAny?: string[];
+  mustNot?: string[];
+  /** The same brand's other products: a title that names one of them is about that product instead. */
+  sisters?: Pick<Product, 'brand' | 'name'>[];
+};
+
+/**
+ * Does this title / caption name the exact product?
+ * - all of the product's identifying words must appear (one word may be missing when there are 4+),
+ * - and the brand must appear, unless every identifying word does and there are at least two,
+ * - and none of the rule's "mustNot" words (e.g. a sister product) may appear, unless it's a comparison.
+ */
+export function namesProduct(text: string, p: Pick<Product, 'brand' | 'name'>, rules: Rules = {}): boolean {
+  const t = ` ${norm(text)} `;
+  const has = (w: string) => t.includes(` ${norm(w)} `) || (w.length > 4 && t.includes(norm(w))); // "meltin" / "melt-in"
+  const { brand, distinct } = productTerms(p);
+  const hit = distinct.filter(has).length;
+  const need = distinct.length >= 4 ? distinct.length - 1 : distinct.length;
+  if (hit < need) return false;
+  const brandOk = has(brand) || brand.split(' ').every(has) || (hit === distinct.length && distinct.length >= 2);
+  if (!brandOk) return false;
+  if ((rules.must ?? []).some((w) => !has(w))) return false;
+  if (rules.mustAny?.length && !rules.mustAny.some(has)) return false;
+  const comparison = /\b(vs|versus|compared?|comparison)\b/.test(t);
+  if (!comparison && (rules.mustNot ?? []).some(has)) return false;
+  // Names a sister product too ("UV Air" when we want "Melt-in Milk")? Then it's about that one,
+  // unless it also names ours more completely, or it's a comparison.
+  if (!comparison) {
+    for (const s of rules.sisters ?? []) {
+      if (!namesProduct(text, s, { mustAny: undefined })) continue;
+      const theirs = productTerms(s).distinct.filter(has).length / Math.max(1, productTerms(s).distinct.length);
+      if (theirs >= hit / distinct.length) return false;
+    }
+  }
+  return true;
+}
+
+// ---- what kind of video ----
+
+const HOWTO = /\b(how to|how i use|tutorial|routine|apply|application|layer(ing)?)\b/;
+const COMPARISON = /\b(vs|versus|compared?|comparison|dupe|alternative)\b/;
+const LONG_TERM = /\b(\d+ (days?|weeks?|months?)|after (a|one|two|three|\d+) (week|month)|long term|update|still using|repurchase|empties|empty)\b/;
+const CRITICAL = /\b(not worth|dont buy|do not buy|disappoint\w*|overrated|overhyped|worst|regret|broke me out|breakouts?|not for me|dont recommend|wouldnt recommend|do not recommend|stop using|returned it|waste of money|scam|white cast test failed|pilled|pilling)\b/;
+// How a creator describes themselves on their channel page.
+const EXPERT_ABOUT = /\b(board certified|dermatologist|dermatology resident|esthetician|aesthetician|cosmetic chemist|cosmetic scientist|skin ?care chemist|pharmacist|faad)\b/;
+const NOT_EXPERT = /\b(not a (dermatologist|doctor|medical professional|derm)|no medical)\b/;
+
+export function tagsOf(c: Candidate): { type: Video['type']; tags: VideoTag[] } {
+  const t = norm(`${c.title} ${c.platform === 'TikTok' ? c.description : ''}`);
+  const tags: VideoTag[] = [];
+  // Expert: from how the creator describes themselves (channel about / name), not from the title,
+  // since "dermatologist reacts" videos are often made by non-dermatologists.
+  const name = norm(c.creator);
+  const about = norm(c.channelAbout ?? '');
+  const nameSaysExpert = /(^| )(dr|md|faad)( |$)/.test(name) || name.replace(/ /g, '').includes('derm');
+  if (!NOT_EXPERT.test(about) && (nameSaysExpert || EXPERT_ABOUT.test(about))) tags.push('expert');
+  if (CRITICAL.test(t)) tags.push('critical');
+  if (COMPARISON.test(t)) tags.push('comparison');
+  if (LONG_TERM.test(t)) tags.push('long-term');
+  const type: Video['type'] = HOWTO.test(t) && !/\breview\b/.test(t) ? 'howto' : 'review';
+  return { type, tags };
+}
+
+// ---- sponsorship, from evidence only ----
+
+const NOT_SPONSORED = /\b(not sponsored|non sponsored|nonsponsored|unsponsored|notsponsored|nonpaid( review)?|not an ad|not a paid|no(t)? paid partnership|no one paid me|nobody paid me|bought (it|this|them) (myself|with my own money)|i (bought|paid for) (it|this) (myself|with my own money))\b/;
+const SPONSORED = /(#ad\b|#ads\b|#sponsored|#partner\b|#\w*partner\b|#gifted|#pr\b|\bsponsored by\b|\bthis video is sponsored\b|\bpaid partnership\b|\bpaid promotion\b|\bin partnership with\b|\bpartnered with\b|\bthanks? (you )?(to )?.{1,40}? for (sponsoring|partnering)\b|\bfor sponsoring (this|today)|\bgifted\b|\bpr package\b|\bsent (to )?me\b|\bc\/o\b|\bbrought to you by\b|\bambassador\b|\bcomplimentary\b|\bin exchange for\b)/i;
+const AFFILIATE = /(\baffiliate\b|\bcommission\b|\buse (my )?code\b|\bdiscount code\b|\bamzn\.to\b|\bliketk\.it\b|\bshopmy\b|\bshop\.ltk\b|\bltk\b|\bskimlinks\b|\bshareasale\b)/i;
+
+// The brand's own account: its name is the brand plus, at most, words like "US" or "Official".
+const BRAND_EXTRA = new Set(['official', 'us', 'usa', 'uk', 'ca', 'global', 'inc', 'skincare', 'skin', 'care', 'beauty', 'cosmetics', 'brand', 'hq', 'team']);
+export function isBrandChannel(c: Pick<Candidate, 'creator' | 'creatorId'>, brand: string): boolean {
+  const b = norm(brand).replace(/ /g, '');
+  if (b.length < 3) return false;
+  return [c.creator, c.creatorId].some((who) => {
+    const n = norm(who);
+    // "La Roche-Posay USA" / "larocheposayus" / "CeraVe Official": the brand, then only allowed extra words.
+    const flat = n.replace(/ /g, '');
+    if (flat === b) return true;
+    if (flat.startsWith(b) && BRAND_EXTRA.has(flat.slice(b.length))) return true;
+    const bw = norm(brand).split(' ');
+    const nw = n.split(' ');
+    return nw.length > bw.length && bw.every((w, i) => nw[i] === w) && nw.slice(bw.length).every((w) => BRAND_EXTRA.has(w));
+  });
+}
+
+export function sponsorshipOf(c: Candidate, brand: string): { sponsored: boolean | null; affiliate: boolean; reason: string } {
+  const text = `${c.title}\n${c.description}`;
+  const said = norm(text);
+  // Remove the "not sponsored" statement first, so its word "sponsored" isn't read as a disclosure.
+  const withoutDenial = text.replace(new RegExp(NOT_SPONSORED.source, 'gi'), ' ');
+  const affiliate = AFFILIATE.test(text);
+  if (c.paidPromotion) return { sponsored: true, affiliate, reason: 'YouTube shows a “paid promotion” label on this video.' };
+  if (isBrandChannel(c, brand)) return { sponsored: true, affiliate, reason: `Posted by ${brand}’s own account.` };
+  const m = withoutDenial.match(SPONSORED);
+  if (m) return { sponsored: true, affiliate, reason: `The ${c.platform === 'TikTok' ? 'caption' : 'description'} says “${m[0].trim()}”.` };
+  if (NOT_SPONSORED.test(said)) return { sponsored: false, affiliate, reason: `The creator says it isn’t sponsored${affiliate ? ' (it does have affiliate links)' : ''}.` };
+  return { sponsored: null, affiliate, reason: 'No sponsorship statement found, so we can’t say either way.' };
+}
+
+// ---- ranking ----
+
+const log = (n?: number | null) => Math.log10((n ?? 0) + 1);
+
+export function scoreOf(c: Candidate, sponsored: boolean | null, brandOwned: boolean, now = new Date()): number {
+  let s = 0;
+  if (c.platform === 'YouTube') {
+    // People's own signals, strongest first: likes, comments, views.
+    s += 1.3 * log(c.likes) + 0.8 * log(c.comments) + 0.35 * log(c.views);
+    if (c.views && c.likes) s += Math.min(1, (c.likes / c.views) * 25); // well liked for its audience
+    if (c.durationSec !== undefined) {
+      if (c.durationSec < 25) s -= 0.6; // too short to say much
+      if (c.durationSec > 45 * 60) s -= 0.6; // hour-long hauls
+    }
+  } else {
+    // TikTok: no like counts through legitimate access, so use where search ranked it.
+    s += 4.2 - 0.25 * Math.min(c.searchRank ?? 8, 12);
+  }
+  if (c.publishedAt) {
+    const years = (now.getTime() - new Date(c.publishedAt).getTime()) / (365 * 864e5);
+    if (years > 4) s -= Math.min(1, (years - 4) * 0.3); // formulas change
+  }
+  if (sponsored === true) s -= 1.2;
+  if (brandOwned) s -= 1.5;
+  return Math.round(s * 100) / 100;
+}
+
+// ---- choosing a varied list ----
+
+export type SelectOptions = {
+  max?: number; // how many to keep
+  maxSponsored?: number;
+  maxPerPlatform?: { YouTube: number; TikTok: number };
+  now?: Date;
+  checkedAt?: string; // YYYY-MM-DD, stored with the YouTube numbers (they must be refreshed within 30 days)
+};
+
+export function selectVideos(candidates: Candidate[], p: Pick<Product, 'brand' | 'name'>, rules: Rules = {}, opts: SelectOptions = {}): Picked[] {
+  const max = opts.max ?? 10;
+  const maxSponsored = opts.maxSponsored ?? 3;
+  const perPlatform = opts.maxPerPlatform ?? { YouTube: 7, TikTok: 5 };
+  const now = opts.now ?? new Date();
+
+  // One entry per video (the same video can come back from several searches).
+  const unique = [...new Map(candidates.map((c) => [`${c.platform}:${c.videoId}`, c])).values()];
+
+  const scored = unique
+    .filter((c) => c.preset || namesProduct(c.platform === 'TikTok' ? `${c.title} ${c.description}` : c.title, p, rules))
+    .map((c) => {
+      const brandOwned = isBrandChannel(c, p.brand);
+      const found = sponsorshipOf(c, p.brand);
+      const sp = c.preset
+        ? { sponsored: c.preset.sponsored, affiliate: found.affiliate, reason: c.preset.sponsorReason ?? (c.preset.sponsored === true ? 'Disclosed in the caption, or posted by the brand.' : c.preset.sponsored === false ? 'The creator says it isn’t sponsored.' : found.reason) }
+        : found;
+      const auto = tagsOf(c);
+      const type = c.preset?.type ?? auto.type;
+      const tags = [...new Set([...(c.preset?.tags ?? []), ...auto.tags])];
+      return { c, brandOwned, sp, type, tags, score: scoreOf(c, sp.sponsored, brandOwned, now) };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const picked: typeof scored = [];
+  const creators = new Set<string>();
+  const count = { sponsored: 0, brand: 0, YouTube: 0, TikTok: 0 };
+  const fits = (x: (typeof scored)[number]) =>
+    !creators.has(`${x.c.platform}:${x.c.creatorId.toLowerCase()}`) &&
+    !(x.sp.sponsored === true && count.sponsored >= maxSponsored) &&
+    !(x.brandOwned && count.brand >= 1) &&
+    count[x.c.platform] < perPlatform[x.c.platform];
+  const take = (x: (typeof scored)[number]) => {
+    picked.push(x);
+    creators.add(`${x.c.platform}:${x.c.creatorId.toLowerCase()}`);
+    if (x.sp.sponsored === true) count.sponsored++;
+    if (x.brandOwned) count.brand++;
+    count[x.c.platform]++;
+  };
+
+  // First the best video of each kind, so honest criticism, experts and tutorials always get a place.
+  const kinds: ((x: (typeof scored)[number]) => boolean)[] = [
+    (x) => x.type === 'review' && x.sp.sponsored !== true,
+    (x) => x.tags.includes('critical'),
+    (x) => x.tags.includes('expert'),
+    (x) => x.type === 'howto',
+    (x) => x.tags.includes('comparison'),
+    (x) => x.tags.includes('long-term'),
+    (x) => x.c.platform === 'TikTok',
+  ];
+  for (const kind of kinds) {
+    if (picked.length >= max) break;
+    const x = scored.find((y) => !picked.includes(y) && kind(y) && fits(y));
+    if (x) take(x);
+  }
+  // Then the rest, best first.
+  for (const x of scored) {
+    if (picked.length >= max) break;
+    if (!picked.includes(x) && fits(x)) take(x);
+  }
+
+  return picked
+    .sort((a, b) => b.score - a.score)
+    .map(({ c, sp, type, tags, score, brandOwned }) => ({
+      platform: c.platform,
+      videoId: c.videoId,
+      url: c.url,
+      title: c.title,
+      creator: c.creator,
+      type,
+      sponsored: sp.sponsored,
+      sponsorReason: sp.reason,
+      affiliate: sp.affiliate || undefined,
+      tags: brandOwned ? [...tags, 'brand' as VideoTag] : tags,
+      thumbnail: c.thumbnail,
+      channelUrl: c.channelUrl,
+      publishedAt: c.publishedAt,
+      durationSec: c.durationSec,
+      views: c.views ?? null,
+      likes: c.likes ?? null,
+      comments: c.comments ?? null,
+      statsCheckedAt: c.platform === 'YouTube' && c.likes != null ? opts.checkedAt : undefined,
+      source: c.platform === 'YouTube' ? 'youtube-api' : 'web-search',
+      score,
+    }));
+}
+
+// ---- rules worked out from the catalog ----
+
+const CATEGORY_WORDS: Record<string, string[]> = {
+  Cleanser: ['cleanser', 'face wash', 'facewash', 'wash', 'cleansing'],
+  Moisturizer: ['moisturizer', 'moisturiser', 'cream', 'lotion', 'gel'],
+  Sunscreen: ['sunscreen', 'spf', 'sunblock', 'sun screen'],
+};
+
+/**
+ * The checks for one product: words from the same brand's other products we list (so a video about
+ * the sister product doesn't count), a category word when the name says little on its own, and any
+ * hand-written rules on top.
+ */
+export function rulesFor(p: Pick<Product, 'id' | 'brand' | 'name' | 'category'>, catalog: Pick<Product, 'id' | 'brand' | 'name'>[], extra: Rules = {}): Rules {
+  const mine = new Set(productTerms(p).distinct);
+  const sisters = catalog.filter((x) => x.id !== p.id && norm(x.brand) === norm(p.brand)).map((x) => ({ brand: x.brand, name: x.name }));
+  const mustAny = extra.mustAny ?? (mine.size < 2 ? CATEGORY_WORDS[p.category] : undefined);
+  return { must: extra.must, mustAny, mustNot: extra.mustNot, sisters };
+}

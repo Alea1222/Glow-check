@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
-import { Reasons, Thumb, TrustMark, VideoPoster } from '@/components/ProductBits';
-import { BackIcon, CheckIcon, ChevronIcon, HeartIcon, PlayIcon } from '@/components/Icons';
+import { Reasons, Thumb } from '@/components/ProductBits';
+import { VideoBrowser } from '@/components/VideoBrowser';
+import { BackIcon, CheckIcon, ChevronIcon, HeartIcon } from '@/components/Icons';
 import { ShelfPicker } from '@/components/ShelfPicker';
 import { RoutineFit } from '@/components/RoutineFit';
 import { AwardBadge } from '@/components/home/HomeSections';
@@ -14,7 +15,7 @@ import { Section } from '@/components/Section';
 import { toFitProduct, type FitProduct } from '@/lib/fit';
 import { recordView } from '@/lib/recent';
 import { dupesFor, glowScore, lowestPrice, matchFor } from '@/lib/scoring';
-import type { Product, Video } from '@/lib/types';
+import type { Product } from '@/lib/types';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** "2026-11-19" → "Nov 19, 2026" (read as a plain date, so no time zone can shift the day). */
@@ -22,8 +23,6 @@ const formatDay = (iso: string) => {
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
   return y && m && d ? `${MONTHS[m - 1]} ${d}, ${y}` : iso;
 };
-
-type VTab = 'all' | 'review' | 'howto';
 
 const JUMPS: Jump[] = [
   { id: 'overview', label: 'Overview' },
@@ -58,19 +57,8 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
   const rating = hide ? p.ratingClean : p.ratingAll;
   useEffect(() => recordView(p.id), [p.id]);
 
-  // ---- videos ----
-  const [vtab, setVtab] = useState<VTab>('all');
-  const [vi, setVi] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const visible = useMemo(() => p.videos.filter((v) => !(hide && v.sponsored === true)), [p.videos, hide]);
-  const counts = { all: visible.length, review: visible.filter((v) => v.type === 'review').length, howto: visible.filter((v) => v.type === 'howto').length };
-  const list = visible.filter((v) => vtab === 'all' || v.type === vtab);
-  const vid: Video | undefined = list[Math.min(vi, list.length - 1)];
-  const hiddenSponsoredVideos = p.videos.length - visible.length;
-  const pick = (k: number) => {
-    setVi(k);
-    setPlaying(false);
-  };
+  const hasHowto = p.videos.some((v) => v.type === 'howto' && !(hide && v.sponsored === true));
+  const shownVideos = p.videos.filter((v) => !(hide && v.sponsored === true)).length;
 
   // ---- reviews (only when we hold individual reviews) ----
   const reviews = useMemo(() => p.reviews.filter((r) => !(hide && (r.flag === 'sponsored' || r.flag === 'free'))), [p.reviews, hide]);
@@ -166,125 +154,21 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
           <ShelfPicker productId={p.id} />
           <RoutineFit product={toFitProduct(p)} catalog={catalog} />
 
-          <section id="videos" aria-label="Videos" className="scroll-mt-16 bg-night text-white md:rounded-md">
-            <div className="flex items-baseline justify-between px-4 pb-2.5 pt-3.5">
+          <section id="videos" aria-label="Videos" className="scroll-mt-14 bg-night pb-1 text-white md:rounded-md">
+            <div className="flex items-baseline justify-between px-4 pb-3 pt-4">
               <h2 className="h2">Videos</h2>
-              {vid && (
+              {shownVideos > 0 && (
                 <span className="text-[13px] text-[#A9A9A9]">
-                  {Math.min(vi, list.length - 1) + 1} of {list.length}
+                  {shownVideos} video{shownVideos === 1 ? '' : 's'} · most helpful first
                 </span>
               )}
             </div>
-            {p.videos.length === 0 ? (
-              <p className="px-4 pb-5 text-sm text-[#CFCFCF]">No videos yet for this product.</p>
-            ) : (
-              <>
-                <div role="tablist" className="flex gap-1.5 px-4 pb-3">
-                  {(
-                    [
-                      ['all', `All ${counts.all}`],
-                      ['review', `Reviews ${counts.review}`],
-                      ['howto', `How-to ${counts.howto}`],
-                    ] as [VTab, string][]
-                  ).map(([k, label]) => (
-                    <button
-                      key={k}
-                      type="button"
-                      role="tab"
-                      aria-selected={vtab === k}
-                      disabled={k !== 'all' && counts[k] === 0}
-                      onClick={() => {
-                        setVtab(k);
-                        pick(0);
-                      }}
-                      className={`h-8 rounded border px-3 text-[13px] font-semibold disabled:opacity-40 ${vtab === k ? 'border-white bg-white text-night' : 'border-[#555] text-white'}`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                {vid && (
-                  <div className={`relative w-full bg-black ${playing && vid.platform === 'TikTok' ? 'mx-auto aspect-[9/16] max-h-[640px] max-w-[360px]' : 'aspect-video'}`}>
-                    {playing && vid.platform === 'YouTube' && vid.videoId ? (
-                      <iframe
-                        className="absolute inset-0 h-full w-full"
-                        src={`https://www.youtube-nocookie.com/embed/${vid.videoId}?autoplay=1&rel=0`}
-                        title={vid.title}
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        allowFullScreen
-                      />
-                    ) : playing && vid.platform === 'TikTok' && vid.videoId ? (
-                      // TikTok's official embed player.
-                      <iframe
-                        className="absolute inset-0 h-full w-full"
-                        src={`https://www.tiktok.com/player/v1/${vid.videoId}?autoplay=1&rel=0&description=1`}
-                        title={vid.title}
-                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                        allowFullScreen
-                      />
-                    ) : (
-                      <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${vid.title}`} className="absolute inset-0 h-full w-full">
-                        <VideoPoster v={vid} />
-                        <span className="absolute inset-0 flex items-center justify-center">
-                          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-night">
-                            <PlayIcon size={26} />
-                          </span>
-                        </span>
-                        <span className="absolute left-3 top-3">
-                          <TrustMark sponsored={vid.sponsored} light />
-                        </span>
-                      </button>
-                    )}
-                  </div>
-                )}
-                {vid && (
-                  <div className="px-4 pt-3">
-                    <p className={`text-[11px] font-bold uppercase tracking-[0.06em] ${vid.type === 'review' ? 'text-[#C9B8FF]' : 'text-[#9FE0B5]'}`}>
-                      {vid.type === 'review' ? 'Review' : 'How-to'}
-                    </p>
-                    <p className="font-display text-lg font-bold leading-snug">{vid.title}</p>
-                    <p className="mt-0.5 text-[13px] text-[#BDBDBD]">
-                      {vid.creator} · {vid.platform}{' '}
-                      <a href={vid.url} target="_blank" rel="noopener noreferrer" className="ml-1 text-white underline">
-                        Open
-                      </a>
-                    </p>
-                  </div>
-                )}
-                <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pb-4 pt-3">
-                  {list.map((v, k) => {
-                    const on = k === Math.min(vi, list.length - 1);
-                    return (
-                      <button
-                        key={v.url}
-                        type="button"
-                        aria-label={v.title}
-                        aria-pressed={on}
-                        onClick={() => pick(k)}
-                        className={`relative aspect-video w-[120px] shrink-0 overflow-hidden rounded border-2 ${on ? 'border-white' : 'border-transparent opacity-80'}`}
-                      >
-                        <VideoPoster v={v} compact />
-                        <span className="absolute bottom-1 left-1 rounded-sm bg-black/75 px-1 text-[10px] font-bold">{v.type === 'review' ? 'Review' : 'How-to'}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                {hide && hiddenSponsoredVideos > 0 && (
-                  <p className="px-4 pb-4 text-xs text-[#A9A9A9]">
-                    {hiddenSponsoredVideos} sponsored or brand video{hiddenSponsoredVideos === 1 ? '' : 's'} hidden.{' '}
-                    <button type="button" className="underline" onClick={() => updateProfile({ hideSponsored: false })}>
-                      Show them
-                    </button>
-                  </p>
-                )}
-              </>
-            )}
+            <VideoBrowser videos={p.videos} hideSponsored={hide} onShowSponsored={() => updateProfile({ hideSponsored: false })} />
           </section>
 
           {/* steps */}
           {p.howTo.length > 0 && (
-            <Section title="How to use it" sub={`From the brand’s directions${counts.howto ? ' and the how-to videos above' : ''}.`}>
+            <Section title="How to use it" sub={`From the brand’s directions${hasHowto ? ' and the how-to videos above' : ''}.`}>
               <ol className="flex flex-col gap-3">
                 {p.howTo.map((t, i) => (
                   <li key={t} className="flex items-start gap-3.5 text-[16px] leading-snug">

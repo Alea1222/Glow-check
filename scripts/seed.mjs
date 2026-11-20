@@ -43,7 +43,7 @@ try {
 } catch (e) {
   console.error(`✗ ${e.message}`);
   if (/does not exist|could not find .* column/i.test(e.message)) {
-    console.error('  In Supabase: SQL Editor → New query → paste supabase/migrations/0003_ingredients.sql, 0004_awards.sql and 0005_prices_checked.sql → Run. Then run the seed again.');
+    console.error('  In Supabase: SQL Editor → New query → paste any of supabase/migrations/0003_ingredients.sql … 0006_video_details.sql not run yet → Run. Then run the seed again.');
   }
   console.error('  No product was deleted, and old prices/reviews/videos are only removed after their new rows are in, so the site keeps working. Fix the problem and run the seed again.');
   process.exit(1);

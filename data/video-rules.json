@@ -1,0 +1,69 @@
+{
+  "_note": "Extra checks for scripts/find-videos.ts, per product id. must = every word must be in the title/caption; mustAny = at least one; mustNot = none (unless it's a comparison). Words from the same brand's other products are added automatically.",
+  "cerave-hydrating-facial-cleanser": {
+    "mustNot": [
+      "foam",
+      "foaming",
+      "cream to foam",
+      "bar",
+      "oil",
+      "body"
+    ]
+  },
+  "cerave-foaming-facial-cleanser": {
+    "mustNot": [
+      "oil",
+      "air",
+      "cream to foam",
+      "acne"
+    ]
+  },
+  "neutrogena-hydro-boost-water-gel": {
+    "must": [
+      "gel"
+    ],
+    "mustNot": [
+      "serum",
+      "eye"
+    ]
+  },
+  "la-roche-posay-toleriane-hydrating-gentle-cleanser": {
+    "mustNot": [
+      "purifying",
+      "foaming",
+      "caring wash"
+    ]
+  },
+  "supergoop-unseen-sunscreen-spf-50": {
+    "mustNot": [
+      "glowscreen",
+      "play",
+      "mineral"
+    ]
+  },
+  "black-girl-sunscreen-spf-30": {
+    "mustNot": [
+      "make it matte",
+      "make it glow",
+      "hybrid",
+      "spray",
+      "stick",
+      "kids"
+    ]
+  },
+  "the-ordinary-squalane-cleanser": {
+    "must": [
+      "squalane"
+    ],
+    "mustAny": [
+      "cleanser"
+    ]
+  },
+  "vanicream-gentle-facial-cleanser": {
+    "mustNot": [
+      "bar",
+      "foaming",
+      "exfoliating"
+    ]
+  }
+}

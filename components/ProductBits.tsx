@@ -31,7 +31,8 @@ export function Thumb({ p, className = '' }: { p: Product; className?: string })
   );
 }
 
-export const ytThumb = (v: Video) => (v.platform === 'YouTube' && v.videoId ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : null);
+/** The video's thumbnail: the stored one, or YouTube's standard one for its id. */
+export const ytThumb = (v: Video) => v.thumbnail ?? (v.platform === 'YouTube' && v.videoId ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : null);
 
 /** "Not sponsored" / "Sponsored" / "Unchecked" mark used on videos and reviews. */
 export function TrustMark({ sponsored, light = false }: { sponsored: boolean | null; light?: boolean }) {
