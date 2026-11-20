@@ -5,6 +5,7 @@
 
 import { useProfile } from './ProfileProvider';
 import { ROUTINE_CHOICES, choiceOf, entryFor, withCollectionStatus, withRoutineChoice, type RoutineChoice, type ShelfStatus } from '@/lib/shelf';
+import { Section } from './Section';
 
 const STATUS_OPTIONS: { value: ShelfStatus; label: string }[] = [
   { value: 'owned', label: 'Owned' },
@@ -40,15 +41,17 @@ export function ShelfPicker({ productId }: { productId: string }) {
   const remove = () => toggleSaved(productId); // removing from saved also clears the shelf details
 
   return (
-    <section aria-label="Your shelf" className="border-b border-line px-4 py-6 md:px-0">
-      <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="h2">Your shelf</h2>
-        {isSaved ? (
+    <Section
+      id="shelf"
+      title="Your shelf"
+      aside={
+        isSaved ? (
           <button type="button" onClick={remove} className="text-sm font-semibold text-muted underline">
             Remove
           </button>
-        ) : null}
-      </div>
+        ) : null
+      }
+    >
 
       <p className="mb-3 text-sm text-muted">
         {isSaved ? `On your shelf · ${STATE_TEXT[entry.status]}${choice && entry.status === 'using' ? ` · ${CHOICE_LABEL[choice]}` : ''}` : 'Not on your shelf yet.'}
@@ -80,6 +83,6 @@ export function ShelfPicker({ productId }: { productId: string }) {
           </div>
         </div>
       )}
-    </section>
+    </Section>
   );
 }

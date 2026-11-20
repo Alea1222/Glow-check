@@ -44,6 +44,20 @@ body {
   }
 }
 
+/* Long-page sections (components/Section.tsx): a thick neutral gap on phones, a hairline on wider screens. */
+.section-block {
+  border-top: 10px solid #f4f4f2;
+}
+@media (min-width: 768px) {
+  .section-block {
+    border-top: 1px solid #e8e8e8;
+  }
+  /* the first section in a column needs no line above it */
+  .section-block:first-child {
+    border-top: 0;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

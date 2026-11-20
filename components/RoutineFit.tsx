@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useProfile } from './ProfileProvider';
 import { AlertIcon, CheckIcon } from './Icons';
 import { fitFor, type FitProduct, type RoutineFit as RF } from '@/lib/fit';
+import { Section } from './Section';
 
 const WHEN: Record<RF['routine'], string> = { morning: 'Morning', evening: 'Evening' };
 
@@ -19,15 +20,16 @@ export function RoutineFit({ product, catalog }: { product: FitProduct; catalog:
   const fit = fitFor(product, items, shelf);
 
   return (
-    <section aria-label="How this fits your routine" className="border-b border-line px-4 py-6 md:px-0">
-      <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="h2">How this fits your routine</h2>
-        {fit && (
+    <Section
+      title="How this fits your routine"
+      aside={
+        fit && (
           <Link href="/routine" className="text-sm font-semibold text-muted underline">
             My routine
           </Link>
-        )}
-      </div>
+        )
+      }
+    >
 
       {!fit ? (
         <p className="text-[15px] text-muted">
@@ -94,7 +96,7 @@ export function RoutineFit({ product, catalog }: { product: FitProduct; catalog:
           <p className="text-xs text-muted">General guidance, not medical advice. A dermatologist can help with your skin.</p>
         </div>
       )}
-    </section>
+    </Section>
   );
 }
 

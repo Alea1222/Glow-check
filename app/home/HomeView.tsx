@@ -149,8 +149,9 @@ export function HomeView({ products }: { products: Product[] }) {
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
-            {top.map(({ p, m }) => (
-              <div key={p.id} className="relative">
+            {top.map(({ p, m }, i) => (
+              // Phones show the first four (a long grid buries everything below it); "See all" has the rest.
+              <div key={p.id} className={`relative ${i >= 4 ? 'hidden md:block' : ''}`}>
               <SaveButton productId={p.id} name={p.name} className="right-2.5 top-2.5" />
               <Link href={`/p/${p.id}`} className="group flex flex-col gap-2.5">
                 <div className="relative overflow-hidden rounded-2xl">
@@ -176,18 +177,21 @@ export function HomeView({ products }: { products: Product[] }) {
         <FillRoutine products={products} />
       </div>
 
-      {/* trending: wide video frames, no boxes */}
+      {/* trending: the dark video band (same as the Videos section on product pages) */}
       {trending.length > 0 && (
-        <section aria-label="Trending products" className="mt-14 py-2 pl-5 md:pl-10">
+        <section aria-label="Trending products" className="mt-14 bg-night py-9 pl-5 text-white md:mx-10 md:rounded-2xl md:pl-10">
           <div className="mb-6 flex items-baseline justify-between pr-5 md:pr-10">
-            <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Trending on TikTok &amp; YouTube</h2>
-            <span className="hidden text-[13px] text-muted md:inline">Swipe for more</span>
+            <div>
+              <h2 className="font-display text-[28px] font-bold tracking-[-0.02em]">Trending on TikTok &amp; YouTube</h2>
+              <p className="mt-1 text-sm text-[#BDBDBD]">One video per product, each marked sponsored, not sponsored or not checked.</p>
+            </div>
+            <span className="hidden text-[13px] text-[#A9A9A9] md:inline">Swipe for more</span>
           </div>
           <div className="no-scrollbar flex gap-6 overflow-x-auto pr-5 md:pr-10">
             {trending.map(({ p, v }) => {
               return (
                 <Link key={p.id + v.url} href={`/p/${p.id}#videos`} className="flex w-[300px] shrink-0 flex-col gap-3">
-                  <div className="relative aspect-video overflow-hidden rounded-2xl bg-soft">
+                  <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#222]">
                     <VideoPoster v={v} />
                     <span className="absolute left-2 top-2">
                       <TrustMark sponsored={v.sponsored} light />
@@ -198,11 +202,11 @@ export function HomeView({ products }: { products: Product[] }) {
                       </span>
                     </span>
                   </div>
-                  <p className={`text-[11px] font-bold uppercase tracking-[0.1em] ${v.type === 'review' ? 'text-brand' : 'text-good'}`}>
+                  <p className={`text-[11px] font-bold uppercase tracking-[0.1em] ${v.type === 'review' ? 'text-[#C9B8FF]' : 'text-[#9FE0B5]'}`}>
                     {v.type === 'review' ? 'Review' : 'How-to'}
                   </p>
                   <p className="line-clamp-2 font-display text-[19px] font-bold leading-snug">{v.title}</p>
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-[#BDBDBD]">
                     {v.creator} · {p.brand} {p.name}
                   </p>
                 </Link>
