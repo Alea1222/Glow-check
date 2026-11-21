@@ -19,6 +19,23 @@ export function isoDuration(s: string | undefined): number | undefined {
 
 const num = (x: unknown) => (x === undefined || x === null ? null : Number(x));
 
+/**
+ * Chapters a creator listed in the description ("0:00 Intro", "2:15 - Texture", "(8:40) Verdict"),
+ * in order. At least two, all different times, or none: one stray time isn't a chapter list.
+ */
+export function chaptersOf(description: string): { t: number; label: string }[] {
+  const out: { t: number; label: string }[] = [];
+  for (const line of description.split(/\r?\n/)) {
+    const m = line.match(/^\s*[\[(]?((?:\d{1,2}:)?\d{1,2}:\d{2})[\])]?\s*(?:[-–—:|.)]\s*)?(.{2,80}?)\s*$/);
+    if (!m) continue;
+    const t = m[1].split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
+    const label = m[2].replace(/^[-–—:|.\s]+/, '').trim();
+    if (label && !out.some((c) => c.t === t)) out.push({ t, label });
+  }
+  const ascending = out.every((c, i) => i === 0 || c.t > out[i - 1].t);
+  return out.length >= 2 && ascending ? out : [];
+}
+
 export class YouTube {
   units = 0; // quota used by this run
   constructor(
@@ -72,6 +89,7 @@ export class YouTube {
           thumbnail: sn.thumbnails?.medium?.url ?? sn.thumbnails?.high?.url ?? sn.thumbnails?.default?.url,
           publishedAt: sn.publishedAt?.slice(0, 10),
           durationSec: isoDuration(v.contentDetails?.duration),
+          chapters: chaptersOf(sn.description ?? ''),
           views: num(v.statistics?.viewCount),
           likes: num(v.statistics?.likeCount), // null when the creator hides likes
           comments: num(v.statistics?.commentCount),

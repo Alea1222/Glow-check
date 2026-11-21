@@ -66,6 +66,7 @@ export function VideoBrowser({ videos, hideSponsored, onShowSponsored }: { video
                     <CardTrust v={v} />
                   </span>
                   <span className="absolute right-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-bold">{v.platform}</span>
+                  {v.startSec !== undefined && <span className="absolute right-2 top-8 rounded bg-[#9FE0B5] px-1.5 py-0.5 text-[10px] font-bold text-night">from {clock(v.startSec) ?? '0:00'}</span>}
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-night opacity-90 transition-transform group-hover:scale-110">
                       <PlayIcon size={18} />

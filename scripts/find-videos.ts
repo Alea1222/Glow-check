@@ -40,7 +40,7 @@ const noSearch = flag('--no-search');
 const useCache = flag('--cached');
 const CACHE = process.env.GLOWCHECK_CACHE_DIR ?? '.cache/videos'; // tests use a temp folder
 const only = value('--only') ? new Set(value('--only')!.split(',')) : null;
-const max = Number(value('--max') ?? 10);
+const max = Number(value('--max') ?? 12);
 const today = new Date().toISOString().slice(0, 10);
 
 const SEED = process.env.GLOWCHECK_SEED_FILE ?? 'data/seed.json'; // tests use a copy
@@ -77,7 +77,7 @@ if (refresh && !yt) {
 
 // ---- writing one product's videos back into seed.json, keeping the file's layout ----
 
-const ORDER: (keyof Video)[] = ['platform', 'videoId', 'url', 'title', 'creator', 'type', 'sponsored', 'sponsorReason', 'affiliate', 'tags', 'thumbnail', 'channelUrl', 'publishedAt', 'durationSec', 'views', 'likes', 'comments', 'statsCheckedAt', 'source'];
+const ORDER: (keyof Video)[] = ['platform', 'videoId', 'url', 'title', 'creator', 'type', 'sponsored', 'sponsorReason', 'affiliate', 'tags', 'thumbnail', 'channelUrl', 'publishedAt', 'durationSec', 'startSec', 'chapters', 'views', 'likes', 'comments', 'statsCheckedAt', 'source'];
 function videoLine(v: Video): string {
   const o: Record<string, unknown> = {};
   for (const k of ORDER) if (v[k] !== undefined && !(Array.isArray(v[k]) && (v[k] as unknown[]).length === 0)) o[k] = v[k];
@@ -165,7 +165,10 @@ async function fetchCandidates(p: Product): Promise<Candidate[]> {
   // TikTok: the ones already listed (checked by hand), then new ones from search.
   for (const v of p.videos.filter((x) => x.platform === 'TikTok' && x.videoId)) out.push(fromExisting(v));
   if (tt && !noSearch) {
-    const queries = [`"${p.brand}" "${p.name}" review`, `${name}`];
+    // TikTok comes first on the page, so look for it four ways (4 Tavily credits per product).
+    const queries = [`"${p.brand}" "${p.name}" review`, `${name}`, `${name} honest review`, `${name} dermatologist`];
+    // Plus one search per alias ("Black Girl Sunscreen SPF 30"), when people call it something shorter.
+    for (const a of overridesFor(p).aliases ?? []) queries.push(`${a} review`);
     for (const q of queries) out.push(...(await tt.search(q)));
   }
   return out;
@@ -185,12 +188,16 @@ function fromExisting(v: Video): Candidate {
     thumbnail: v.thumbnail,
     publishedAt: v.publishedAt,
     durationSec: v.durationSec,
+    chapters: v.chapters,
     views: v.views ?? null,
     likes: v.likes ?? null,
     comments: v.comments ?? null,
     // Hand-checked videos had their full caption read: rank them like a top search result.
     searchRank: handChecked(v) ? 1 : 6,
-    preset: presetOf(v),
+    // Hand-checked videos keep their labels; ones found by search are judged again from scratch,
+    // except YouTube videos when there's no YouTube key this run (their descriptions can't be re-read,
+    // so their last full check stands).
+    preset: handChecked(v) || (v.platform === 'YouTube' && !yt) ? presetOf(v) : undefined,
     addedByHand: handChecked(v), // keep where it came from: hand-added stays "manual", found ones keep their source
   };
 }

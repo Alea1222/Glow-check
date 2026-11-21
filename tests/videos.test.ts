@@ -8,8 +8,8 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { isBrandChannel, namesProduct, rulesFor, selectVideos, sponsorshipOf, tagsOf, type Candidate } from '../lib/videos/select';
-import { YouTube, isoDuration } from '../lib/videos/youtube';
+import { isBrandChannel, namesProduct, notApplicable, rulesFor, selectVideos, sponsorshipOf, tagsOf, type Candidate } from '../lib/videos/select';
+import { YouTube, chaptersOf, isoDuration } from '../lib/videos/youtube';
 import { TavilyTikTokSearch, TikTokSearch, cleanCaption } from '../lib/videos/tiktok';
 import { ageOf, clock, compact, statsLine, FILTERS } from '../lib/videos/display';
 import seed from '../data/seed.json' with { type: 'json' };
@@ -201,6 +201,9 @@ test('YouTube client: reads numbers, length and paid-promotion label; drops priv
 test('TikTok search: video links and captions from results; other links ignored', async () => {
   assert.equal(cleanCaption('Loving my <strong>Anthelios</strong> #sunscreen | TikTok'), 'Loving my Anthelios #sunscreen');
   assert.equal(cleanCaption('TikTok video from Ann (@ann): "melt in milk review".'), 'melt in milk review');
+  assert.equal(cleanCaption('Title: brittdelahoy on TikTok\nHonest Review of Kiehl’s Ultra Facial Cream Dupe | TikTok'), 'Honest Review of Kiehl’s Ultra Facial Cream Dupe');
+  assert.equal(cleanCaption('Image 1: I’ve been using the @Vacation Inc. shake shake'), 'I’ve been using the @Vacation Inc. shake shake');
+  assert.equal(cleanCaption('Tatcha Water Cream vs Dewy Cream | TikTok. Fresh Rose Moisturizer'), 'Tatcha Water Cream vs Dewy Cream');
   const client = new TikTokSearch('k', () =>
     respond({ web: { results: [
       { url: 'https://www.tiktok.com/@ann/video/7300000000000000001', title: 'Anthelios Melt in Milk review | TikTok', description: 'honest review #notsponsored' },
@@ -317,4 +320,82 @@ test('display: filters match the right videos', () => {
   const f = (k: string) => FILTERS.find((x) => x.key === k)!.test;
   const v: Video = { platform: 'TikTok', title: 't', creator: 'c', url: 'u', type: 'howto', sponsored: null, tags: ['expert'] };
   assert.ok(f('howto')(v) && f('expert')(v) && f('TikTok')(v) && !f('review')(v) && !f('critical')(v));
+});
+
+// ---- applicability, chapters, TikTok first ----
+
+const TATCHA = catalog.find((p) => p.id === 'tatcha-the-water-cream')!;
+
+test('a one-word product name must appear as a phrase (real titles)', () => {
+  assert.ok(!namesProduct('Are they worth the $? Laneige Water Bank Blue Hyaluronic Cream + Tatcha The Dewy Skin Cream', TATCHA, rules(TATCHA)));
+  assert.ok(namesProduct('Tatcha Water Cream Review - is it worth it?', TATCHA, rules(TATCHA)));
+  assert.ok(namesProduct('Difference between Tatcha Dewy cream and water cream', TATCHA, rules(TATCHA)));
+  assert.ok(namesProduct('Cerave Hydrating Vs Foaming Cleanser | Honest Review', CV_HYD, rules(CV_HYD)), 'comparisons name both on purpose');
+});
+
+test('not worth showing: stores, other languages, roundups, routines, shop listings, low-effort uploads (real titles)', () => {
+  const tt = (title: string, creator = '@someone') => yt({ platform: 'TikTok', title, creator, creatorId: creator.replace('@', '') });
+  assert.match(notApplicable(tt('The Ordinary Natural Moisturizing Factors + HA: Review & Routine', '@selfridgesbeauty'))!, /store/);
+  assert.match(notApplicable(tt('CeraVe Hydrating Facial Cleanser Review: Dry Skin Ke Liye Best?'))!, /English/);
+  assert.match(notApplicable(tt("Kiehl's Ultra Facial Cream review (in Turkish)"))!, /English/);
+  assert.match(notApplicable(yt({ title: 'CERAVE HYDRATING FACIAL CLEANSER Review || Maganda ba sa acne prone skin?' }))!, /English/);
+  assert.match(notApplicable(tt('Best Cleansers for Dry Skin in 2022', '@hyram'))!, /roundup/);
+  assert.match(notApplicable(tt('Neutrogena Hydro Boost Water Gel: My Bed Rotting Morning Routine'))!, /routine/);
+  assert.match(notApplicable(tt('CeraVe – PM Facial Moisturizing Lotion 89ml Ultra lightweight, oil-free'))!, /shop/);
+  assert.match(notApplicable(yt({ likes: 3 }))!, /likes/);
+  assert.equal(notApplicable(tt('CeraVe PM Lotion Honest 1-Week Review')), null);
+  assert.equal(notApplicable(yt({ likes: 25 })), null);
+  assert.equal(notApplicable(yt({ title: 'Best Cleansers for Dry Skin 2025' }), true), null, 'a roundup is fine when we start at this product’s part');
+});
+
+test('chapters from a description, and a roundup that starts at this product’s part', () => {
+  const desc = 'My picks!\n0:00 Intro\n1:05 - CeraVe Foaming Facial Cleanser\n3:20 Vanicream Gentle Facial Cleanser\n(5:42) Final thoughts\nShop: link';
+  assert.deepEqual(chaptersOf(desc), [{ t: 0, label: 'Intro' }, { t: 65, label: 'CeraVe Foaming Facial Cleanser' }, { t: 200, label: 'Vanicream Gentle Facial Cleanser' }, { t: 342, label: 'Final thoughts' }]);
+  assert.deepEqual(chaptersOf('Watch at 2:15 for the texture'), [], 'a stray time isn’t a chapter list');
+  const roundup = yt({ title: 'Best Cleansers for Dry & Sensitive Skin', likes: 9000, chapters: chaptersOf(desc) });
+  const [v] = selectVideos([roundup], VANI, rules(VANI));
+  assert.equal(v.startSec, 200, 'starts where Vanicream comes up');
+  assert.ok(v.chapters!.length === 4);
+  assert.deepEqual(selectVideos([roundup], CV_HYD, rules(CV_HYD)), [], 'not a product that has no chapter');
+});
+
+test('TikTok first, then YouTube; up to 8 TikTok and 4 YouTube', () => {
+  const ys = Array.from({ length: 7 }, () => yt({ likes: 90000 }));
+  const ts = Array.from({ length: 10 }, (_, i) => yt({ platform: 'TikTok', likes: null, views: null, comments: null, searchRank: i }));
+  const picks = selectVideos([...ys, ...ts], MELT, rules(MELT));
+  assert.deepEqual([picks.filter((v) => v.platform === 'TikTok').length, picks.filter((v) => v.platform === 'YouTube').length], [8, 4]);
+  const firstYouTube = picks.findIndex((v) => v.platform === 'YouTube');
+  assert.ok(picks.slice(firstYouTube).every((v) => v.platform === 'YouTube'), 'all TikToks come before the YouTube videos');
+});
+
+test('more evidence and cleaner TikTok results (real captions and titles)', () => {
+  const b = 'Neutrogena';
+  const tt = (o: Partial<Candidate>) => yt({ platform: 'TikTok', ...o });
+  assert.equal(sponsorshipOf(tt({ description: 'NeutrogenaPartner I FW Hydro Boost because it works' }), b).sponsored, true);
+  assert.equal(sponsorshipOf(tt({ description: 'Vacation Shake Shake Mineral Milk SPF 50 ~PR' }), b).sponsored, true);
+  assert.equal(sponsorshipOf(yt({ description: 'For Business Enquires/PR - poshytix@gmail.com. For PR inquiries email me' }), b).sponsored, null, 'a PR contact line isn’t a disclosure');
+  assert.equal(sponsorshipOf(tt({ description: 'For PR inquiries: hello@me.com' }), b).sponsored, null);
+  assert.match(notApplicable(tt({ title: 'Dermatologist-Recommended Cleansers I Repurchase' }))!, /roundup/);
+  assert.match(notApplicable(tt({ title: 'Neutrogena Hydro Boost Water Gel review', creator: '@dcharmsbodyshopgh', creatorId: 'dcharmsbodyshopgh' }))!, /shop/);
+  const SQ = catalog.find((p) => p.id === 'the-ordinary-squalane-cleanser')!;
+  const inkey = tt({ title: 'Honest Review of The Inkey List Salicylic Acid Cleanser', description: 'better than my old The Ordinary Squalane Cleanser' });
+  assert.deepEqual(selectVideos([inkey], SQ, rules(SQ)), [], 'the title is about another product, whatever the caption mentions');
+  const generic = tt({ title: 'TikTok - Make Your Day', description: 'The Ordinary Squalane Cleanser melts my makeup off' });
+  assert.equal(selectVideos([generic], SQ, rules(SQ)).length, 1, 'no real title: judged by the caption');
+});
+
+test('an alias names the product, but never-words still win', () => {
+  const p = { brand: 'Black Girl Sunscreen', name: 'Moisturizing Sunscreen Lotion SPF 30' };
+  const rules = { aliases: ['black girl sunscreen spf 30'], never: ['mineral', 'make it glow'] };
+  assert.equal(namesProduct('Black Girl Sunscreen SPF 30 Review', p, rules), true);
+  assert.equal(namesProduct('Black Girl Sunscreen Make It Glow SPF 30 Review', p, rules), false);
+  assert.equal(namesProduct('Black Girl Sunscreen Review: No White Cast Mineral SPF 30', p, rules), false);
+  assert.equal(namesProduct('Black Girl Sunscreen SPF 30 Review', p), false);
+});
+
+test('~PR~ in a TikTok caption counts as sponsored; positive breakout mentions are not critical', () => {
+  const base = { platform: 'TikTok' as const, videoId: '1', url: 'u', creator: '@a', creatorId: 'a', searchRank: 0, views: null, likes: null, comments: null };
+  assert.equal(sponsorshipOf({ ...base, title: 'my fave cleanser ~PR~', description: '' }, 'CeraVe').sponsored, true);
+  assert.equal(tagsOf({ ...base, title: 'cleanser that won’t cause breakouts', description: 'no breakouts at all' }).tags.includes('critical'), false);
+  assert.equal(tagsOf({ ...base, title: 'this gave me breakouts', description: '' }).tags.includes('critical'), true);
 });

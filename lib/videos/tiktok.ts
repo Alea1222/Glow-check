@@ -8,7 +8,7 @@
 // us whether it names the product and whether it's sponsored, and the video plays in TikTok's own
 // embed player. Like counts aren't available this way, so TikTok videos are ranked by relevance.
 
-import type { Candidate } from './select';
+import { genericTitle, type Candidate } from './select';
 
 type Fetch = (url: string, init?: { method?: string; headers?: Record<string, string>; body?: string }) => Promise<{ ok: boolean; status: number; json: () => Promise<any> }>;
 
@@ -26,7 +26,8 @@ export function tiktokCandidates(results: { url?: string; title?: string; captio
       platform: 'TikTok',
       videoId: m[2],
       url: `https://www.tiktok.com/@${m[1]}/video/${m[2]}`,
-      title: title || caption.slice(0, 120),
+      // TikTok's own page titles are sometimes empty ("TikTok - Make Your Day"): use the caption then.
+      title: title && !genericTitle(title) ? title : caption.slice(0, 120),
       description: caption,
       creator: `@${m[1]}`,
       creatorId: m[1],
@@ -45,9 +46,15 @@ const VIDEO_URL = /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@([A-Za-z0-9._]+)\/vid
 
 /** "Caption … | TikTok" or "TikTok video from Name (@handle): "caption"" → the caption. */
 export function cleanCaption(s: string): string {
-  return s
+  // Some results come as several lines ("Title: name on TikTok" / "Image 1: …" / the caption):
+  // keep the first line that says something.
+  const lines = s
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*(title|image \d+|description)\s*:\s*/i, '').trim())
+    .filter((l) => l && !genericTitle(l.replace(/\s*\|\s*TikTok.*$/i, '')));
+  return (lines[0] ?? '')
     .replace(/<\/?strong>/g, '')
-    .replace(/\s*(\.\.\.|…)?\s*[|-]\s*TikTok\s*$/i, '')
+    .replace(/\s*(\.\.\.|…)?\s*[|-]\s*TikTok\b.*$/i, '')
     .replace(/^TikTok video from [^:]+:\s*/i, '')
     .replace(/^["“]|["”]\.?$/g, '')
     .replace(/&#x27;|&#39;/g, "'")

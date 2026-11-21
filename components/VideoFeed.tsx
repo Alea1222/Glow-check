@@ -10,10 +10,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { TrustMark, VideoPoster, ytThumb } from './ProductBits';
 import { CloseIcon } from './Icons';
-import { TAG_LABEL, ageOf, statsLine } from '@/lib/videos/display';
+import { TAG_LABEL, ageOf, clock, statsLine } from '@/lib/videos/display';
 import type { Video } from '@/lib/types';
 
-function Player({ v }: { v: Video }) {
+function Player({ v, start }: { v: Video; start: number }) {
   if (v.platform === 'TikTok' && v.videoId) {
     return (
       <div className="relative aspect-[9/16] h-full max-h-full max-w-full">
@@ -32,7 +32,7 @@ function Player({ v }: { v: Video }) {
       <div className="relative aspect-video w-full max-w-[min(100%,calc((100dvh-260px)*16/9))]">
         <iframe
           className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${v.videoId}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`}
+          src={`https://www.youtube-nocookie.com/embed/${v.videoId}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1${start ? `&start=${start}` : ''}`}
           title={v.title}
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
@@ -45,6 +45,9 @@ function Player({ v }: { v: Video }) {
 
 export function VideoFeed({ videos, start, onClose }: { videos: Video[]; start: number; onClose: () => void }) {
   const [active, setActive] = useState(start);
+  // Where each YouTube video starts: its start point (this product's part), or a chapter you tapped.
+  const [from, setFrom] = useState<Record<string, number>>({});
+  const startOf = (v: Video) => from[v.url] ?? v.startSec ?? 0;
   const box = useRef<HTMLDivElement>(null);
   const slides = useRef<(HTMLElement | null)[]>([]);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -123,7 +126,8 @@ export function VideoFeed({ videos, start, onClose }: { videos: Video[]; start: 
               {/* the video */}
               <div className="relative flex min-h-0 flex-1 items-center justify-center px-0 pb-2 pt-14">
                 {on ? (
-                  <Player v={v} />
+                  // keyed by the start time: tapping a chapter reloads the player there
+                  <Player key={`${v.url}@${startOf(v)}`} v={v} start={startOf(v)} />
                 ) : (
                   <div className={`relative overflow-hidden ${v.platform === 'TikTok' ? 'aspect-[9/16] h-full max-h-full' : 'aspect-video w-full'}`}>
                     {near && <VideoPoster v={v} />}
@@ -148,6 +152,28 @@ export function VideoFeed({ videos, start, onClose }: { videos: Video[]; start: 
                   {ageOf(v.publishedAt, now) && <> · {ageOf(v.publishedAt, now)}</>}
                 </p>
                 {statsLine(v, now) && <p className="text-[13px] text-[#BDBDBD]">{statsLine(v, now)}</p>}
+                {v.startSec !== undefined && (
+                  <p className="mt-1 text-[13px] font-semibold text-[#9FE0B5]">Starts at {clock(v.startSec) ?? '0:00'}, where this product comes up.</p>
+                )}
+                {v.chapters && v.chapters.length > 1 && (
+                  <div className="no-scrollbar -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4" role="group" aria-label="Jump to a part">
+                    {v.chapters.map((ch, ci) => {
+                      const next = v.chapters![ci + 1]?.t ?? Infinity;
+                      const here = startOf(v) >= ch.t && startOf(v) < next;
+                      return (
+                        <button
+                          key={ch.t}
+                          type="button"
+                          onClick={() => setFrom({ ...from, [v.url]: ch.t })}
+                          aria-pressed={here}
+                          className={`shrink-0 rounded-full border px-2.5 py-1 text-[12px] font-semibold ${here ? 'border-white bg-white text-night' : 'border-white/30 text-white hover:border-white/60'}`}
+                        >
+                          <span className="tabular-nums opacity-70">{clock(ch.t) ?? '0:00'}</span> {ch.label.length > 28 ? `${ch.label.slice(0, 27)}…` : ch.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
                 <div className="mt-2 flex items-start gap-2">
                   <span className="shrink-0 whitespace-nowrap">
                     <TrustMark sponsored={v.sponsored} light />

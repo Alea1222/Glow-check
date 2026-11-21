@@ -61,6 +61,8 @@ export function fromRow(r: any): Product {
       channelUrl: x.channel_url ?? undefined,
       publishedAt: x.published_at ?? undefined,
       durationSec: x.duration_sec ?? undefined,
+      chapters: x.chapters?.length ? x.chapters : undefined,
+      startSec: x.start_sec ?? undefined,
       // bigint columns can arrive as strings
       views: x.views == null ? null : Number(x.views),
       likes: x.likes == null ? null : Number(x.likes),

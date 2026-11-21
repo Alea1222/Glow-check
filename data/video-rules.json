@@ -43,13 +43,18 @@
     ]
   },
   "black-girl-sunscreen-spf-30": {
-    "mustNot": [
-      "make it matte",
+    "aliases": [
+      "black girl sunscreen spf 30",
+      "black girl sunscreen original"
+    ],
+    "never": [
+      "mineral",
       "make it glow",
+      "make it matte",
+      "kids",
       "hybrid",
-      "spray",
       "stick",
-      "kids"
+      "spray"
     ]
   },
   "the-ordinary-squalane-cleanser": {
@@ -58,6 +63,10 @@
     ],
     "mustAny": [
       "cleanser"
+    ],
+    "never": [
+      "inkey",
+      "salicylic"
     ]
   },
   "vanicream-gentle-facial-cleanser": {
@@ -86,6 +95,7 @@
       "bb",
       "bb gel",
       "clinique id",
+      "moisture surge",
       "oil control",
       "oil-control"
     ]
@@ -103,6 +113,30 @@
     "never": [
       "matte",
       "uv"
+    ]
+  },
+  "the-ordinary-nmf-ha": {
+    "never": [
+      "beta glucan",
+      "phyto ceramides",
+      "phytoceramides"
+    ]
+  },
+  "kiehls-ultra-facial-cream": {
+    "never": [
+      "meltdown",
+      "recovery"
+    ],
+    "mustNot": [
+      "gel cream",
+      "oil free",
+      "oil-free"
+    ]
+  },
+  "first-aid-beauty-ultra-repair-cream": {
+    "never": [
+      "barrier balm",
+      "rescue"
     ]
   }
 }

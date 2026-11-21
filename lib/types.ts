@@ -48,6 +48,10 @@ export type Video = {
   channelUrl?: string;
   publishedAt?: string; // YYYY-MM-DD
   durationSec?: number;
+  /** YouTube chapters from the description, to jump to a part ("2:15 Texture"). */
+  chapters?: { t: number; label: string }[];
+  /** Start here: where this product comes up (e.g. its part of a roundup), in seconds. */
+  startSec?: number;
   views?: number | null;
   likes?: number | null;
   comments?: number | null;
