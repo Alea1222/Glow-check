@@ -36,6 +36,16 @@ test('names the exact product: title must name it, not just the brand or a siste
   assert.ok(!namesProduct('La Roche-Posay Anthelios UV Air Milk review', MELT, rules(MELT)), 'sister product');
   assert.ok(namesProduct('Anthelios UV Air vs Melt-in Milk: which one?', MELT, rules(MELT)), 'a comparison that names ours is fine');
   assert.ok(namesProduct('Anthelios Melt-in Milk: the most hydrating sunscreen?', MELT, rules(MELT)), 'a word from a sister product’s name alone is fine');
+  assert.ok(!namesProduct('Anthelios Melt in Milk Sunscreen SPF 100', MELT, rules(MELT)), 'a different SPF is a different formula');
+  assert.ok(namesProduct('Anthelios Melt in Milk SPF60 review', MELT, rules(MELT)), 'same SPF, written without a space');
+  assert.ok(namesProduct('Anthelios Melt in Milk review', MELT, rules(MELT)), 'no SPF in the title is fine');
+  const LRP_DR = catalog.find((p) => p.id === 'la-roche-posay-toleriane-double-repair')!;
+  assert.ok(!namesProduct('Toleriane Double Repair Facial Moisturizer with SPF 30 review', LRP_DR, rules(LRP_DR)), 'the SPF version of a moisturizer is another product');
+  const UVAIR = catalog.find((p) => p.id === 'la-roche-posay-anthelios-uv-air-spf-50')!;
+  assert.ok(!namesProduct('Anthelios Sun Sticks SPF50 | UV Air vs UV Sport', UVAIR, rules(UVAIR)), '"never" words stop even comparisons');
+  const DDM = catalog.find((p) => p.id === 'clinique-dramatically-different-moisturizing-gel')!;
+  assert.ok(!namesProduct('NEW! Clinique Dramatically Different Hydrating Jelly!', DDM, rules(DDM)));
+  assert.ok(namesProduct('Clinique Dramatically Different Moisturizing Gel vs Jelly', DDM, rules(DDM)), 'a comparison with the sister product is fine');
   assert.ok(!namesProduct('Vanicream review', VANI, rules(VANI)), 'too vague');
   assert.ok(namesProduct('Vanicream Gentle Facial Cleanser review', VANI, rules(VANI)));
   assert.ok(!namesProduct('CeraVe Hydrating Cream-to-Foam Cleanser review', CV_HYD, rules(CV_HYD)), 'a different CeraVe hydrating cleanser');
@@ -56,8 +66,19 @@ test('sponsorship: from evidence only; "not sponsored" only when the creator say
   const denial = sponsorshipOf(yt({ description: 'This video is NOT sponsored. I bought it myself.' }), b);
   assert.equal(denial.sponsored, false, 'the word "sponsored" inside "not sponsored" is not a disclosure');
   assert.equal(sponsorshipOf(yt({ description: 'Shop my favorites here' }), b).sponsored, null, 'silence is not evidence');
+  assert.equal(sponsorshipOf(yt({ description: 'Disclaimer: The product displayed was bought by me.' }), b).sponsored, false, 'a real channel’s wording');
+  assert.equal(sponsorshipOf(yt({ description: 'I paid for it myself, all opinions my own' }), b).sponsored, false);
+  assert.equal(sponsorshipOf(yt({ description: 'Interested in becoming a sponsor? Email us' }), b).sponsored, null, 'an invitation to sponsor isn’t a disclosure');
   const aff = sponsorshipOf(yt({ description: 'not sponsored! affiliate links: amzn.to/x' }), b);
   assert.deepEqual([aff.sponsored, aff.affiliate], [false, true]);
+});
+
+test('brand channels: regional accounts and parent companies count as the brand', () => {
+  assert.ok(isBrandChannel({ creator: 'La Roche-Posay Singapore', creatorId: 'UC9' }, 'La Roche-Posay'));
+  assert.ok(isBrandChannel({ creator: "Kiehl's Canada", creatorId: 'UC8' }, "Kiehl's"));
+  assert.ok(isBrandChannel({ creator: 'DECIEM', creatorId: 'UC7' }, 'The Ordinary', ['DECIEM']));
+  const own = selectVideos([yt({ creator: 'Peach & Lily', channelAbout: 'founded by a celebrity esthetician', title: 'La Roche-Posay Anthelios Melt-in Milk review' })], { brand: 'Peach & Lily', name: 'Anthelios Melt-in Milk' });
+  assert.ok(!own[0].tags?.includes('expert'), 'the brand’s own video isn’t an independent expert opinion');
 });
 
 test('brand channels: only the brand itself, not fans who use its name', () => {
@@ -68,10 +89,27 @@ test('brand channels: only the brand itself, not fans who use its name', () => {
   assert.ok(!isBrandChannel({ creator: 'Dr Dray', creatorId: 'UC4' }, 'Drunk Elephant'));
 });
 
+test('experts: only when creators describe themselves as one (real channel descriptions)', () => {
+  const ex = (creator: string, channelAbout: string) => tagsOf(yt({ creator, channelAbout })).tags.includes('expert');
+  assert.ok(ex('Dr Dray', 'Hi and welcome to my channel! I am a dermatologist and skin care enthusiast'));
+  assert.ok(ex('Doctorly', 'Evidenced-based skin care, dermatology, and medicine. Channel run by double Board-Certified Dermatologists'));
+  assert.ok(ex('Mo skin lab', "Hi, I'm Mohammed, a pharmacist, science communicator"));
+  assert.ok(ex('Cristina’s Corner', "My name is Cristina and I'm a Licensed Esthetician and Licensed Massage Therapist"));
+  assert.ok(ex('Nadia Vega', 'esthetician 10+ yrs 📍 los angeles'));
+  assert.ok(ex('Dr. Arsalan Aspires', 'Yaseen Arsalan, PharmD. Your Wellness First'));
+  assert.ok(ex('Dr. Julian Sass', 'Dr. Julian Sass is a cosmetic scientist, brand consultant'));
+  assert.ok(ex('Oluchi Onuigbo', 'Honest beauty advice from an aesthetician who’s actually tried almost everything'));
+  assert.ok(ex('taraMD', 'Hey, I’m Dr. Tara'), '"MD" in the name');
+  assert.ok(!ex('SkinZone', 'Not medical advice. Always speak with your doctor or dermatologist about your own skin.'), 'a mention isn’t a credential');
+  assert.ok(!ex('Dr. Michelle Daf', 'As an Educational Psychologist my goal is to'), 'a bare "Dr" can be any doctorate');
+  assert.ok(!ex('Glow Daily', 'Reviewing a dermatologist recommended routine every week'));
+});
+
 test('kinds: experts from how creators describe themselves; critical and how-to from the title', () => {
   assert.ok(tagsOf(yt({ creator: 'Skin Talk', channelAbout: 'Board-certified dermatologist in NYC' })).tags.includes('expert'));
   assert.ok(!tagsOf(yt({ creator: 'Skin Talk', channelAbout: 'I am not a dermatologist, just love skincare' })).tags.includes('expert'));
-  assert.ok(tagsOf(yt({ creator: 'Dr Dray' })).tags.includes('expert'));
+  assert.ok(tagsOf(yt({ creator: 'taraMD' })).tags.includes('expert'), '"MD" in the name');
+  assert.ok(!tagsOf(yt({ creator: 'Dr Dray' })).tags.includes('expert'), 'a bare "Dr" in the name isn’t enough on its own (her channel description is)');
   assert.ok(!tagsOf(yt({ title: 'Dermatologist reacts to Anthelios Melt-in Milk', creator: 'Beauty Fan' })).tags.includes('expert'), 'a title alone doesn’t make an expert');
   assert.ok(tagsOf(yt({ title: 'Anthelios Melt-in Milk: overrated? Not worth it' })).tags.includes('critical'));
   assert.equal(tagsOf(yt({ title: 'How to apply Anthelios Melt-in Milk under makeup' })).type, 'howto');
@@ -216,7 +254,7 @@ test('npm run videos: picks videos for one product and rewrites only that produc
   // Async on purpose: the mock server lives in this process, so it must keep answering while the script runs.
   const run = await new Promise<{ status: number | null; stdout: string; stderr: string }>((resolve) => {
     const child = spawn(process.execPath, ['--import', 'tsx', 'scripts/find-videos.ts', '--only', MELT.id], {
-      env: { ...process.env, YOUTUBE_API_KEY: 'test', TAVILY_API_KEY: 'tvly-test', BRAVE_SEARCH_API_KEY: '', GLOWCHECK_YOUTUBE_BASE: `http://127.0.0.1:${port}`, GLOWCHECK_TAVILY_BASE: `http://127.0.0.1:${port}/tavily`, GLOWCHECK_SEED_FILE: file },
+      env: { ...process.env, YOUTUBE_API_KEY: 'test', TAVILY_API_KEY: 'tvly-test', BRAVE_SEARCH_API_KEY: '', GLOWCHECK_YOUTUBE_BASE: `http://127.0.0.1:${port}`, GLOWCHECK_TAVILY_BASE: `http://127.0.0.1:${port}/tavily`, GLOWCHECK_SEED_FILE: file, GLOWCHECK_CACHE_DIR: join(dir, 'cache') },
     });
     let stdout = '';
     let stderr = '';
@@ -236,7 +274,7 @@ test('npm run videos: picks videos for one product and rewrites only that produc
   assert.ok(ids.includes('y1') && ids.includes('y2'), 'both product videos picked');
   assert.ok(!ids.includes('y3'), 'the haul that doesn’t name the product is left out');
   assert.ok(ids.includes('7311111111111111111'), 'new TikTok found through Tavily');
-  assert.ok(MELT.videos.every((v) => ids.includes(v.videoId)), 'videos already checked by hand are kept');
+  assert.ok(MELT.videos.filter((v) => !v.source && v.platform === 'TikTok').every((v) => ids.includes(v.videoId)), 'videos checked by hand are kept');
   const doc = melt.videos.find((v) => v.videoId === 'y2')!;
   assert.ok(doc.tags?.includes('expert'));
   assert.equal(melt.videos.find((v) => v.videoId === 'y1')!.likes, 12000);

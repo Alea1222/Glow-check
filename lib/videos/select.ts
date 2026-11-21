@@ -43,6 +43,8 @@ export type Candidate = {
    * sponsorship are kept as they were, and it doesn't need to pass the title check again.
    */
   preset?: Pick<Video, 'type' | 'sponsored' | 'tags' | 'sponsorReason'>;
+  /** Added by hand originally (kept as source "manual"), but judged from fresh data. */
+  addedByHand?: boolean;
 };
 
 export type Picked = Video & { score: number };
@@ -87,6 +89,12 @@ export type Rules = {
   must?: string[];
   mustAny?: string[];
   mustNot?: string[];
+  /** Like mustNot, but a comparison doesn't get past it (e.g. "stick" for a serum sunscreen). */
+  never?: string[];
+  /** The product has no SPF, so a title naming an SPF is about another version (e.g. "… with SPF 30"). */
+  noSpf?: boolean;
+  /** Other names the brand posts under (regional accounts are recognised anyway), e.g. "DECIEM". */
+  brandAccounts?: string[];
   /** The same brand's other products: a title that names one of them is about that product instead. */
   sisters?: Pick<Product, 'brand' | 'name'>[];
 };
@@ -107,9 +115,16 @@ export function namesProduct(text: string, p: Pick<Product, 'brand' | 'name'>, r
   const brandOk = has(brand) || brand.split(' ').every(has) || (hit === distinct.length && distinct.length >= 2);
   if (!brandOk) return false;
   if ((rules.must ?? []).some((w) => !has(w))) return false;
+  if ((rules.never ?? []).some(has)) return false;
   if (rules.mustAny?.length && !rules.mustAny.some(has)) return false;
   const comparison = /\b(vs|versus|compared?|comparison)\b/.test(t);
   if (!comparison && (rules.mustNot ?? []).some(has)) return false;
+  // A different SPF is a different formula ("Melt-in Milk SPF 100" isn't our SPF 60).
+  const spfOf = (x: string) => [...norm(x).matchAll(/\bspf ?(\d{2,3})\b/g)].map((m) => m[1]);
+  const ours = spfOf(p.name);
+  const theirs = spfOf(text);
+  if (!comparison && ours.length && theirs.length && !theirs.some((n) => ours.includes(n))) return false;
+  if (!comparison && rules.noSpf && (theirs.length || /\bwith spf\b/.test(t))) return false;
   // Names a sister product too ("UV Air" when we want "Melt-in Milk")? Then it's about that one,
   // unless it also names ours more completely, or it's a comparison.
   if (!comparison) {
@@ -124,13 +139,26 @@ export function namesProduct(text: string, p: Pick<Product, 'brand' | 'name'>, r
 
 // ---- what kind of video ----
 
-const HOWTO = /\b(how to|how i use|tutorial|routine|apply|application|layer(ing)?)\b/;
+const HOWTO = /\b(how to|how i use|ways? to use|tutorial|routine|apply|application|layer(ing)?)\b/;
 const COMPARISON = /\b(vs|versus|compared?|comparison|dupe|alternative)\b/;
 const LONG_TERM = /\b(\d+ (days?|weeks?|months?)|after (a|one|two|three|\d+) (week|month)|long term|update|still using|repurchase|empties|empty)\b/;
 const CRITICAL = /\b(not worth|dont buy|do not buy|disappoint\w*|overrated|overhyped|worst|regret|broke me out|breakouts?|not for me|dont recommend|wouldnt recommend|do not recommend|stop using|returned it|waste of money|scam|white cast test failed|pilled|pilling)\b/;
 // How a creator describes themselves on their channel page.
-const EXPERT_ABOUT = /\b(board certified|dermatologist|dermatology resident|esthetician|aesthetician|cosmetic chemist|cosmetic scientist|skin ?care chemist|pharmacist|faad)\b/;
-const NOT_EXPERT = /\b(not a (dermatologist|doctor|medical professional|derm)|no medical)\b/;
+// How a creator describes themselves on their channel page: the profession has to be about them
+// ("I'm a licensed esthetician", "run by a board-certified dermatologist", "PharmD"), not a mention
+// ("speak with your dermatologist", "a dermatologist-recommended cream").
+const PROFESSION = '(dermatologist|derm|esthetician|aesthetician|pharmacist|cosmetic chemist|cosmetic scientist|skin ?care chemist)';
+const EXPERT_ABOUT = new RegExp(
+  [
+    `\\bboard certified (dermatologist|derm)`,
+    `\\b(i am|im|i m|as|is|run by|from) (an? |your )?([a-z-]+ ){0,3}${PROFESSION}\\b(?! (recommended|approved|tested|favorite|favourite|picks?))`,
+    `(^| )an? ([a-z-]+ ){0,3}${PROFESSION} (who|that|with|and|based|in)\\b`,
+    `\\b(licensed|medical|master) (medical )?a?esthetician\\b`,
+    `\\ba?esthetician \\d+\\+? ?(yrs|years)`,
+    `\\b(faad|pharmd|doctor of pharmacy)\\b`,
+  ].join('|'),
+);
+const NOT_EXPERT = /\b(not a (dermatologist|doctor|medical professional|derm|esthetician)|no medical)\b/;
 
 export function tagsOf(c: Candidate): { type: Video['type']; tags: VideoTag[] } {
   const t = norm(`${c.title} ${c.platform === 'TikTok' ? c.description : ''}`);
@@ -139,7 +167,8 @@ export function tagsOf(c: Candidate): { type: Video['type']; tags: VideoTag[] } 
   // since "dermatologist reacts" videos are often made by non-dermatologists.
   const name = norm(c.creator);
   const about = norm(c.channelAbout ?? '');
-  const nameSaysExpert = /(^| )(dr|md|faad)( |$)/.test(name) || name.replace(/ /g, '').includes('derm');
+  // In a name, only unambiguous signs count: "MD", "FAAD" or "derm" (a bare "Dr" can be any doctorate).
+  const nameSaysExpert = /(^| )(md|faad)( |$)/.test(name) || /md$/.test(name.replace(/ /g, '')) || name.replace(/ /g, '').includes('derm');
   if (!NOT_EXPERT.test(about) && (nameSaysExpert || EXPERT_ABOUT.test(about))) tags.push('expert');
   if (CRITICAL.test(t)) tags.push('critical');
   if (COMPARISON.test(t)) tags.push('comparison');
@@ -150,13 +179,21 @@ export function tagsOf(c: Candidate): { type: Video['type']; tags: VideoTag[] } 
 
 // ---- sponsorship, from evidence only ----
 
-const NOT_SPONSORED = /\b(not sponsored|non sponsored|nonsponsored|unsponsored|notsponsored|nonpaid( review)?|not an ad|not a paid|no(t)? paid partnership|no one paid me|nobody paid me|bought (it|this|them) (myself|with my own money)|i (bought|paid for) (it|this) (myself|with my own money))\b/;
+const NOT_SPONSORED = /\b(not sponsored|non sponsored|nonsponsored|unsponsored|notsponsored|nonpaid( review)?|not an ad|not a paid|no(t)? paid partnership|no one paid me|nobody paid me|(bought|purchased) (it|this|them) (myself|with my own money)|i (bought|purchased|paid for) (it|this|them) (myself|with my own money)|(was|were) (bought|purchased) by me|(bought|purchased) (it |this |them )?with my own money|i paid for (it|this|them)( myself)?)\b/;
 const SPONSORED = /(#ad\b|#ads\b|#sponsored|#partner\b|#\w*partner\b|#gifted|#pr\b|\bsponsored by\b|\bthis video is sponsored\b|\bpaid partnership\b|\bpaid promotion\b|\bin partnership with\b|\bpartnered with\b|\bthanks? (you )?(to )?.{1,40}? for (sponsoring|partnering)\b|\bfor sponsoring (this|today)|\bgifted\b|\bpr package\b|\bsent (to )?me\b|\bc\/o\b|\bbrought to you by\b|\bambassador\b|\bcomplimentary\b|\bin exchange for\b)/i;
 const AFFILIATE = /(\baffiliate\b|\bcommission\b|\buse (my )?code\b|\bdiscount code\b|\bamzn\.to\b|\bliketk\.it\b|\bshopmy\b|\bshop\.ltk\b|\bltk\b|\bskimlinks\b|\bshareasale\b)/i;
 
 // The brand's own account: its name is the brand plus, at most, words like "US" or "Official".
-const BRAND_EXTRA = new Set(['official', 'us', 'usa', 'uk', 'ca', 'global', 'inc', 'skincare', 'skin', 'care', 'beauty', 'cosmetics', 'brand', 'hq', 'team']);
-export function isBrandChannel(c: Pick<Candidate, 'creator' | 'creatorId'>, brand: string): boolean {
+const BRAND_EXTRA = new Set([
+  'official', 'us', 'usa', 'uk', 'ca', 'global', 'inc', 'skincare', 'skin', 'care', 'beauty', 'cosmetics', 'brand', 'hq', 'team',
+  // regional accounts
+  'canada', 'singapore', 'india', 'australia', 'au', 'nz', 'ireland', 'philippines', 'ph', 'malaysia', 'my', 'sg', 'thailand', 'indonesia',
+  'uae', 'mena', 'middle', 'east', 'europe', 'eu', 'france', 'fr', 'germany', 'de', 'spain', 'es', 'italia', 'italy', 'it', 'mexico', 'mx',
+  'brasil', 'brazil', 'br', 'latam', 'japan', 'jp', 'korea', 'kr', 'china', 'cn', 'hk', 'taiwan', 'tw', 'vietnam', 'vn', 'nigeria', 'ng',
+  'south', 'africa', 'za', 'pakistan', 'pk', 'turkey', 'tr', 'poland', 'pl', 'netherlands', 'nl', 'sweden', 'se', 'arabia', 'ksa',
+]);
+export function isBrandChannel(c: Pick<Candidate, 'creator' | 'creatorId'>, brand: string, aliases: string[] = []): boolean {
+  if ([c.creator, c.creatorId].some((who) => aliases.some((a) => norm(who).replace(/ /g, '') === norm(a).replace(/ /g, '')))) return true;
   const b = norm(brand).replace(/ /g, '');
   if (b.length < 3) return false;
   return [c.creator, c.creatorId].some((who) => {
@@ -171,17 +208,17 @@ export function isBrandChannel(c: Pick<Candidate, 'creator' | 'creatorId'>, bran
   });
 }
 
-export function sponsorshipOf(c: Candidate, brand: string): { sponsored: boolean | null; affiliate: boolean; reason: string } {
+export function sponsorshipOf(c: Candidate, brand: string, aliases: string[] = []): { sponsored: boolean | null; affiliate: boolean; reason: string } {
   const text = `${c.title}\n${c.description}`;
   const said = norm(text);
   // Remove the "not sponsored" statement first, so its word "sponsored" isn't read as a disclosure.
   const withoutDenial = text.replace(new RegExp(NOT_SPONSORED.source, 'gi'), ' ');
   const affiliate = AFFILIATE.test(text);
   if (c.paidPromotion) return { sponsored: true, affiliate, reason: 'YouTube shows a “paid promotion” label on this video.' };
-  if (isBrandChannel(c, brand)) return { sponsored: true, affiliate, reason: `Posted by ${brand}’s own account.` };
+  if (isBrandChannel(c, brand, aliases)) return { sponsored: true, affiliate, reason: `Posted by ${brand}’s own account.` };
   const m = withoutDenial.match(SPONSORED);
   if (m) return { sponsored: true, affiliate, reason: `The ${c.platform === 'TikTok' ? 'caption' : 'description'} says “${m[0].trim()}”.` };
-  if (NOT_SPONSORED.test(said)) return { sponsored: false, affiliate, reason: `The creator says it isn’t sponsored${affiliate ? ' (it does have affiliate links)' : ''}.` };
+  if (NOT_SPONSORED.test(said)) return { sponsored: false, affiliate, reason: 'The creator says it isn’t sponsored.' }; // affiliate links are shown separately
   return { sponsored: null, affiliate, reason: 'No sponsorship statement found, so we can’t say either way.' };
 }
 
@@ -234,8 +271,8 @@ export function selectVideos(candidates: Candidate[], p: Pick<Product, 'brand' |
   const scored = unique
     .filter((c) => c.preset || namesProduct(c.platform === 'TikTok' ? `${c.title} ${c.description}` : c.title, p, rules))
     .map((c) => {
-      const brandOwned = isBrandChannel(c, p.brand);
-      const found = sponsorshipOf(c, p.brand);
+      const brandOwned = isBrandChannel(c, p.brand, rules.brandAccounts);
+      const found = sponsorshipOf(c, p.brand, rules.brandAccounts);
       const sp = c.preset
         ? { sponsored: c.preset.sponsored, affiliate: found.affiliate, reason: c.preset.sponsorReason ?? (c.preset.sponsored === true ? 'Disclosed in the caption, or posted by the brand.' : c.preset.sponsored === false ? 'The creator says it isn’t sponsored.' : found.reason) }
         : found;
@@ -295,7 +332,8 @@ export function selectVideos(candidates: Candidate[], p: Pick<Product, 'brand' |
       sponsored: sp.sponsored,
       sponsorReason: sp.reason,
       affiliate: sp.affiliate || undefined,
-      tags: brandOwned ? [...tags, 'brand' as VideoTag] : tags,
+      // The brand's own video isn't an independent expert opinion, whoever presents it.
+      tags: brandOwned ? [...tags.filter((t) => t !== 'expert'), 'brand' as VideoTag] : tags,
       thumbnail: c.thumbnail,
       channelUrl: c.channelUrl,
       publishedAt: c.publishedAt,
@@ -304,7 +342,7 @@ export function selectVideos(candidates: Candidate[], p: Pick<Product, 'brand' |
       likes: c.likes ?? null,
       comments: c.comments ?? null,
       statsCheckedAt: c.platform === 'YouTube' && c.likes != null ? opts.checkedAt : undefined,
-      source: c.platform === 'YouTube' ? 'youtube-api' : 'web-search',
+      source: c.preset || c.addedByHand ? 'manual' : c.platform === 'YouTube' ? 'youtube-api' : 'web-search',
       score,
     }));
 }
@@ -326,5 +364,6 @@ export function rulesFor(p: Pick<Product, 'id' | 'brand' | 'name' | 'category'>,
   const mine = new Set(productTerms(p).distinct);
   const sisters = catalog.filter((x) => x.id !== p.id && norm(x.brand) === norm(p.brand)).map((x) => ({ brand: x.brand, name: x.name }));
   const mustAny = extra.mustAny ?? (mine.size < 2 ? CATEGORY_WORDS[p.category] : undefined);
-  return { must: extra.must, mustAny, mustNot: extra.mustNot, sisters };
+  const noSpf = p.category !== 'Sunscreen' && !/\bspf\b/i.test(p.name);
+  return { must: extra.must, mustAny, mustNot: extra.mustNot, never: extra.never, noSpf, brandAccounts: extra.brandAccounts, sisters };
 }

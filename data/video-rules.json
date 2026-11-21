@@ -1,5 +1,5 @@
 {
-  "_note": "Extra checks for scripts/find-videos.ts, per product id. must = every word must be in the title/caption; mustAny = at least one; mustNot = none (unless it's a comparison). Words from the same brand's other products are added automatically.",
+  "_note": "Extra checks for scripts/find-videos.ts, per product id. must = every word must be in the title/caption; mustAny = at least one; mustNot = none (unless it's a comparison). Words from the same brand's other products are added automatically. never = words that always exclude, even in comparisons. _brands = settings for every product of a brand (brandAccounts = other names the brand posts under).",
   "cerave-hydrating-facial-cleanser": {
     "mustNot": [
       "foam",
@@ -23,8 +23,9 @@
       "gel"
     ],
     "mustNot": [
-      "serum",
-      "eye"
+      "eye",
+      "gel cream",
+      "serum"
     ]
   },
   "la-roche-posay-toleriane-hydrating-gentle-cleanser": {
@@ -64,6 +65,34 @@
       "bar",
       "foaming",
       "exfoliating"
+    ]
+  },
+  "_brands": {
+    "The Ordinary": {
+      "brandAccounts": [
+        "DECIEM"
+      ]
+    }
+  },
+  "clinique-dramatically-different-moisturizing-gel": {
+    "must": [
+      "gel"
+    ],
+    "mustNot": [
+      "jelly",
+      "lotion"
+    ],
+    "never": [
+      "oil control",
+      "oil-control",
+      "clinique id"
+    ]
+  },
+  "la-roche-posay-anthelios-uv-air-spf-50": {
+    "never": [
+      "stick",
+      "sticks",
+      "spray"
     ]
   }
 }
