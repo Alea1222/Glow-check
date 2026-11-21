@@ -9,14 +9,15 @@
 //
 // Keys (in .env.local):
 //   YOUTUBE_API_KEY        Google Cloud → APIs & Services → enable "YouTube Data API v3" → Credentials → API key
-//   BRAVE_SEARCH_API_KEY   https://brave.com/search/api/ (for TikTok)
+//   TAVILY_API_KEY         https://tavily.com (for TikTok; free monthly credits, no card)
+//   BRAVE_SEARCH_API_KEY   optional paid alternative for TikTok, used only if there's no Tavily key
 //
 // How videos are chosen: lib/videos/select.ts. Extra per-product checks: data/video-rules.json.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { namesProduct, rulesFor, selectVideos, type Candidate, type Picked, type Rules } from '../lib/videos/select';
 import { YouTube } from '../lib/videos/youtube';
-import { TikTokSearch } from '../lib/videos/tiktok';
+import { TavilyTikTokSearch, TikTokSearch } from '../lib/videos/tiktok';
 import type { Product, Video } from '../lib/types';
 
 for (const file of ['.env.local', '.env']) {
@@ -43,12 +44,19 @@ const { products } = JSON.parse(text) as { products: Product[] };
 const overrides = JSON.parse(readFileSync('data/video-rules.json', 'utf8')) as Record<string, Rules>;
 
 const ytKey = process.env.YOUTUBE_API_KEY;
+const tavilyKey = process.env.TAVILY_API_KEY;
 const braveKey = process.env.BRAVE_SEARCH_API_KEY;
 // GLOWCHECK_*_BASE: only for tests (tests/videos.test.ts runs this script against a local mock).
 const yt = ytKey ? new YouTube(ytKey, undefined, process.env.GLOWCHECK_YOUTUBE_BASE) : null;
-const tt = braveKey && !refresh ? new TikTokSearch(braveKey, undefined, process.env.GLOWCHECK_BRAVE_BASE) : null;
+const tt = refresh
+  ? null
+  : tavilyKey
+    ? new TavilyTikTokSearch(tavilyKey, undefined, process.env.GLOWCHECK_TAVILY_BASE)
+    : braveKey
+      ? new TikTokSearch(braveKey, undefined, process.env.GLOWCHECK_BRAVE_BASE)
+      : null;
 if (!yt && !tt) {
-  console.error('No video keys found. Add YOUTUBE_API_KEY (YouTube) and/or BRAVE_SEARCH_API_KEY (TikTok) to .env.local. See the top of scripts/find-videos.ts.');
+  console.error('No video keys found. Add YOUTUBE_API_KEY (YouTube) and/or TAVILY_API_KEY (TikTok) to .env.local. See the top of scripts/find-videos.ts.');
   process.exit(1);
 }
 if (refresh && !yt) {

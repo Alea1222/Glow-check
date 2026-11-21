@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { isBrandChannel, namesProduct, rulesFor, selectVideos, sponsorshipOf, tagsOf, type Candidate } from '../lib/videos/select';
 import { YouTube, isoDuration } from '../lib/videos/youtube';
-import { TikTokSearch, cleanCaption } from '../lib/videos/tiktok';
+import { TavilyTikTokSearch, TikTokSearch, cleanCaption } from '../lib/videos/tiktok';
 import { ageOf, clock, compact, statsLine, FILTERS } from '../lib/videos/display';
 import seed from '../data/seed.json' with { type: 'json' };
 import type { Product, Video } from '../lib/types';
@@ -163,6 +163,23 @@ test('TikTok search: video links and captions from results; other links ignored'
   assert.deepEqual([out[0].videoId, out[0].creator, out[0].likes], ['7300000000000000001', '@ann', null]);
 });
 
+test('Tavily TikTok search: asks only tiktok.com, reads links and captions from results', async () => {
+  let sent: any = null;
+  const client = new TavilyTikTokSearch('tvly-test', (url, init) => {
+    sent = { url, headers: init?.headers, body: JSON.parse(init?.body ?? '{}') };
+    return respond({ results: [
+      { url: 'https://www.tiktok.com/@ann/video/7300000000000000002', title: 'Vanicream Gentle Facial Cleanser review | TikTok', content: 'my holy grail #notsponsored', score: 0.9 },
+      { url: 'https://www.tiktok.com/tag/vanicream', title: 'vanicream', content: '' },
+    ] });
+  });
+  const out = await client.search('Vanicream Gentle Facial Cleanser review');
+  assert.deepEqual(sent.body.include_domains, ['tiktok.com']);
+  assert.equal(sent.headers.Authorization, 'Bearer tvly-test');
+  assert.deepEqual(out.map((c) => [c.videoId, c.title, c.description]), [['7300000000000000002', 'Vanicream Gentle Facial Cleanser review', 'my holy grail #notsponsored']]);
+  const err = new TavilyTikTokSearch('bad', () => respond({ detail: { error: 'Unauthorized: missing or invalid API key.' } }, false));
+  await assert.rejects(err.search('x'), /Unauthorized/);
+});
+
 // ---- the script, end to end, against a local mock of both APIs ----
 
 test('npm run videos: picks videos for one product and rewrites only that product in seed.json', async () => {
@@ -177,8 +194,10 @@ test('npm run videos: picks videos for one product and rewrites only that produc
   const server = createServer((req, res) => {
     const u = new URL(req.url!, 'http://x');
     res.setHeader('content-type', 'application/json');
-    if (u.pathname.endsWith('/search') && u.searchParams.get('q')?.startsWith('site:tiktok.com')) {
-      return res.end(JSON.stringify({ web: { results: [{ url: 'https://www.tiktok.com/@skinbyann/video/7311111111111111111', title: 'La Roche-Posay Anthelios Melt-in Milk honest review | TikTok', description: 'not sponsored, just love it' }] } }));
+    if (u.pathname === '/tavily') {
+      // TikTok search (Tavily): must be limited to tiktok.com and carry the key.
+      if (req.headers.authorization !== 'Bearer tvly-test') return res.end(JSON.stringify({ results: [] }));
+      return res.end(JSON.stringify({ results: [{ url: 'https://www.tiktok.com/@skinbyann/video/7311111111111111111', title: 'La Roche-Posay Anthelios Melt-in Milk honest review | TikTok', content: 'not sponsored, just love it' }] }));
     }
     if (u.pathname.endsWith('/search')) return res.end(JSON.stringify({ items: ['y1', 'y2', 'y3'].map((videoId) => ({ id: { videoId } })) }));
     if (u.pathname.endsWith('/videos')) {
@@ -197,7 +216,7 @@ test('npm run videos: picks videos for one product and rewrites only that produc
   // Async on purpose: the mock server lives in this process, so it must keep answering while the script runs.
   const run = await new Promise<{ status: number | null; stdout: string; stderr: string }>((resolve) => {
     const child = spawn(process.execPath, ['--import', 'tsx', 'scripts/find-videos.ts', '--only', MELT.id], {
-      env: { ...process.env, YOUTUBE_API_KEY: 'test', BRAVE_SEARCH_API_KEY: 'test', GLOWCHECK_YOUTUBE_BASE: `http://127.0.0.1:${port}`, GLOWCHECK_BRAVE_BASE: `http://127.0.0.1:${port}/search`, GLOWCHECK_SEED_FILE: file },
+      env: { ...process.env, YOUTUBE_API_KEY: 'test', TAVILY_API_KEY: 'tvly-test', BRAVE_SEARCH_API_KEY: '', GLOWCHECK_YOUTUBE_BASE: `http://127.0.0.1:${port}`, GLOWCHECK_TAVILY_BASE: `http://127.0.0.1:${port}/tavily`, GLOWCHECK_SEED_FILE: file },
     });
     let stdout = '';
     let stderr = '';
@@ -216,7 +235,7 @@ test('npm run videos: picks videos for one product and rewrites only that produc
   const ids = melt.videos.map((v) => v.videoId);
   assert.ok(ids.includes('y1') && ids.includes('y2'), 'both product videos picked');
   assert.ok(!ids.includes('y3'), 'the haul that doesn’t name the product is left out');
-  assert.ok(ids.includes('7311111111111111111'), 'new TikTok found');
+  assert.ok(ids.includes('7311111111111111111'), 'new TikTok found through Tavily');
   assert.ok(MELT.videos.every((v) => ids.includes(v.videoId)), 'videos already checked by hand are kept');
   const doc = melt.videos.find((v) => v.videoId === 'y2')!;
   assert.ok(doc.tags?.includes('expert'));
