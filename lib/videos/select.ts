@@ -194,6 +194,8 @@ const BRAND_EXTRA = new Set([
 ]);
 export function isBrandChannel(c: Pick<Candidate, 'creator' | 'creatorId'>, brand: string, aliases: string[] = []): boolean {
   if ([c.creator, c.creatorId].some((who) => aliases.some((a) => norm(who).replace(/ /g, '') === norm(a).replace(/ /g, '')))) return true;
+  // "Peach & Lily" → also "Peach and Lily" (accounts often spell the "&" out).
+  if (/&/.test(brand) && isBrandChannel(c, brand.replace(/&/g, 'and'), aliases)) return true;
   const b = norm(brand).replace(/ /g, '');
   if (b.length < 3) return false;
   return [c.creator, c.creatorId].some((who) => {
@@ -216,6 +218,7 @@ export function sponsorshipOf(c: Candidate, brand: string, aliases: string[] = [
   const affiliate = AFFILIATE.test(text);
   if (c.paidPromotion) return { sponsored: true, affiliate, reason: 'YouTube shows a “paid promotion” label on this video.' };
   if (isBrandChannel(c, brand, aliases)) return { sponsored: true, affiliate, reason: `Posted by ${brand}’s own account.` };
+  if (c.platform === 'TikTok' && /^\s*(ad|sponsored|paid partnership)\b/i.test(c.title)) return { sponsored: true, affiliate, reason: 'TikTok shows it as an ad.' };
   const m = withoutDenial.match(SPONSORED);
   if (m) return { sponsored: true, affiliate, reason: `The ${c.platform === 'TikTok' ? 'caption' : 'description'} says “${m[0].trim()}”.` };
   if (NOT_SPONSORED.test(said)) return { sponsored: false, affiliate, reason: 'The creator says it isn’t sponsored.' }; // affiliate links are shown separately
@@ -266,7 +269,14 @@ export function selectVideos(candidates: Candidate[], p: Pick<Product, 'brand' |
   const now = opts.now ?? new Date();
 
   // One entry per video (the same video can come back from several searches).
-  const unique = [...new Map(candidates.map((c) => [`${c.platform}:${c.videoId}`, c])).values()];
+  // When a video was already checked by hand, that copy wins over a search result's shorter snippet.
+  const byId = new Map<string, Candidate>();
+  for (const c of candidates) {
+    const key = `${c.platform}:${c.videoId}`;
+    const had = byId.get(key);
+    if (!had || (!had.preset && c.preset)) byId.set(key, c);
+  }
+  const unique = [...byId.values()];
 
   const scored = unique
     .filter((c) => c.preset || namesProduct(c.platform === 'TikTok' ? `${c.title} ${c.description}` : c.title, p, rules))
@@ -342,7 +352,7 @@ export function selectVideos(candidates: Candidate[], p: Pick<Product, 'brand' |
       likes: c.likes ?? null,
       comments: c.comments ?? null,
       statsCheckedAt: c.platform === 'YouTube' && c.likes != null ? opts.checkedAt : undefined,
-      source: c.preset || c.addedByHand ? 'manual' : c.platform === 'YouTube' ? 'youtube-api' : 'web-search',
+      source: c.addedByHand ? 'manual' : c.platform === 'YouTube' ? 'youtube-api' : 'web-search',
       score,
     }));
 }

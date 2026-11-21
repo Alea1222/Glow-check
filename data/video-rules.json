@@ -83,16 +83,26 @@
       "lotion"
     ],
     "never": [
+      "bb",
+      "bb gel",
+      "clinique id",
       "oil control",
-      "oil-control",
-      "clinique id"
+      "oil-control"
     ]
   },
   "la-roche-posay-anthelios-uv-air-spf-50": {
     "never": [
+      "spray",
       "stick",
       "sticks",
-      "spray"
+      "tint",
+      "tinted"
+    ]
+  },
+  "la-roche-posay-toleriane-double-repair": {
+    "never": [
+      "matte",
+      "uv"
     ]
   }
 }

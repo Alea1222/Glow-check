@@ -47,7 +47,7 @@ const VIDEO_URL = /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@([A-Za-z0-9._]+)\/vid
 export function cleanCaption(s: string): string {
   return s
     .replace(/<\/?strong>/g, '')
-    .replace(/\s*\|\s*TikTok\s*$/i, '')
+    .replace(/\s*(\.\.\.|…)?\s*[|-]\s*TikTok\s*$/i, '')
     .replace(/^TikTok video from [^:]+:\s*/i, '')
     .replace(/^["“]|["”]\.?$/g, '')
     .replace(/&#x27;|&#39;/g, "'")

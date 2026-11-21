@@ -188,8 +188,10 @@ function fromExisting(v: Video): Candidate {
     views: v.views ?? null,
     likes: v.likes ?? null,
     comments: v.comments ?? null,
-    searchRank: 6,
+    // Hand-checked videos had their full caption read: rank them like a top search result.
+    searchRank: handChecked(v) ? 1 : 6,
     preset: presetOf(v),
+    addedByHand: handChecked(v), // keep where it came from: hand-added stays "manual", found ones keep their source
   };
 }
 

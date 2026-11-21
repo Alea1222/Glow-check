@@ -69,6 +69,7 @@ test('sponsorship: from evidence only; "not sponsored" only when the creator say
   assert.equal(sponsorshipOf(yt({ description: 'Disclaimer: The product displayed was bought by me.' }), b).sponsored, false, 'a real channel’s wording');
   assert.equal(sponsorshipOf(yt({ description: 'I paid for it myself, all opinions my own' }), b).sponsored, false);
   assert.equal(sponsorshipOf(yt({ description: 'Interested in becoming a sponsor? Email us' }), b).sponsored, null, 'an invitation to sponsor isn’t a disclosure');
+  assert.equal(sponsorshipOf(yt({ platform: 'TikTok', title: 'ad Unfortunately I used them all in high school' }), b).sponsored, true, 'TikTok’s own ad label');
   const aff = sponsorshipOf(yt({ description: 'not sponsored! affiliate links: amzn.to/x' }), b);
   assert.deepEqual([aff.sponsored, aff.affiliate], [false, true]);
 });
@@ -77,6 +78,7 @@ test('brand channels: regional accounts and parent companies count as the brand'
   assert.ok(isBrandChannel({ creator: 'La Roche-Posay Singapore', creatorId: 'UC9' }, 'La Roche-Posay'));
   assert.ok(isBrandChannel({ creator: "Kiehl's Canada", creatorId: 'UC8' }, "Kiehl's"));
   assert.ok(isBrandChannel({ creator: 'DECIEM', creatorId: 'UC7' }, 'The Ordinary', ['DECIEM']));
+  assert.ok(isBrandChannel({ creator: '@peachandlilyofficial', creatorId: 'peachandlilyofficial' }, 'Peach & Lily'));
   const own = selectVideos([yt({ creator: 'Peach & Lily', channelAbout: 'founded by a celebrity esthetician', title: 'La Roche-Posay Anthelios Melt-in Milk review' })], { brand: 'Peach & Lily', name: 'Anthelios Melt-in Milk' });
   assert.ok(!own[0].tags?.includes('expert'), 'the brand’s own video isn’t an independent expert opinion');
 });
@@ -148,6 +150,16 @@ test('at most one video from the brand itself', () => {
   const picks = selectVideos([yt({ creator: 'La Roche-Posay USA', likes: 50000 }), yt({ creator: 'La Roche-Posay', creatorId: 'UClrp', likes: 40000 }), yt({ likes: 10 })], MELT, rules(MELT));
   assert.equal(picks.filter((v) => v.tags?.includes('brand')).length, 1);
   assert.match(picks.find((v) => v.tags?.includes('brand'))!.sponsorReason!, /own account/);
+});
+
+test('a hand-checked video wins over the same video found again by search', () => {
+  const hand = yt({ platform: 'TikTok', videoId: 'tt1', title: 'Anthelios Melt-in Milk for summer', preset: { type: 'review', sponsored: true, sponsorReason: 'Caption says #larocheposaypartner.' } });
+  const again = { ...hand, preset: undefined, title: 'Summer Suncare// Anthelios Melt-in Milk ...', description: '' };
+  for (const order of [[hand, again], [again, hand]]) {
+    const [v] = selectVideos(order, MELT, rules(MELT));
+    assert.deepEqual([v.sponsored, v.title], [true, 'Anthelios Melt-in Milk for summer']);
+  }
+  assert.equal(cleanCaption('Summer Suncare// Anthelios Melt-in Milk Sunscreen ... - TikTok'), 'Summer Suncare// Anthelios Melt-in Milk Sunscreen');
 });
 
 test('videos checked by hand keep their sponsorship and stay eligible', () => {
