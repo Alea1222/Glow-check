@@ -5,6 +5,7 @@
 // Products you enter are saved only in this browser (see components/ProfileProvider.tsx).
 
 import { useEffect, useMemo, useState } from 'react';
+import { OBF_ATTRIBUTION, type ObfSuggestion } from '@/lib/obf';
 import { Sheet } from './Sheet';
 import { Thumb } from './ProductBits';
 import { ProductForm } from './ProductForm';
@@ -28,6 +29,34 @@ export function AddToShelfSheet({ open, onClose, products }: { open: boolean; on
   const [duplicates, setDuplicates] = useState<Product[]>([]);
   const [status, setStatus] = useState<ShelfStatus | null>(null);
   const [choice, setChoice] = useState<RoutineChoice | null>(null);
+  const [remote, setRemote] = useState<ObfSuggestion[]>([]);
+  const [remoteState, setRemoteState] = useState<'idle' | 'loading' | 'unavailable' | 'done'>('idle');
+
+  // Suggestions from Open Beauty Facts as the user types (after a short pause, at least 3 letters).
+  useEffect(() => {
+    const q = query.trim();
+    if (!open || q.length < 3) {
+      setRemote([]);
+      setRemoteState('idle');
+      return;
+    }
+    const ctrl = new AbortController();
+    setRemoteState('loading');
+    const t = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/products/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        const data = (await res.json()) as { results?: ObfSuggestion[]; unavailable?: boolean };
+        setRemote(data.results ?? []);
+        setRemoteState(data.unavailable ? 'unavailable' : 'done');
+      } catch {
+        if (!ctrl.signal.aborted) setRemoteState('unavailable');
+      }
+    }, 350);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [query, open]);
 
   // Start fresh each time the sheet opens.
   useEffect(() => {
@@ -136,12 +165,64 @@ export function AddToShelfSheet({ open, onClose, products }: { open: boolean; on
             })}
           </ul>
 
-          <div className="flex flex-col gap-2 border-t border-line pt-4">
-            <p className="text-sm text-muted">Can’t find it?</p>
-            <button type="button" onClick={startManual} className="btn-secondary self-start">
-              Enter it yourself
+          {query.trim().length >= 3 && (
+            <section aria-label="Suggestions from Open Beauty Facts" className="flex flex-col gap-1 border-t border-line pt-4">
+              <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted">Suggestions</p>
+              {remoteState === 'loading' && <p className="text-sm text-muted">Looking for products…</p>}
+              {remoteState === 'unavailable' && <p className="text-sm text-muted">Suggestions aren’t available right now. You can still enter the product yourself.</p>}
+              {remoteState === 'done' && remote.length === 0 && <p className="text-sm text-muted">No suggestions found.</p>}
+              <ul className="flex flex-col">
+                {remote.map((s) => (
+                  <li key={s.code} className="border-b border-line last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDraft({ brand: s.brand, name: s.name, category: '' });
+                        setMode('form');
+                      }}
+                      className="flex w-full items-center gap-3 py-3 text-left"
+                    >
+                      {s.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={s.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-14 w-11 shrink-0 rounded bg-soft object-contain" />
+                      ) : (
+                        <span aria-hidden className="h-14 w-11 shrink-0 rounded bg-soft" />
+                      )}
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-[13px] text-muted">{s.brand || 'Brand not listed'}</span>
+                        <span className="text-[15px] font-semibold leading-snug">{s.name}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="pt-2 text-[12px] text-muted">
+                {OBF_ATTRIBUTION}.{' '}
+                <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  Open Beauty Facts
+                </a>
+              </p>
+            </section>
+          )}
+
+          {query.trim() !== '' && (
+            <button type="button" onClick={startManual} className="flex w-full items-center gap-3 border-t border-line pt-4 text-left">
+              <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-soft text-xl font-semibold">+</span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[15px] font-semibold">Add “{query.trim()}” as a new product</span>
+                <span className="text-[13px] text-muted">Not listed? Fill in the brand and details. The name is filled in for you.</span>
+              </span>
             </button>
-          </div>
+          )}
+
+          {query.trim() === '' && (
+            <div className="flex flex-col gap-2 border-t border-line pt-4">
+              <p className="text-sm text-muted">Can’t find it?</p>
+              <button type="button" onClick={startManual} className="btn-secondary self-start">
+                Enter it yourself
+              </button>
+            </div>
+          )}
         </div>
       )}
 

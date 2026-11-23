@@ -12,6 +12,7 @@ import { Bottle } from '@/components/Bottle';
 import { ShelfEditor } from '@/components/ShelfEditor';
 import { ShelfEmpty } from '@/components/ShelfEmpty';
 import { AddToShelfSheet } from '@/components/AddToShelfSheet';
+import { SyncStatus } from '@/components/SyncStatus';
 import { Sheet } from '@/components/Sheet';
 import {
   SHELF_CATEGORY_LABEL,
@@ -83,6 +84,8 @@ export function SavedView({ products }: { products: Product[] }) {
           </div>
         )}
       </header>
+
+      <SyncStatus products={all} />
 
       {ready && items.length === 0 && <ShelfEmpty onAdd={() => setAdding(true)} />}
 

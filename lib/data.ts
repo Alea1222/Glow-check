@@ -17,6 +17,7 @@ export const getAllProducts = cache(async (): Promise<Product[]> => {
   const { data, error } = await db
     .from('products')
     .select('*, prices(*), reviews(*), expert_notes(*), videos(*)')
+    .is('owner_id', null) // shared catalogue only: never a user's private products
     .order('name');
   if (error) {
     console.error('Supabase products error:', error.message);

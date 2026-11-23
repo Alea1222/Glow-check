@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useProfile } from '@/components/ProfileProvider';
 import { ChevronIcon } from '@/components/Icons';
 import { QUIZ, SHADES } from '@/lib/constants';
@@ -9,7 +10,8 @@ import { hasSupabase } from '@/lib/supabase/config';
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { profile, updateProfile, user, signOut, resetAll } = useProfile();
+  const { profile, updateProfile, user, signOut, resetAll, sync, discardUnsaved } = useProfile();
+  const [unsaved, setUnsaved] = useState<number | null>(null);
   const list = (a: string[]) => (a.length ? a.join(', ') : 'None');
   const stepOf = (key: string) => QUIZ.findIndex((q) => q.key === key);
 
@@ -90,9 +92,36 @@ export default function ProfilePage() {
 
       {hasSupabase &&
         (user ? (
-          <button type="button" className="btn-secondary" onClick={() => signOut()}>
-            Sign out
-          </button>
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              className="btn-secondary self-start"
+              onClick={async () => {
+                const r = await signOut();
+                setUnsaved(r.ok ? null : r.unsaved);
+              }}
+            >
+              Sign out
+            </button>
+            {unsaved !== null && (
+              <div role="alert" className="flex flex-col gap-2 rounded-md bg-warn-tint p-4 text-sm">
+                <p>
+                  {unsaved} {unsaved === 1 ? 'change is' : 'changes are'} not saved yet. Sign out after {sync.phase === 'offline' ? 'you’re back online' : 'they’re saved'}, or discard them.
+                </p>
+                <button
+                  type="button"
+                  className="self-start font-semibold text-warn underline underline-offset-4"
+                  onClick={async () => {
+                    discardUnsaved();
+                    const r = await signOut({ discard: true });
+                    setUnsaved(r.ok ? null : r.unsaved);
+                  }}
+                >
+                  Discard them and sign out
+                </button>
+              </div>
+            )}
+          </div>
         ) : (
           <Link href="/login" className="btn-primary">
             Sign in to save your profile

@@ -24,7 +24,9 @@ export type CustomInput = {
 export const isCustomProduct = (p: Pick<Product, 'id' | 'source'>) => p.source === 'user' || p.id.startsWith(CUSTOM_PREFIX);
 
 export function newCustomId(): string {
-  const rnd = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
+  // The database only accepts hex characters in custom ids, so the fallback must use hex too.
+  const hex = () => Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, '0');
+  const rnd = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${hex()}-${hex()}-${hex()}-${hex()}`;
   return `${CUSTOM_PREFIX}${rnd}`;
 }
 
