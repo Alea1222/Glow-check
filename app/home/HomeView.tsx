@@ -64,7 +64,7 @@ export function HomeView({ products }: { products: Product[] }) {
   const liveTypes = groups.flatMap((x) => x.live);
 
   return (
-    <div className="flex flex-col">
+    <div className="explore-warm flex flex-col">
       {/* top: a short greeting, search, and the promise in one line */}
       <section className="bg-[linear-gradient(180deg,#F6F1FF_0%,#FFFFFF_100%)] px-5 pb-6 pt-6 md:px-10 md:pb-10 md:pt-10">
         <p className="text-sm font-semibold text-muted">Hi {name || 'there'}</p>
@@ -88,7 +88,7 @@ export function HomeView({ products }: { products: Product[] }) {
       </section>
 
       {/* shop by category: the four big groups, then quick links to the types that have products */}
-      <section aria-label="Shop by category" className="px-5 md:px-10">
+      <section id="shop-by-category" aria-label="Shop by category" className="scroll-mt-28 px-5 md:px-10">
         <SectionHead title="Shop by category" />
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {groups.map(({ g, tint, subs, count, live, faces }) => (
@@ -143,7 +143,7 @@ export function HomeView({ products }: { products: Product[] }) {
 
       {/* top matches: equal cards, each on a pastel in the product's own color */}
       {top.length > 0 && (
-        <section aria-label="Top matches for you" className="mt-12 px-5 md:px-10">
+        <section id="top-matches" aria-label="Top matches for you" className="mt-12 scroll-mt-28 px-5 md:px-10">
           <SectionHead
             title="Top matches for you"
             sub={profile.onboarded ? 'Ranked by how well they fit your profile.' : 'Take the quiz to make these personal.'}
@@ -179,7 +179,7 @@ export function HomeView({ products }: { products: Product[] }) {
 
       {/* trending: the dark video band (same as the Videos section on product pages) */}
       {trending.length > 0 && (
-        <section aria-label="Trending products" className="mt-12 bg-night py-8 pl-5 text-white md:mx-10 md:rounded-2xl md:pl-10">
+        <section id="trending" aria-label="Trending products" className="mt-12 scroll-mt-28 bg-night py-8 pl-5 text-white md:mx-10 md:rounded-2xl md:pl-10">
           <div className="mb-5 pr-5 md:pr-10">
             <SectionHead dark title="Trending on TikTok & YouTube" sub="One video per product, each marked sponsored, not sponsored or not checked." />
           </div>

@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           )}
           <TabBar />
-          <main className="mx-auto w-full max-w-5xl pb-24 md:pb-10">{children}</main>
+          <main className="mx-auto w-full max-w-5xl pb-24 pt-20 md:pb-10 md:pt-28">{children}</main>
         </ProfileProvider>
       </body>
     </html>
