@@ -267,7 +267,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         setProfile({ ...local.profile, ...fromRow(row) });
       } else {
         // first login: keep what they filled in before signing up
-        await supabase.from('profiles').upsert(toRow(u.id, local.profile));
+        const { error: upsertError } = await supabase.from('profiles').upsert(toRow(u.id, local.profile));
+        if (upsertError) console.warn('[profile] could not create the profile row:', upsertError.message);
       }
 
       // Shelf: send what's waiting from last time first, then compare this browser with the database.
