@@ -95,7 +95,7 @@ test('seeding keeps every user’s saved products (no product is ever deleted)',
   assert.ok(!writes.includes('delete products'), 'products are upserted, never deleted');
 });
 
-test('after seeding, all 23 products are there with exactly the prices, reviews, experts and videos in seed.json', async () => {
+test('after seeding, all 29 products are there with exactly the prices, reviews, experts and videos in seed.json', async () => {
   const { db, tables } = fakeDb(liveToday());
   await apply(db, products, await plan(db, products));
   assert.equal(tables.products.length, products.length);
@@ -106,7 +106,7 @@ test('after seeding, all 23 products are there with exactly the prices, reviews,
     assert.equal(of('expert_notes').length, p.experts.length, `${p.id} experts`);
     assert.deepEqual(of('videos').map((r) => r.url), p.videos.map((v: any) => v.url), `${p.id} videos`);
     const row = tables.products.find((r) => r.id === p.id)!;
-    assert.equal(row.prices_checked, p.pricesChecked, `${p.id} prices_checked`);
+    assert.equal(row.prices_checked ?? null, p.pricesChecked ?? null, `${p.id} prices_checked`);
     assert.deepEqual(row.ingredients, p.ingredients ?? null, `${p.id} ingredients`);
   }
 });
@@ -148,7 +148,7 @@ test('old sample products are removed only when nobody saved them; products not 
 test('the dry-run summary says what will happen, and that user data is untouched', async () => {
   const { db, writes } = fakeDb(liveToday());
   const text = describe(await plan(db, products));
-  assert.match(text, /10 updated in place, 13 added, 0 deleted/);
+  assert.match(text, /10 updated in place, 19 added, 0 deleted/);
   assert.match(text, /saved products, profiles, shelves and routines: not touched/);
   assert.deepEqual(writes, [], 'planning writes nothing');
 });
