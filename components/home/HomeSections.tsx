@@ -260,7 +260,7 @@ export function RecentlyViewed({ products }: { products: Product[] }) {
         {items.map((p) => (
           <MiniCard key={p.id} p={p}>
             <p className="text-sm">
-              <strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span>
+              {p.prices.length > 0 ? <><strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span></> : <span className="text-muted">Price not checked</span>}
             </p>
           </MiniCard>
         ))}
@@ -317,7 +317,7 @@ export function UnderBudget({ products }: { products: Product[] }) {
         {picks.map((p) => (
           <MiniCard key={p.id} p={p}>
             <p className="text-sm">
-              <strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span>
+              {p.prices.length > 0 ? <><strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span></> : <span className="text-muted">Price not checked</span>}
             </p>
           </MiniCard>
         ))}

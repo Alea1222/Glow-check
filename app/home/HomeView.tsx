@@ -167,7 +167,7 @@ export function HomeView({ products }: { products: Product[] }) {
                   </p>
                   <p className="line-clamp-2 font-display text-[17px] font-bold leading-tight">{p.name}</p>
                   <p className="text-sm">
-                    <strong>${lowestPrice(p).price.toFixed(2)}</strong>
+                    {p.prices.length > 0 ? <strong>${lowestPrice(p).price.toFixed(2)}</strong> : <span className="text-muted">Price not checked</span>}
                     {p.videos.length > 0 && <span className="text-muted"> · ▶ {p.videos.length}</span>}
                   </p>
                 </Link>
