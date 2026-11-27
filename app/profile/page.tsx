@@ -81,6 +81,14 @@ export default function ProfilePage() {
         </span>
       </button>
 
+      <Link href="/community/me" className="flex items-center justify-between rounded-md border border-line p-3.5 text-sm font-bold">
+        <span>
+          Your Community page
+          <span className="mt-0.5 block text-[12px] font-semibold text-muted">Demo: rankings and profile, saved in this browser</span>
+        </span>
+        <ChevronIcon className="text-[#9A8F9E]" />
+      </Link>
+
       <Link href="/how-we-score" className="flex items-center justify-between rounded-md border border-line p-3.5 text-sm font-bold">
         How we score products
         <ChevronIcon className="text-[#9A8F9E]" />
