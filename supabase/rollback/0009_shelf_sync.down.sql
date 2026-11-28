@@ -1,4 +1,4 @@
--- Rollback for supabase/migrations/0007_shelf_sync.sql
+-- Rollback for supabase/migrations/0009_shelf_sync.sql
 -- WARNING: removes the Shelf details (status, routine, amount left, price watch) from every saved product.
 -- Export saved_products first (Supabase dashboard → Table Editor → Export) if you may want them back.
 begin;

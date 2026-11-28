@@ -105,3 +105,8 @@ Order (Nov 20 2026): compact top (greeting, search, one-line "No ads · No paid 
 ## Token-saving workflow
 - New chat per phase; start with "Read PROJECT-NOTES.md".
 - One research task per message; batch design feedback; avoid screenshots unless the look matters.
+
+## Combined with hhryou's work (Nov 28 2026)
+- Merged `hhryou/Glow-check-HR_ver` branch `shelf-and-routine` (Community tab with demo profiles, your own products on Shelf / Routine with Supabase sync, Open Beauty Facts suggestions, 6 new skincare products with mostly empty data) into this branch.
+- Both sides had numbered migrations 0006 / 0007, so hhryou's were renamed: **`0008_user_products.sql`** and **`0009_shelf_sync.sql`** (rollbacks in `supabase/rollback/` renamed to match). Already applied to the live DB: 0001–0007 (0006 / 0007 = video columns). **Not yet applied: 0008, 0009.** Run them in order in the Supabase SQL Editor before deploying this version, or signed-in shelf sync will fail.
+- `supabase/scripts/*.sql` (adding products / images by SQL) have not been run; `npm run seed` adds the same 6 products from `data/seed.json`.

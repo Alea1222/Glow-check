@@ -1,4 +1,4 @@
--- Rollback for supabase/migrations/0006_user_products.sql
+-- Rollback for supabase/migrations/0008_user_products.sql
 -- WARNING: deletes every private (user-added) product, and the saved rows that point at them.
 -- Export the products table first if you may want them back.
 begin;

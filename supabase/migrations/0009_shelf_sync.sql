@@ -1,8 +1,8 @@
--- Glow Check — Stage 2: Shelf details and the add-product function (run after 0006_user_products.sql)
+-- Glow Check — Stage 2: Shelf details and the add-product function (run after 0008_user_products.sql)
 --
 -- saved_products already says "this user saved this product". These columns add the Shelf details.
 -- Existing saved rows get the same defaults the app already assumes (later, no routine), so nothing changes for them.
--- Rollback: supabase/rollback/0007_shelf_sync.down.sql
+-- Rollback: supabase/rollback/0009_shelf_sync.down.sql
 
 begin;
 

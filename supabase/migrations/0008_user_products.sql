@@ -4,7 +4,7 @@
 -- is unchanged. User-added products get owner_id = their user and source = 'user'.
 -- Only the READ rule on the catalogue changes: it now hides other people's private products.
 -- Nothing is deleted. Running this twice does nothing the second time.
--- Rollback: supabase/rollback/0006_user_products.down.sql
+-- Rollback: supabase/rollback/0008_user_products.down.sql
 
 begin;
 
