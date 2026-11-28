@@ -3,10 +3,14 @@
 // Edits one product on the Shelf: its shelf, its routine, how much is left (owned / using)
 // and the price watch (wishlist). Used inside the sheet that opens when a product is tapped.
 // The rules are the same as the product page's "Your shelf" section (lib/shelf.ts).
+// Products you entered yourself can also be edited or deleted here.
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { useProfile } from './ProfileProvider';
+import { ProductForm } from './ProductForm';
 import { lowestPrice } from '@/lib/scoring';
+import { hasPrice, isCustomProduct, makeCustomProduct } from '@/lib/custom';
 import type { Product } from '@/lib/types';
 import {
   CHOICE_LABEL,
@@ -29,11 +33,16 @@ const STATUSES: ShelfStatus[] = ['owned', 'using', 'later'];
 
 export function ShelfEditor({ product, onDone }: { product: Product; onDone: () => void }) {
   const productId = product.id;
-  const { shelf, setShelfEntry, toggleSaved, saved } = useProfile();
+  const { shelf, setShelfEntry, toggleSaved, saved, updateCustom, removeCustom } = useProfile();
   const low = lowestPrice(product);
+  const priced = hasPrice(product);
+  const gone = product.unavailable === true;
+  const mine = !gone && isCustomProduct(product);
   const entry = entryFor(shelf, productId);
   const choice = choiceOf(entry);
   const isSaved = saved.includes(productId);
+  const [editing, setEditing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const pickStatus = (s: ShelfStatus) => {
     if (!isSaved) toggleSaved(productId);
@@ -49,6 +58,20 @@ export function ShelfEditor({ product, onDone }: { product: Product; onDone: () 
     toggleSaved(productId); // also clears the shelf details
     onDone();
   };
+
+  if (editing && mine) {
+    return (
+      <ProductForm
+        initial={{ brand: product.brand, name: product.name, category: product.category, size: product.size ?? '', ingredients: product.ingredients ?? [] }}
+        submitLabel="Save changes"
+        onSubmit={(input) => {
+          updateCustom(makeCustomProduct(input, product.id));
+          setEditing(false);
+        }}
+        onCancel={() => setEditing(false)}
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -113,13 +136,19 @@ export function ShelfEditor({ product, onDone }: { product: Product; onDone: () 
           />
           <p className={`rounded-md px-3 py-2.5 text-sm ${isLow(entry) ? 'bg-warn-tint text-ink' : 'bg-soft text-muted'}`}>
             {isLow(entry) ? (
-              <>
-                <strong className="text-warn">Running low.</strong> Lowest price right now: ${low.price.toFixed(2)} at{' '}
-                <a href={low.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
-                  {low.store}
-                </a>
-                .
-              </>
+              priced ? (
+                <>
+                  <strong className="text-warn">Running low.</strong> Lowest price right now: ${low.price.toFixed(2)} at{' '}
+                  <a href={low.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-2">
+                    {low.store}
+                  </a>
+                  .
+                </>
+              ) : (
+                <>
+                  <strong className="text-warn">Running low.</strong>
+                </>
+              )
             ) : (
               `Under ${LOW_AT}% it moves up as "Running low" on your shelf.`
             )}
@@ -127,7 +156,7 @@ export function ShelfEditor({ product, onDone }: { product: Product; onDone: () 
         </div>
       )}
 
-      {isSaved && entry.status === 'later' && (
+      {isSaved && entry.status === 'later' && priced && (
         <div className="flex flex-col gap-3">
           <p className="text-sm font-semibold text-ink">Price watch</p>
           {entry.watchFrom === undefined ? (
@@ -147,9 +176,41 @@ export function ShelfEditor({ product, onDone }: { product: Product; onDone: () 
         </div>
       )}
 
-      <Link href={`/p/${productId}`} className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand">
-        See product page
-      </Link>
+      {isSaved && entry.status === 'later' && !priced && (
+        <p className="rounded-md bg-soft px-3 py-2.5 text-sm text-muted">No price added yet, so there’s no price to watch.</p>
+      )}
+
+      {mine ? (
+        <div className="flex flex-col gap-4 rounded-md bg-soft p-4">
+          <p className="text-sm text-muted">Entered by you. Only you can see this product.</p>
+          <button type="button" onClick={() => setEditing(true)} className="self-start text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand">
+            Edit details
+          </button>
+          {confirmDelete ? (
+            <div className="flex flex-col gap-2">
+              <p className="text-sm">Delete this product? It will come off your shelf and your routines. This can’t be undone.</p>
+              <div className="flex gap-3">
+                <button type="button" onClick={() => removeCustom(productId)} className="text-sm font-semibold text-warn underline underline-offset-4">
+                  Yes, delete it
+                </button>
+                <button type="button" onClick={() => setConfirmDelete(false)} className="text-sm font-semibold text-muted underline underline-offset-4">
+                  Keep it
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button type="button" onClick={() => setConfirmDelete(true)} className="self-start text-sm font-semibold text-warn underline underline-offset-4">
+              Delete this product
+            </button>
+          )}
+        </div>
+      ) : gone ? (
+        <p className="rounded-md bg-soft px-3 py-2.5 text-sm text-muted">We can’t find details for this product any more. You can still remove it from your shelf.</p>
+      ) : (
+        <Link href={`/p/${productId}`} className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand">
+          See product page
+        </Link>
+      )}
 
       <div className="flex items-center justify-between gap-3 pt-2">
         <button type="button" onClick={remove} className="text-sm font-semibold text-muted underline underline-offset-4">

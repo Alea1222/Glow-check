@@ -12,6 +12,7 @@ import { Bottle } from '@/components/Bottle';
 import { ShelfEditor } from '@/components/ShelfEditor';
 import { ShelfEmpty } from '@/components/ShelfEmpty';
 import { AddToShelfSheet } from '@/components/AddToShelfSheet';
+import { SyncStatus } from '@/components/SyncStatus';
 import { Sheet } from '@/components/Sheet';
 import {
   SHELF_CATEGORY_LABEL,
@@ -25,6 +26,7 @@ import {
   type ShelfStatus,
 } from '@/lib/shelf';
 import { lowestPrice } from '@/lib/scoring';
+import { allProductsOf, hasPrice, savedItemsOf } from '@/lib/custom';
 import type { Product } from '@/lib/types';
 
 const SHELVES: { status: ShelfStatus; label: string; empty: string }[] = [
@@ -34,15 +36,16 @@ const SHELVES: { status: ShelfStatus; label: string; empty: string }[] = [
 ];
 
 export function SavedView({ products }: { products: Product[] }) {
-  const { saved, ready, shelf, setShelfEntry } = useProfile();
+  const { saved, ready, shelf, setShelfEntry, custom } = useProfile();
   const [category, setCategory] = useState<ShelfCategory | 'all'>('all');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<ShelfStatus | null>(null);
 
-  // Saved products that exist in the catalogue, in the order they were saved.
-  const items = saved.map((id) => products.find((p) => p.id === id)).filter(Boolean) as Product[];
+  // Every saved product, in the order it was saved. Products we can't find show as a placeholder instead of disappearing.
+  const all = allProductsOf(products, custom);
+  const items = savedItemsOf(saved, all);
   const categories = categoriesWithItems(items);
   // Keep the category filter valid if its last product is removed.
   const activeCategory = category === 'all' || categories.includes(category) ? category : 'all';
@@ -81,6 +84,8 @@ export function SavedView({ products }: { products: Product[] }) {
           </div>
         )}
       </header>
+
+      <SyncStatus products={all} />
 
       {ready && items.length === 0 && <ShelfEmpty onAdd={() => setAdding(true)} />}
 
@@ -157,7 +162,7 @@ export function SavedView({ products }: { products: Product[] }) {
         </>
       )}
 
-      <AddToShelfSheet open={adding} onClose={() => setAdding(false)} products={products} />
+      <AddToShelfSheet open={adding} onClose={() => setAdding(false)} products={all} />
 
       <Sheet open={editing !== null} onClose={() => setEditingId(null)} title={editing ? `${editing.brand} ${editing.name}` : ''}>
         {editing && <ShelfEditor product={editing} onDone={() => setEditingId(null)} />}
@@ -170,7 +175,8 @@ function ShelfItem({ product: p, onOpen, onDragStart, onDragEnd }: { product: Pr
   const { shelf } = useProfile();
   const entry = entryFor(shelf, p.id);
   const low = isLow(entry);
-  const change = entry.status === 'later' ? priceChange(entry, lowestPrice(p).price) : null;
+  // Only a real price can change; products without a price have nothing to watch.
+  const change = entry.status === 'later' && hasPrice(p) ? priceChange(entry, lowestPrice(p).price) : null;
 
   return (
     <button

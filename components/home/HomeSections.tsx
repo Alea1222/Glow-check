@@ -94,7 +94,7 @@ export function RoutineToday({ products }: { products: Product[] }) {
   const am = shown === 'morning';
 
   return (
-    <section aria-label="Your routine today" className="px-5 md:px-10">
+    <section id="routine-today" aria-label="Your routine today" className="scroll-mt-28 px-5 md:px-10">
       <div className={`overflow-hidden rounded-2xl ${am ? 'bg-dawn text-dawn-ink' : 'bg-dusk text-dusk-ink'}`}>
         <div className="flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7">
           <div>
@@ -152,7 +152,7 @@ export function FillRoutine({ products }: { products: Product[] }) {
   const gaps = routineGaps(products, saved, shelf);
   if (gaps.length === 0) return null;
   return (
-    <section aria-label="Fill your routine" className="px-5 md:px-10">
+    <section id="fill-routine" aria-label="Fill your routine" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Fill your routine" sub="Basic steps your routine doesn’t have yet." />
       <ul className="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line">
         {gaps.map((g) => (
@@ -179,7 +179,7 @@ export function QuizCard() {
   const { profile, ready } = useProfile();
   if (!ready || profile.onboarded) return null;
   return (
-    <section className="px-5 md:px-10">
+    <section id="quiz" aria-label="Take the quiz" className="scroll-mt-28 px-5 md:px-10">
       <Link href="/onboarding" className="flex items-center justify-between gap-4 rounded-2xl bg-lilac px-5 py-5 md:px-8">
         <span>
           <span className="block font-display text-[22px] font-extrabold leading-tight tracking-[-0.02em]">Take the 1-minute quiz</span>
@@ -213,7 +213,7 @@ export function StarterRoutine({ products }: { products: Product[] }) {
   };
 
   return (
-    <section aria-label="Start a simple routine" className="px-5 md:px-10">
+    <section id="starter-routine" aria-label="Start a simple routine" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Start a simple routine" sub={profile.onboarded ? 'Three basic steps, with your best match for each.' : 'Three basic steps, with our best match for each. Take the quiz to make them yours.'} />
       <div className="mt-4 overflow-hidden rounded-2xl border border-line">
         <ol className="divide-y divide-line">
@@ -254,13 +254,13 @@ export function RecentlyViewed({ products }: { products: Product[] }) {
   const items = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean) as Product[];
   if (items.length < 2) return null;
   return (
-    <section aria-label="Recently viewed" className="px-5 md:px-10">
+    <section id="recently-viewed" aria-label="Recently viewed" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Recently viewed" />
       <Row>
         {items.map((p) => (
           <MiniCard key={p.id} p={p}>
             <p className="text-sm">
-              <strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span>
+              {p.prices.length > 0 ? <><strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span></> : <span className="text-muted">Price not checked</span>}
             </p>
           </MiniCard>
         ))}
@@ -275,7 +275,7 @@ export function SpendLess({ products }: { products: Product[] }) {
   const picks = spendLess(products);
   if (picks.length === 0) return null;
   return (
-    <section aria-label="Spend less" className="px-5 md:px-10">
+    <section id="spend-less" aria-label="Spend less" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Spend less" sub="Cheaper picks that share a key ingredient and score nearly as well." />
       <Row>
         {picks.map(({ from, dupe }) => (
@@ -311,13 +311,13 @@ export function UnderBudget({ products }: { products: Product[] }) {
   const picks = underBudget(products, 15);
   if (picks.length === 0) return null;
   return (
-    <section aria-label="Great under $15" className="px-5 md:px-10">
+    <section id="under-15" aria-label="Great under $15" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Great under $15" sub="Our best-scoring products that cost less." />
       <Row>
         {picks.map((p) => (
           <MiniCard key={p.id} p={p}>
             <p className="text-sm">
-              <strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span>
+              {p.prices.length > 0 ? <><strong>${lowestPrice(p).price.toFixed(2)}</strong> <span className="text-muted">{lowestPrice(p).store}</span></> : <span className="text-muted">Price not checked</span>}
             </p>
           </MiniCard>
         ))}
@@ -346,7 +346,7 @@ export function AwardWinners({ products }: { products: Product[] }) {
   const picks = awardWinners(products);
   if (picks.length === 0) return null;
   return (
-    <section aria-label="Award winners" className="px-5 md:px-10">
+    <section id="award-winners" aria-label="Award winners" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Award winners" sub="Products that won major beauty awards. Tap a badge to see the announcement." />
       <Row>
         {picks.map((p) => (
@@ -367,7 +367,7 @@ export function WorthReading() {
   const articles = (articlesData as { articles: Article[] }).articles;
   if (articles.length === 0) return null;
   return (
-    <section aria-label="Worth reading" className="px-5 md:px-10">
+    <section id="worth-reading" aria-label="Worth reading" className="scroll-mt-28 px-5 md:px-10">
       <SectionHead title="Worth reading" sub="Straight from dermatologists. Opens on their site." />
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
         {articles.map((a) => (

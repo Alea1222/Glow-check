@@ -64,3 +64,26 @@ body {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* Explore (home page): white ground so the pastel category tiles stand out. Warm accents only. */
+.explore-warm {
+  background: #ffffff;
+}
+.explore-warm .bg-white {
+  background-color: #ffffff;
+}
+.explore-warm .bg-soft {
+  background-color: #f7f5f2;
+}
+.explore-warm .border-line {
+  border-color: #ebe6df;
+}
+.explore-warm .text-brand {
+  color: #b5573a;
+}
+.explore-warm .bg-brand {
+  background-color: #b5573a;
+}
+.explore-warm .bg-brand-tint {
+  background-color: #f6e4dc;
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '@/components/ProfileProvider';
@@ -14,6 +14,14 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
+  // Set after load (not during render) so server and browser HTML match.
+  const [authNote, setAuthNote] = useState<string | null>(null);
+  useEffect(() => {
+    const reason = new URLSearchParams(window.location.search).get('auth');
+    if (reason === 'failed')
+      setAuthNote('We couldn’t finish signing you in. Open the link in the same browser you asked for it from, then try again.');
+    else if (reason === 'missing-code') setAuthNote('That sign-in link is incomplete. Ask for a new one.');
+  }, []);
 
   const next = () => router.push(profile.onboarded ? '/home' : '/onboarding');
   const redirectTo = typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined;
@@ -82,6 +90,12 @@ export default function Login() {
           {supabase ? (status === 'sending' ? 'Sending…' : 'Email me a sign-in link') : 'Continue'}
         </button>
       </form>
+
+      {authNote && (
+        <p role="alert" className="rounded-md bg-warn-tint px-3 py-2.5 text-sm font-semibold text-warn">
+          {authNote}
+        </p>
+      )}
 
       {status === 'sent' && (
         <p role="status" className="rounded-md bg-good-tint px-3 py-2.5 text-sm font-semibold text-good-dark">

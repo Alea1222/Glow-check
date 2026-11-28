@@ -23,7 +23,7 @@ export function spendLess(products: Product[], limit = 6): { from: Product; dupe
 export function underBudget(products: Product[], cap = 15, limit = 8): Product[] {
   const byCat = (c: string) => products.filter((p) => p.category === c);
   return products
-    .filter((p) => lowestPrice(p).price <= cap)
+    .filter((p) => p.prices.length > 0 && lowestPrice(p).price <= cap) // unpriced products are not "under" anything
     .map((p) => ({ p, score: glowScore(p, byCat(p.category)).score }))
     .filter((x): x is { p: Product; score: number } => x.score !== null) // no score yet: not a "best" pick
     .sort((a, b) => b.score - a.score)
@@ -86,7 +86,7 @@ export function starterRoutine(products: Product[], profile: Profile, shelf: She
     const pool = products.filter((p) => p.category === step.category);
     if (pool.length === 0) return null;
     const ranked = pool
-      .map((p) => ({ p, m: matchFor(p, profile).match, r: suggestedRoutines(toFitProduct(p), shelf), s: glowScore(p, pool).score ?? -1, price: lowestPrice(p).price }))
+      .map((p) => ({ p, m: matchFor(p, profile).match, r: suggestedRoutines(toFitProduct(p), shelf), s: glowScore(p, pool).score ?? -1, price: p.prices.length > 0 ? lowestPrice(p).price : 1e9 }))
       .sort((a, b) => b.m - a.m || b.r.length - a.r.length || b.s - a.s || a.price - b.price);
     const best = ranked[0];
     picks.push({ label: step.label, product: best.p, match: best.m, routines: best.r });

@@ -100,6 +100,10 @@ export type Product = {
   experts: ExpertNote[];
   videos: Video[];
   isSample: boolean;
+  /** 'user' = added by the user in this browser. Missing or 'catalog' = the Glow Check catalogue. */
+  source?: 'catalog' | 'user';
+  /** True for a saved product whose details can no longer be found (shown as a placeholder). */
+  unavailable?: boolean;
 };
 
 export type Profile = {
