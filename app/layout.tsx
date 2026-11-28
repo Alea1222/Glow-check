@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ProfileProvider } from '@/components/ProfileProvider';
 import { TabBar } from '@/components/TabBar';
+import { ChatWidget } from '@/components/ChatWidget';
 import { hasSupabase } from '@/lib/supabase/config';
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           )}
           <TabBar />
           <main className="mx-auto w-full max-w-5xl pb-24 pt-20 md:pb-10 md:pt-28">{children}</main>
+          <ChatWidget />
         </ProfileProvider>
       </body>
     </html>
