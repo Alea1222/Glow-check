@@ -1,0 +1,142 @@
+{
+  "_note": "Extra checks for scripts/find-videos.ts, per product id. must = every word must be in the title/caption; mustAny = at least one; mustNot = none (unless it's a comparison). Words from the same brand's other products are added automatically. never = words that always exclude, even in comparisons. _brands = settings for every product of a brand (brandAccounts = other names the brand posts under).",
+  "cerave-hydrating-facial-cleanser": {
+    "mustNot": [
+      "foam",
+      "foaming",
+      "cream to foam",
+      "bar",
+      "oil",
+      "body"
+    ]
+  },
+  "cerave-foaming-facial-cleanser": {
+    "mustNot": [
+      "oil",
+      "air",
+      "cream to foam",
+      "acne"
+    ]
+  },
+  "neutrogena-hydro-boost-water-gel": {
+    "must": [
+      "gel"
+    ],
+    "mustNot": [
+      "eye",
+      "gel cream",
+      "serum"
+    ]
+  },
+  "la-roche-posay-toleriane-hydrating-gentle-cleanser": {
+    "mustNot": [
+      "purifying",
+      "foaming",
+      "caring wash"
+    ]
+  },
+  "supergoop-unseen-sunscreen-spf-50": {
+    "mustNot": [
+      "glowscreen",
+      "play",
+      "mineral"
+    ]
+  },
+  "black-girl-sunscreen-spf-30": {
+    "aliases": [
+      "black girl sunscreen spf 30",
+      "black girl sunscreen original"
+    ],
+    "never": [
+      "mineral",
+      "make it glow",
+      "make it matte",
+      "kids",
+      "hybrid",
+      "stick",
+      "spray"
+    ]
+  },
+  "the-ordinary-squalane-cleanser": {
+    "must": [
+      "squalane"
+    ],
+    "mustAny": [
+      "cleanser"
+    ],
+    "never": [
+      "inkey",
+      "salicylic"
+    ]
+  },
+  "vanicream-gentle-facial-cleanser": {
+    "mustNot": [
+      "bar",
+      "foaming",
+      "exfoliating"
+    ]
+  },
+  "_brands": {
+    "The Ordinary": {
+      "brandAccounts": [
+        "DECIEM"
+      ]
+    }
+  },
+  "clinique-dramatically-different-moisturizing-gel": {
+    "must": [
+      "gel"
+    ],
+    "mustNot": [
+      "jelly",
+      "lotion"
+    ],
+    "never": [
+      "bb",
+      "bb gel",
+      "clinique id",
+      "moisture surge",
+      "oil control",
+      "oil-control"
+    ]
+  },
+  "la-roche-posay-anthelios-uv-air-spf-50": {
+    "never": [
+      "spray",
+      "stick",
+      "sticks",
+      "tint",
+      "tinted"
+    ]
+  },
+  "la-roche-posay-toleriane-double-repair": {
+    "never": [
+      "matte",
+      "uv"
+    ]
+  },
+  "the-ordinary-nmf-ha": {
+    "never": [
+      "beta glucan",
+      "phyto ceramides",
+      "phytoceramides"
+    ]
+  },
+  "kiehls-ultra-facial-cream": {
+    "never": [
+      "meltdown",
+      "recovery"
+    ],
+    "mustNot": [
+      "gel cream",
+      "oil free",
+      "oil-free"
+    ]
+  },
+  "first-aid-beauty-ultra-repair-cream": {
+    "never": [
+      "barrier balm",
+      "rescue"
+    ]
+  }
+}

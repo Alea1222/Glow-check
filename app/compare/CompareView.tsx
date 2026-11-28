@@ -35,8 +35,8 @@ export function CompareView({ products }: { products: Product[] }) {
   const rows: Row[] = [
     { label: 'Lowest price', cells: info.map((x) => `$${x.low.price.toFixed(2)}`), values: info.map((x) => x.low.price), higherIsBetter: false },
     { label: 'Match for you', cells: info.map((x) => `${x.match}%`), values: info.map((x) => x.match), higherIsBetter: true },
-    { label: 'Glow Score', cells: info.map((x) => String(x.score)), values: info.map((x) => x.score), higherIsBetter: true },
-    { label: 'Real-user rating', cells: info.map((x) => `${x.rating.toFixed(1)}★`), values: info.map((x) => x.rating), higherIsBetter: true },
+    { label: 'Glow Score', cells: info.map((x) => (x.score === null ? 'Pending' : String(x.score))), values: info.map((x) => x.score ?? -1), higherIsBetter: true },
+    { label: 'Real-user rating', cells: info.map((x) => (x.rating === null ? 'Pending' : `${x.rating.toFixed(1)}★`)), values: info.map((x) => x.rating ?? -1), higherIsBetter: true },
     ...(info.some((x) => x.p.expertRating !== null)
       ? [{ label: 'Expert rating', cells: info.map((x) => (x.p.expertRating === null ? 'Pending' : `${x.p.expertRating}/10`)), values: info.map((x) => x.p.expertRating ?? -1), higherIsBetter: true }]
       : []),
@@ -44,7 +44,7 @@ export function CompareView({ products }: { products: Product[] }) {
     { label: 'Fragrance', cells: info.map((x) => (x.p.fragrance ? 'Added fragrance' : 'Fragrance-free')), values: info.map((x) => (x.p.fragrance ? 0 : 1)), higherIsBetter: true },
     { label: 'Texture', cells: info.map((x) => x.p.texture) },
     { label: 'Key ingredients', cells: info.map((x) => x.p.keyIngredients.slice(0, 2).map((k) => k.name).join(', ')) },
-    { label: 'Top complaint', cells: info.map((x) => x.p.complaint) },
+    { label: 'Top complaint', cells: info.map((x) => x.p.complaint || 'None found yet') },
   ];
 
   const best = (r: Row) => {

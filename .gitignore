@@ -11,3 +11,6 @@ next-env.d.ts
 
 .vercel
 ~$*
+
+# npm run videos: what the last search found (kept up to 30 days)
+.cache

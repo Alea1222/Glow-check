@@ -11,18 +11,37 @@ import type { Product } from '@/lib/types';
 
 type Sort = 'match' | 'score' | 'price';
 
-export function ResultsView({ category, known, products }: { category: string; known: boolean; products: Product[] }) {
+export function ResultsView({
+  title,
+  group: groupIn,
+  isGroup = false,
+  known,
+  products,
+  counts,
+}: {
+  /** The category ("Sunscreen") or, on a group page, the group ("Skincare"). */
+  title: string;
+  group?: string;
+  isGroup?: boolean;
+  known: boolean;
+  products: Product[];
+  /** Products per category across the whole catalog. */
+  counts: Record<string, number>;
+}) {
   const { profile, compare, clearCompare } = useProfile();
   const [sort, setSort] = useState<Sort>('match');
   const [fragranceFree, setFragranceFree] = useState(false);
   const [inBudget, setInBudget] = useState(false);
-  const group = groupOf(category);
+  const group = groupIn ?? groupOf(title);
+  // The price part of the Glow Score compares a product with others of the same kind, even on a group page.
+  const sameKind = (p: Product) => products.filter((x) => x.category === p.category);
+  const live = Object.keys(counts).filter((c) => counts[c] > 0);
 
   const list = useMemo(() => {
-    let xs = products.map((p) => ({ p, m: matchFor(p, profile).match, s: glowScore(p, products).score, price: lowestPrice(p).price }));
+    let xs = products.map((p) => ({ p, m: matchFor(p, profile).match, s: glowScore(p, products.filter((x) => x.category === p.category)).score, price: lowestPrice(p).price }));
     if (fragranceFree) xs = xs.filter((x) => !x.p.fragrance);
     if (inBudget) xs = xs.filter((x) => !matchFor(x.p, profile).reasons.some((r) => !r.good && r.text.includes('budget')));
-    xs.sort((a, b) => (sort === 'match' ? b.m - a.m : sort === 'score' ? b.s - a.s : a.price - b.price));
+    xs.sort((a, b) => (sort === 'match' ? b.m - a.m : sort === 'score' ? (b.s ?? -1) - (a.s ?? -1) : a.price - b.price));
     return xs.map((x) => x.p);
   }, [products, profile, sort, fragranceFree, inBudget]);
 
@@ -37,22 +56,29 @@ export function ResultsView({ category, known, products }: { category: string; k
         <span className="sr-only">Back</span>
       </div>
       <div className="px-4">
-        <p className="text-[15px] text-muted">{group}</p>
-        <h1 className="h1 mt-0.5">{category}</h1>
+        <p className="text-[15px] text-muted">{isGroup ? 'Shop all' : group}</p>
+        <h1 className="h1 mt-0.5">{title}</h1>
       </div>
 
       {known && (
         <div className="no-scrollbar mt-4 flex gap-5 overflow-x-auto border-b border-line px-4">
-          {CATEGORY_TREE[group].subs.map((c) => (
-            <Link
-              key={c}
-              href={`/c/${slugify(c)}`}
-              aria-current={c === category ? 'page' : undefined}
-              className={`-mb-px shrink-0 border-b-2 py-2.5 text-[15px] font-semibold ${c === category ? 'border-ink text-ink' : 'border-transparent text-muted'}`}
-            >
-              {c}
-            </Link>
-          ))}
+          {/* "All" (the whole group) first, then each type; types with products come first and show how many */}
+          {[group, ...[...CATEGORY_TREE[group].subs].sort((a, b) => Number((counts[b] ?? 0) > 0) - Number((counts[a] ?? 0) > 0))].map((c) => {
+            const isAll = c === group;
+            const on = isAll ? isGroup : c === title && !isGroup;
+            const n = isAll ? CATEGORY_TREE[group].subs.reduce((s, x) => s + (counts[x] ?? 0), 0) : counts[c] ?? 0;
+            return (
+              <Link
+                key={c}
+                href={`/c/${slugify(c)}`}
+                aria-current={on ? 'page' : undefined}
+                className={`-mb-px flex shrink-0 items-baseline gap-1.5 border-b-2 py-2.5 text-[15px] font-semibold ${on ? 'border-ink text-ink' : n > 0 ? 'border-transparent text-ink/70' : 'border-transparent text-muted/70'}`}
+              >
+                {isAll ? 'All' : c}
+                {n > 0 && <span className="text-xs font-bold text-muted">{n}</span>}
+              </Link>
+            );
+          })}
         </div>
       )}
 
@@ -86,7 +112,7 @@ export function ResultsView({ category, known, products }: { category: string; k
 
       <div className="grid grid-cols-1 px-4 md:grid-cols-2 md:gap-x-8">
         {list.map((p) => (
-          <ProductCard key={p.id} p={p} all={products} />
+          <ProductCard key={p.id} p={p} all={sameKind(p)} showCategory={isGroup} />
         ))}
       </div>
 
@@ -94,12 +120,18 @@ export function ResultsView({ category, known, products }: { category: string; k
         <div className="mx-4 mt-4 flex flex-col items-center gap-2 rounded-md bg-soft px-5 py-7 text-center">
           <span className="text-base font-extrabold">{products.length ? 'No matches with these filters' : 'No products here yet'}</span>
           <span className="text-[13px] leading-relaxed text-muted">
-            {products.length ? 'Try turning off a filter.' : 'We’re still researching this category. Moisturizers are live now.'}
+            {products.length
+              ? 'Try turning off a filter.'
+              : `We’re still researching ${isGroup ? title.toLowerCase() : 'this category'}. Only real, checked products go live. Live now: ${live.join(', ').toLowerCase()}.`}
           </span>
-          {!products.length && (
-            <Link href="/c/moisturizer" className="btn-secondary mt-1.5 h-10">
-              Show moisturizers
-            </Link>
+          {!products.length && live[0] && (
+            <div className="mt-1.5 flex flex-wrap justify-center gap-2">
+              {live.map((c) => (
+                <Link key={c} href={`/c/${slugify(c)}`} className="btn-secondary h-10">
+                  {c}
+                </Link>
+              ))}
+            </div>
           )}
         </div>
       )}

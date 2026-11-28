@@ -7,6 +7,8 @@ import { hasSupabase } from '@/lib/supabase/config';
 export const metadata: Metadata = {
   title: 'Glow Check — every beauty review in one place',
   description: 'Compare beauty products by price, real reviews and expert opinion. No ads, no paid rankings.',
+  // Demo: the site uses brands' product photos, so ask search engines not to list it.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
@@ -19,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -31,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           )}
           <TabBar />
-          <main className="mx-auto w-full max-w-5xl pb-24 md:pb-10">{children}</main>
+          <main className="mx-auto w-full max-w-5xl pb-24 pt-20 md:pb-10 md:pt-28">{children}</main>
         </ProfileProvider>
       </body>
     </html>

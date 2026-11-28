@@ -22,7 +22,7 @@ const CATCHES = [
 
 export default async function HowWeScore() {
   const all = await getAllProducts();
-  const ex = all[0];
+  const ex = all.find((p) => p.ratingClean !== null);
   const parts = ex ? glowScore(ex, all.filter((p) => p.category === ex.category)) : null;
 
   return (
@@ -48,7 +48,7 @@ export default async function HowWeScore() {
         ))}
       </div>
 
-      {ex && parts && (
+      {ex && parts && parts.userPct !== null && (
         <div className="card flex flex-col gap-2.5 p-4">
           <span className="eyebrow">Worked example · {ex.brand} {ex.name}</span>
           {parts.expertPct === null ? (

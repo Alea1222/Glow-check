@@ -1,0 +1,16 @@
+{
+  "_note": "Each product's official page on the brand's own site (found Nov 17 2026). fetch-photos.mjs takes the main product photo from these pages.",
+  "neutrogena-hydro-boost-water-gel": "https://www.neutrogena.com/products/skincare/neutrogena-hydro-boost-water-gel-with-hyaluronic-acid/6811047",
+  "cerave-pm-facial-moisturizing-lotion": "https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion",
+  "la-roche-posay-toleriane-double-repair": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-face-moisturizer-tolerianedoublerepair.html",
+  "vanicream-daily-facial-moisturizer": "https://www.vanicream.com/product/vanicream-daily-facial-moisturizer",
+  "the-ordinary-nmf-ha": "https://theordinary.com/en-us/natural-moisturizing-factors-ha-moisturizer-100435.html",
+  "first-aid-beauty-ultra-repair-cream": "https://www.firstaidbeauty.com/products/ultra-repair-cream-intense-hydration",
+  "clinique-dramatically-different-moisturizing-gel": "https://www.clinique.com/products/dramatically-different-moisturizing-gel",
+  "kiehls-ultra-facial-cream": "https://www.kiehls.com/skincare/face-moisturizers/ultra-facial-cream-with-squalane/622.html",
+  "drunk-elephant-protini-polypeptide-cream": "https://www.drunkelephant.com/collections/moisturizers/protini-polypeptide-cream-999DE00000103.html",
+  "tatcha-the-water-cream": "https://tatcha.com/products/the-water-cream-lightweight-moisturizer",
+  "cerave-hydrating-facial-cleanser": "https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser",
+  "cerave-foaming-facial-cleanser": "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser",
+  "cerave-hydrating-mineral-sunscreen-spf-30-sheer-tint": "https://www.cerave.com/sunscreen/face/hydrating-mineral-sunscreen-spf-30-face-sheer-tint-medium"
+}

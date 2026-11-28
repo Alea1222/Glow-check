@@ -1,10 +1,13 @@
 // Loads data/seed.json into your Supabase project.
-// Usage:  npm run seed     (reads .env.local)
+// Usage:  npm run seed               (reads .env.local)
+//         npm run seed -- --dry-run  (only reads the database and prints what would change)
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
-// Safe to run more than once: it replaces the products in the file and removes old sample rows.
+// Safe to run more than once. It never deletes a product (users' saved items point at products),
+// and adds new prices/reviews/videos before removing old ones. Details: scripts/seed-core.mjs.
 
 import { readFileSync, existsSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
+import { apply, describe, plan } from './seed-core.mjs';
 
 // tiny .env.local reader so we don't need another dependency
 for (const file of ['.env.local', '.env']) {
@@ -22,43 +25,26 @@ if (!url || !key) {
   process.exit(1);
 }
 
+const dryRun = process.argv.includes('--dry-run');
 const db = createClient(url, key, { auth: { persistSession: false } });
 const { products } = JSON.parse(readFileSync('data/seed.json', 'utf8'));
 
-const rowsOf = (fn) => products.flatMap(fn);
-const insertSome = async (table, rows) => (rows.length ? db.from(table).insert(rows) : { error: null });
-const check = (label, { error }) => {
-  if (error) {
-    console.error(`✗ ${label}:`, error.message);
-    process.exit(1);
+try {
+  const p = await plan(db, products);
+  console.log(describe(p));
+  if (dryRun) {
+    console.log('\nDry run: nothing was changed.');
+    process.exit(0);
   }
-};
-
-const ids = products.map((p) => p.id);
-// child rows are removed by "on delete cascade"
-check('clear old products', await db.from('products').delete().in('id', ids));
-check('clear sample products', await db.from('products').delete().eq('is_sample', true));
-
-check('products', await db.from('products').insert(products.map((p) => ({
-  id: p.id, brand: p.brand, name: p.name, category: p.category, texture: p.texture,
-  fragrance: p.fragrance, skin_types: p.skinTypes, key_ingredients: p.keyIngredients,
-  shade_max: p.shadeMax, white_cast: p.whiteCast, image_url: p.imageUrl, tint: p.tint ?? '#F4F4F2',
-  love: p.love, complaint: p.complaint, expert_rating: p.expertRating, expert_take: p.expertTake,
-  rating_clean: p.ratingClean, rating_all: p.ratingAll, review_count: p.reviewCount,
-  site_count: p.siteCount, how_to: p.howTo, is_sample: p.isSample,
-  size: p.size ?? null, essential_oils: !!p.essentialOils, actives: p.actives ?? [], rating_source: p.ratingSource ?? null, rating_url: p.ratingUrl ?? null,
-}))));
-
-check('prices', await insertSome('prices', rowsOf((p) =>
-  p.prices.map((x) => ({ product_id: p.id, store: x.store, price: x.price, url: x.url })))));
-
-check('reviews', await insertSome('reviews', rowsOf((p) =>
-  p.reviews.map((r) => ({ product_id: p.id, source: r.source, rating: r.rating, body: r.body, skin_type: r.skinType, flag: r.flag })))));
-
-check('expert notes', await insertSome('expert_notes', rowsOf((p) =>
-  p.experts.map((e) => ({ product_id: p.id, who: e.who, source: e.source, take: e.take, verdict: e.verdict, url: e.url ?? null })))));
-
-check('videos', await insertSome('videos', rowsOf((p) =>
-  p.videos.map((v) => ({ product_id: p.id, platform: v.platform, video_id: v.videoId ?? null, type: v.type ?? 'review', title: v.title, creator: v.creator, url: v.url, sponsored: v.sponsored })))));
-
-console.log(`✓ Loaded ${products.length} sample products into Supabase.`);
+  await apply(db, products, p);
+  const after = await plan(db, products);
+  if (after.add.length) throw new Error(`these products are still missing afterwards: ${after.add.join(', ')}`);
+  console.log(`\n✓ Loaded ${products.length} products into Supabase.`);
+} catch (e) {
+  console.error(`✗ ${e.message}`);
+  if (/does not exist|could not find .* column/i.test(e.message)) {
+    console.error('  In Supabase: SQL Editor → New query → paste any of supabase/migrations/0003_ingredients.sql … 0007_video_chapters.sql not run yet → Run. Then run the seed again.');
+  }
+  console.error('  No product was deleted, and old prices/reviews/videos are only removed after their new rows are in, so the site keeps working. Fix the problem and run the seed again.');
+  process.exit(1);
+}

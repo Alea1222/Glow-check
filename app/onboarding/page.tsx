@@ -66,7 +66,7 @@ function Quiz() {
         {q.kind === 'multi' && (
           <div className="flex flex-wrap gap-2.5">
             {q.options.map((label) => {
-              const list = profile[q.key];
+              const list = profile[q.key] ?? [];
               const on = list.includes(label);
               return (
                 <button
@@ -131,6 +131,11 @@ function Quiz() {
         >
           {edit ? 'Cancel' : 'Back'}
         </button>
+        {q.optional && !edit && (
+          <button type="button" className="h-[52px] w-24 shrink-0 rounded-md text-[15px] font-bold text-muted" onClick={() => (last ? finish() : go(step + 1))}>
+            Skip
+          </button>
+        )}
         <button type="button" className="btn-primary h-[52px] flex-1" onClick={() => (edit ? router.push('/profile') : last ? finish() : go(step + 1))}>
           {edit ? 'Save' : last ? 'Finish' : 'Next'}
         </button>

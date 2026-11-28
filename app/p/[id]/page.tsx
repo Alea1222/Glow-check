@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getAllProducts } from '@/lib/data';
+import { toFitProduct } from '@/lib/fit';
 import { ProductView } from './ProductView';
 
 export const dynamic = 'force-dynamic';
@@ -10,5 +11,5 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const product = all.find((p) => p.id === id);
   if (!product) notFound();
   const sameCategory = all.filter((p) => p.category === product.category);
-  return <ProductView product={product} sameCategory={sameCategory} />;
+  return <ProductView product={product} sameCategory={sameCategory} catalog={all.map(toFitProduct)} />;
 }
