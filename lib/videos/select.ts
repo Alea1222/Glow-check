@@ -163,7 +163,9 @@ export function genericTitle(title: string): boolean {
 // Stores and shops: they're selling the product, so it's an ad for it, and rarely a review.
 const RETAILERS = /^@?(sephora|ulta|ultabeauty|selfridges|selfridgesbeauty|boots|bootsuk|target|walmart|amazon|cultbeauty|lookfantastic|dermstore|spacenk|sokoglam|yesstyle|stylevana|olive ?young|oliveyoung|nordstrom|macys|beautybay|feelunique|superdrug|cvs|walgreens|douglas)\b/;
 // A few common words in languages other than English (the site is in English).
-const NOT_ENGLISH = /\b(ke liye|kya|kaise|nahi|accha|bahut|maganda|talaga|po ba|ito ay|para el|para la|muy bueno|con el|nao|tambem|bu krem|cok|ve bu|sehr|und die|mit der|tres bien|c est|pour la|yang|untuk|dengan|bagus|fur (die|meine|optimale|trockene)|hautpflege|und (die|der|das)|ist (sehr|nicht))\b/;
+// Titles mostly in another writing system (Thai, Korean, Japanese, Chinese, Arabic, Cyrillic, Devanagari…).
+const OTHER_SCRIPT = /[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]{3,}/u;
+const NOT_ENGLISH = /\b(kleuren|en de|het is|ik heb|ke liye|kya|kaise|nahi|accha|bahut|maganda|talaga|po ba|ito ay|para el|para la|muy bueno|con el|nao|tambem|bu krem|cok|ve bu|sehr|und die|mit der|tres bien|c est|pour la|yang|untuk|dengan|bagus|fur (die|meine|optimale|trockene)|hautpflege|und (die|der|das)|ist (sehr|nicht))\b/;
 const LANGUAGE_NOTE = /\(in (turkish|spanish|hindi|urdu|arabic|french|german|portuguese|tagalog|korean|japanese|chinese|vietnamese|indonesian|malay|thai|russian|italian|polish)\)/;
 const ROUNDUP = /\b(best|top \d+|\d+ best|favou?rites?|holy grail|tier list|ranking|ranked|recommended|i repurchase|must haves?|picks)\b.{0,40}\b(cleansers|face wash(es)?|moisturi[sz]ers|sunscreens|spfs|products|skincare)\b|\b(cleansers|face wash(es)?|moisturi[sz]ers|sunscreens|products) (i|we) (repurchase|recommend|love|use)\b|\b(dermatologist|derm) recommended (face wash|cleanser|moisturizer|sunscreen) for\b/;
 // Shops selling it: their handle says so ("…bodyshop…", "…store", "beautybar…").
@@ -181,7 +183,7 @@ export function notApplicable(c: Candidate, segment = false): string | null {
   const who = norm(c.creator).replace(/ /g, '');
   if (RETAILERS.test(who) || RETAILERS.test(norm(c.creatorId).replace(/ /g, ''))) return 'a store’s account';
   if (c.platform === 'TikTok' && SHOP_ACCOUNT.test(norm(c.creatorId).replace(/ /g, ''))) return 'a shop’s account';
-  if (LANGUAGE_NOTE.test(c.title.toLowerCase()) || NOT_ENGLISH.test(t)) return 'not in English';
+  if (LANGUAGE_NOTE.test(c.title.toLowerCase()) || NOT_ENGLISH.test(t) || OTHER_SCRIPT.test(c.title)) return 'not in English';
   if (ROUNDUP.test(norm(c.title)) && !segment) return 'a roundup of many products';
   if (c.platform === 'TikTok' && /\bmy\b.{0,30}\broutine\b/.test(norm(c.title))) return 'a routine with many products';
   if (c.platform === 'TikTok' && SHOP_POST.test(norm(c.title)) && !REVIEWISH.test(norm(c.title))) return 'a shop listing';

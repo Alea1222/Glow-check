@@ -157,7 +157,7 @@ test('old sample products are removed only when nobody saved them; products not 
 test('the dry-run summary says what will happen, and that user data is untouched', async () => {
   const { db, writes } = fakeDb(liveToday());
   const text = describe(await plan(db, products));
-  assert.match(text, /10 updated in place, 19 added, 0 deleted/);
+  assert.match(text, new RegExp(`10 updated in place, ${products.length - 10} added, 0 deleted`));
   assert.match(text, /saved products, profiles, shelves and routines: not touched/);
   assert.deepEqual(writes, [], 'planning writes nothing');
 });

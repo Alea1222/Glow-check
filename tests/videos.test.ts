@@ -399,3 +399,10 @@ test('~PR~ in a TikTok caption counts as sponsored; positive breakout mentions a
   assert.equal(tagsOf({ ...base, title: 'cleanser that won’t cause breakouts', description: 'no breakouts at all' }).tags.includes('critical'), false);
   assert.equal(tagsOf({ ...base, title: 'this gave me breakouts', description: '' }).tags.includes('critical'), true);
 });
+
+test('titles in another writing system are not English', () => {
+  const base = { platform: 'TikTok' as const, videoId: '1', url: 'u', creator: '@a', creatorId: 'a', searchRank: 0, views: null, likes: null, comments: null, description: '' };
+  assert.equal(notApplicable({ ...base, title: 'รีวิวรองพื้น e.l.f. Halo Glow Liquid Filter' }), 'not in English');
+  assert.equal(notApplicable({ ...base, title: 'e.l.f. Camo Liquid Blush review: 9 kleuren, €8 & applicator' }), 'not in English');
+  assert.equal(notApplicable({ ...base, title: 'e.l.f. Halo Glow Liquid Filter Review' }), null);
+});

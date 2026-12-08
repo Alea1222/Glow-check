@@ -400,10 +400,14 @@
   },
   "lancome-lash-idole-mascara": {
     "never": [
+      "curl goddess",
       "eyeliner",
       "flutter",
       "liner",
       "waterproof"
+    ],
+    "mustNot": [
+      "monsieur big"
     ]
   },
   "buxom-full-on-plumping-lip-polish": {
