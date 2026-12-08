@@ -87,3 +87,11 @@ body {
 .explore-warm .bg-brand-tint {
   background-color: #f6e4dc;
 }
+
+/* Height of the phone top and bottom bars right now (set by TabBar; 0 when tucked away or hidden). */
+:root {
+  --top-bar: 0px;
+  --bottom-bar: 0px;
+  /* Room for a page's own bar pinned above the tab bar (the Buy bar), so the chat button sits above it. */
+  --bottom-extra: 0px;
+}

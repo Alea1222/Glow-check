@@ -56,6 +56,11 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
   const isSaved = saved.includes(p.id);
   const rating = hide ? p.ratingClean : p.ratingAll;
   useEffect(() => recordView(p.id), [p.id]);
+  // Lift the chat button above the Buy bar while this page is open.
+  useEffect(() => {
+    document.documentElement.style.setProperty('--bottom-extra', '4.25rem');
+    return () => document.documentElement.style.setProperty('--bottom-extra', '0px');
+  }, []);
 
   const hasHowto = p.videos.some((v) => v.type === 'howto' && !(hide && v.sponsored === true));
   const shownVideos = p.videos.filter((v) => !(hide && v.sponsored === true)).length;
@@ -71,7 +76,6 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
         <button type="button" aria-label="Back" onClick={() => router.back()} className="flex h-11 w-11 items-center justify-center">
           <BackIcon />
         </button>
-        <span className="font-display text-[17px] font-extrabold tracking-tight">glow check</span>
         <button type="button" aria-label={isSaved ? 'Remove from saved' : 'Save product'} aria-pressed={isSaved} onClick={() => toggleSaved(p.id)} className="flex h-11 w-11 items-center justify-center">
           <HeartIcon filled={isSaved} className={isSaved ? 'text-brand' : ''} />
         </button>
@@ -402,7 +406,7 @@ export function ProductView({ product: p, sameCategory, catalog }: { product: Pr
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-[72px] z-20 border-t border-line bg-white md:bottom-0">
+      <div className="fixed inset-x-0 bottom-[var(--bottom-bar)] z-20 border-t border-line bg-white transition-[bottom] duration-300 md:bottom-0">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5">
           <div className="flex flex-col">
             <span className="font-display text-[21px] font-extrabold">${low.price.toFixed(2)}</span>

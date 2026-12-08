@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useProfile } from '@/components/ProfileProvider';
 import { ProductCard } from '@/components/ProductBits';
@@ -46,6 +46,13 @@ export function ResultsView({
   }, [products, profile, sort, fragranceFree, inBudget]);
 
   const comparing = compare.length;
+  // Lift the chat button above the compare bar while it shows.
+  const hasCompare = comparing > 0;
+  useEffect(() => {
+    if (!hasCompare) return;
+    document.documentElement.style.setProperty('--bottom-extra', '4.25rem');
+    return () => document.documentElement.style.setProperty('--bottom-extra', '0px');
+  }, [hasCompare]);
 
   return (
     <div className="flex flex-col">
@@ -137,7 +144,7 @@ export function ResultsView({
       )}
 
       {comparing > 0 && (
-        <div className="fixed inset-x-0 bottom-[72px] z-20 border-t border-line bg-white md:bottom-0">
+        <div className="fixed inset-x-0 bottom-[var(--bottom-bar)] z-20 border-t border-line bg-white transition-[bottom] duration-300 md:bottom-0">
           <div className="mx-auto flex max-w-5xl items-center gap-3 px-5 py-2.5">
             <div className="flex flex-1 flex-col">
               <span className="text-sm font-extrabold">{comparing} of 3 selected</span>

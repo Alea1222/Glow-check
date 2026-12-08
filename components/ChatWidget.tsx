@@ -3,13 +3,14 @@
 // Floating Glow Check AI assistant. Talks only to our own /api/chat route; the API key stays on the server.
 // Stored in this browser only: a random client ID (for the rate limit) and whether the visitor has seen the notice.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
 const STARTERS = ['How do I add a product to my shelf?', 'What does SPF mean?', 'Is retinol safe to use daily?'];
 const ACK_KEY = 'glowcheck:chat-ack';
 const CLIENT_KEY = 'glowcheck:chat-client';
+const PULSED_KEY = 'glowcheck:chat-pulsed';
 
 function readLocal(key: string): string | null {
   try {
@@ -42,6 +43,19 @@ function clientId(): string | null {
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [hovering, setHovering] = useState(false);
+  // The button pulses a few times when the site first opens, then stays still for the rest of the visit.
+  const [pulse, setPulse] = useState(false);
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(PULSED_KEY)) return;
+      window.sessionStorage.setItem(PULSED_KEY, '1');
+    } catch {
+      // Storage blocked: pulse once on this page anyway.
+    }
+    setPulse(true);
+    const t = window.setTimeout(() => setPulse(false), 3000);
+    return () => window.clearTimeout(t);
+  }, []);
   const [acknowledged, setAcknowledged] = useState(() => readLocal(ACK_KEY) === '1');
   const [messages, setMessages] = useState<Msg[]>([]);
   const [draft, setDraft] = useState('');
@@ -101,7 +115,7 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-40 md:bottom-6">
+    <div className="fixed bottom-[calc(var(--bottom-bar)+var(--bottom-extra)+1rem)] right-4 z-40 transition-[bottom] duration-300 md:bottom-6">
       {open && (
         <div
           role="dialog"
@@ -253,7 +267,7 @@ export function ChatWidget() {
         aria-label={open ? 'Close Glow Check AI assistant' : 'Open Glow Check AI assistant'}
         className="group relative ml-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-dark text-white shadow-xl transition hover:scale-105"
       >
-        {!open && <span className="absolute inset-0 animate-ping rounded-full bg-brand/30" aria-hidden="true" />}
+        {!open && pulse && <span className="absolute inset-0 animate-ping rounded-full bg-brand/30" aria-hidden="true" />}
         {open ? (
           <svg viewBox="0 0 24 24" className="relative h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />

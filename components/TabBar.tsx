@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SearchIcon, ShelfIcon, SunMoonIcon, UserIcon } from './Icons';
 import { HOME_SECTIONS } from './home/exploreSectionList';
 
@@ -19,11 +19,36 @@ const TABS = [
 // The sections on the Explore page, for the dropdown under "Explore".
 const EXPLORE_SECTIONS = HOME_SECTIONS.map((s) => ({ href: `/home#${s.id}`, label: s.label }));
 
-/** A floating bar that stays on screen while you scroll. Phones get a top logo bar and a bottom tab bar. */
+/** Computers get a floating bar that stays on screen. Phones get a top logo bar and a bottom tab bar, edge to edge, that tuck away while scrolling down. */
 export function TabBar() {
   const path = usePathname() ?? '/';
   const [exploreOpen, setExploreOpen] = useState(false);
-  if (HIDE_ON.includes(path)) return null;
+  const hiddenHere = HIDE_ON.includes(path);
+  // Phones: both bars slide away while you scroll down and come back when you scroll up.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    setTucked(false);
+    if (hiddenHere) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 64) setTucked(false);
+      else if (y > last + 8) setTucked(true);
+      else if (y < last - 8) setTucked(false);
+      else return;
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [path, hiddenHere]);
+  // Sticky rows (section menus, the compare bar, the chat button) read these to sit next to the bars.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    const show = !hiddenHere && !tucked;
+    root.setProperty('--top-bar', show ? '3.5rem' : '0px');
+    root.setProperty('--bottom-bar', hiddenHere ? '0px' : tucked ? 'env(safe-area-inset-bottom)' : 'calc(4rem + env(safe-area-inset-bottom))');
+  }, [hiddenHere, tucked]);
+  if (hiddenHere) return null;
   const isOn = (m: string[]) => m.some((x) => path === x || path.startsWith(x));
 
   return (
@@ -80,19 +105,24 @@ export function TabBar() {
         </nav>
       </header>
 
-      <header className="fixed inset-x-3 top-3 z-40 flex h-12 items-center justify-between rounded-full border border-line bg-white/90 px-5 shadow-[0_8px_24px_rgba(17,17,17,0.08)] backdrop-blur md:hidden">
+      <header
+        className={`fixed inset-x-0 top-0 z-40 flex h-14 items-center border-b border-line bg-white/95 px-5 backdrop-blur transition-transform duration-300 md:hidden ${tucked ? '-translate-y-full' : ''}`}
+      >
         <Link href="/home" className="font-display text-xl font-extrabold tracking-[-0.03em] text-ink">
           glow check
         </Link>
       </header>
 
-      <nav aria-label="Main" className="fixed inset-x-3 bottom-3 z-40 grid h-[68px] grid-cols-5 rounded-full border border-line bg-white/90 shadow-[0_8px_24px_rgba(17,17,17,0.10)] backdrop-blur md:hidden">
+      <nav
+        aria-label="Main"
+        className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur transition-transform duration-300 md:hidden ${tucked ? 'translate-y-full' : ''}`}
+      >
         {TABS.map((t) => (
           <Link
             key={t.href}
             href={t.href}
             aria-current={isOn(t.match) ? 'page' : undefined}
-            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold ${isOn(t.match) ? 'text-ink' : 'text-muted'}`}
+            className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold ${isOn(t.match) ? 'text-ink' : 'text-muted'}`}
           >
             <t.Icon />
             {t.label}

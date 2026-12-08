@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           )}
           <TabBar />
-          <main className="mx-auto w-full max-w-5xl pb-24 pt-20 md:pb-10 md:pt-28">{children}</main>
+          <main className="mx-auto w-full max-w-5xl pb-24 pt-14 md:pb-10 md:pt-28">{children}</main>
           <ChatWidget />
         </ProfileProvider>
       </body>

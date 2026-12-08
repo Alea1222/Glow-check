@@ -26,7 +26,7 @@ export function JumpNav({ items }: { items: Jump[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="On this page" className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur md:hidden">
+    <nav aria-label="On this page" className="sticky top-[var(--top-bar)] z-30 border-b transition-[top] duration-300 border-line bg-white/95 backdrop-blur md:hidden">
       <ul className="no-scrollbar flex gap-6 overflow-x-auto px-4">
         {items.map((i) => (
           <li key={i.id} className="shrink-0">

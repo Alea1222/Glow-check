@@ -80,7 +80,7 @@ export function CompareView({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      <div className="sticky top-0 z-10 grid gap-2 border-b border-line bg-white pb-2.5 md:top-16" style={cols}>
+      <div className="sticky top-[var(--top-bar)] z-10 grid gap-2 transition-[top] duration-300 border-b border-line bg-white pb-2.5 md:top-16" style={cols}>
         {info.map(({ p }) => (
           <div key={p.id} className="flex flex-col gap-1.5">
             <Thumb p={p} className="h-[70px] w-full rounded-md" />
