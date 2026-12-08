@@ -122,7 +122,7 @@ export function ResultsView({
           <span className="text-[13px] leading-relaxed text-muted">
             {products.length
               ? 'Try turning off a filter.'
-              : `We’re still researching ${isGroup ? title.toLowerCase() : 'this category'}. Only real, checked products go live. Live now: ${live.join(', ').toLowerCase()}.`}
+              : `We’re still adding ${isGroup ? title.toLowerCase() : 'this category'}. In the meantime, try one of these:`}
           </span>
           {!products.length && live[0] && (
             <div className="mt-1.5 flex flex-wrap justify-center gap-2">

@@ -61,7 +61,6 @@ export function HomeView({ products }: { products: Product[] }) {
       }),
     [products],
   );
-  const liveTypes = groups.flatMap((x) => x.live);
 
   return (
     <div className="explore-warm flex flex-col">
@@ -87,11 +86,11 @@ export function HomeView({ products }: { products: Product[] }) {
         </Link>
       </section>
 
-      {/* shop by category: the four big groups, then quick links to the types that have products */}
+      {/* shop by category: the four big groups */}
       <section id="shop-by-category" aria-label="Shop by category" className="scroll-mt-28 px-5 md:px-10">
         <SectionHead title="Shop by category" />
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {groups.map(({ g, tint, subs, count, live, faces }) => (
+          {groups.map(({ g, tint, subs, count, faces }) => (
             <Link
               key={g}
               href={`/c/${slugify(g)}`}
@@ -116,20 +115,9 @@ export function HomeView({ products }: { products: Product[] }) {
               ) : (
                 <span className="mt-auto line-clamp-2 text-[12px] leading-snug text-ink/55">{subs.slice(0, 4).join(' · ')}</span>
               )}
-              {live.length > 0 && <span className="sr-only">Live now: {live.join(', ')}</span>}
             </Link>
           ))}
         </div>
-        {liveTypes.length > 0 && (
-          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <span className="text-muted">Live now:</span>
-            {liveTypes.map((c) => (
-              <Link key={c} href={`/c/${slugify(c)}`} className="font-semibold underline underline-offset-4 hover:text-brand">
-                {c}
-              </Link>
-            ))}
-          </p>
-        )}
       </section>
 
       {/* for you: today's routine (shelf users) or the quiz (new users), then the gaps in the routine */}
