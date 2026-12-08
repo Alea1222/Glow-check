@@ -138,5 +138,326 @@
       "barrier balm",
       "rescue"
     ]
+  },
+  "method-body-wash": {
+    "must": [
+      "method"
+    ],
+    "mustAny": [
+      "body wash",
+      "method body"
+    ]
+  },
+  "ouai-hair-oil": {
+    "must": [
+      "ouai"
+    ],
+    "mustAny": [
+      "hair oil"
+    ],
+    "never": [
+      "scalp",
+      "body oil"
+    ]
+  },
+  "bio-oil-skincare-oil": {
+    "must": [
+      "bio oil"
+    ],
+    "never": [
+      "dry oil",
+      "gel"
+    ]
+  },
+  "cerave-moisturizing-cream": {
+    "mustAny": [
+      "moisturizing cream"
+    ],
+    "never": [
+      "lotion",
+      "pm",
+      "am",
+      "eye",
+      "healing ointment"
+    ]
+  },
+  "living-proof-perfect-hair-day-dry-shampoo": {
+    "aliases": [
+      "living proof phd dry shampoo",
+      "living proof dry shampoo"
+    ],
+    "never": [
+      "advanced clean",
+      "triple"
+    ]
+  },
+  "pattern-leave-in-conditioner": {
+    "must": [
+      "pattern"
+    ],
+    "mustAny": [
+      "leave in"
+    ]
+  },
+  "batiste-original-dry-shampoo": {
+    "must": [
+      "batiste"
+    ],
+    "mustAny": [
+      "original"
+    ],
+    "never": [
+      "blush",
+      "floral",
+      "hint of color",
+      "overnight",
+      "tropical",
+      "volumizing"
+    ]
+  },
+  "elf-camo-liquid-blush": {
+    "never": [
+      "bronzer",
+      "concealer"
+    ]
+  },
+  "elf-camo-liquid-bronzer-contour": {
+    "never": [
+      "blush",
+      "concealer"
+    ]
+  },
+  "pureology-hydrate-shampoo": {
+    "never": [
+      "conditioner only",
+      "sheer"
+    ]
+  },
+  "pureology-hydrate-conditioner": {
+    "never": [
+      "sheer"
+    ]
+  },
+  "sol-de-janeiro-brazilian-bum-bum-cream": {
+    "never": [
+      "mist",
+      "body wash",
+      "jet set"
+    ]
+  },
+  "sol-de-janeiro-glowmotions-glow-body-oil": {
+    "never": [
+      "mist"
+    ]
+  },
+  "nyx-butter-gloss": {
+    "never": [
+      "bouncy",
+      "brown sugar",
+      "brown sugar crunch",
+      "butter lip",
+      "lip liner"
+    ]
+  },
+  "maybelline-lash-sensational-sky-high-mascara": {
+    "never": [
+      "cosmic",
+      "cosmic black",
+      "falsies",
+      "waterproof"
+    ],
+    "mustNot": [
+      "waterproof"
+    ]
+  },
+  "urban-decay-all-nighter-setting-spray": {
+    "never": [
+      "concealer",
+      "foundation",
+      "powder",
+      "ultra glow",
+      "ultra matte"
+    ]
+  },
+  "nars-radiant-creamy-concealer": {
+    "never": [
+      "foundation",
+      "soft matte complete"
+    ]
+  },
+  "tarte-shape-tape-concealer": {
+    "never": [
+      "blur",
+      "corrector",
+      "foundation",
+      "glow",
+      "matte foundation",
+      "powder",
+      "radiant",
+      "stick"
+    ],
+    "mustNot": [
+      "creamy",
+      "ultra creamy"
+    ]
+  },
+  "estee-lauder-double-wear-stay-in-place-foundation": {
+    "never": [
+      "concealer",
+      "powder",
+      "sheer",
+      "light soft matte"
+    ]
+  },
+  "rare-beauty-soft-pinch-liquid-blush": {
+    "never": [
+      "blush stick",
+      "bouncy",
+      "lip oil",
+      "luminous powder",
+      "powder blush"
+    ]
+  },
+  "rare-beauty-positive-light-liquid-luminizer": {
+    "never": [
+      "highlighter stick",
+      "powder",
+      "silky touch"
+    ]
+  },
+  "elf-halo-glow-liquid-filter": {
+    "never": [
+      "beauty wand",
+      "blush",
+      "contour",
+      "powder",
+      "setting powder"
+    ]
+  },
+  "benefit-hoola-matte-bronzer": {
+    "mustNot": [
+      "caramel",
+      "glow",
+      "lite",
+      "toasted",
+      "zero"
+    ]
+  },
+  "benefit-gimme-brow-volumizing-eyebrow-gel": {
+    "never": [
+      "fiber",
+      "pencil"
+    ]
+  },
+  "anastasia-beverly-hills-dipbrow-pomade": {
+    "mustAny": [
+      "dipbrow",
+      "pomade"
+    ],
+    "never": [
+      "gel",
+      "pencil",
+      "wiz"
+    ]
+  },
+  "elf-power-grip-primer": {
+    "never": [
+      "dewy",
+      "jumbo",
+      "putty",
+      "setting spray"
+    ]
+  },
+  "benefit-the-porefessional-primer": {
+    "never": [
+      "hydrate",
+      "lite",
+      "matte rescue",
+      "pore care",
+      "setting spray",
+      "super setter",
+      "unblotchable"
+    ]
+  },
+  "olaplex-no4-bond-maintenance-shampoo": {
+    "never": [
+      "4c",
+      "4p",
+      "clarifying",
+      "conditioner",
+      "no 5",
+      "no5",
+      "purple"
+    ]
+  },
+  "its-a-10-miracle-leave-in": {
+    "never": [
+      "keratin",
+      "lite",
+      "mask",
+      "shampoo"
+    ]
+  },
+  "lancome-lash-idole-mascara": {
+    "never": [
+      "eyeliner",
+      "flutter",
+      "liner",
+      "waterproof"
+    ]
+  },
+  "buxom-full-on-plumping-lip-polish": {
+    "never": [
+      "liner",
+      "lip cream",
+      "matte"
+    ]
+  },
+  "sol-de-janeiro-rio-deo-aluminum-free-deodorant-cheirosa-62": {
+    "never": [
+      "40",
+      "59",
+      "68",
+      "71",
+      "87"
+    ]
+  },
+  "kopari-aluminum-free-coconut-deodorant": {
+    "never": [
+      "beach",
+      "body scrub",
+      "oil"
+    ]
+  },
+  "stila-stay-all-day-waterproof-liquid-eye-liner": {
+    "never": [
+      "concealer",
+      "foundation",
+      "glitter",
+      "shimmer"
+    ]
+  },
+  "urban-decay-24-7-waterproof-waterline-eyeliner-pencil": {
+    "never": [
+      "eyeshadow",
+      "glide-on eye pencil",
+      "shadow"
+    ]
+  },
+  "loving-tan-2-hr-express-self-tanning-mousse": {
+    "never": [
+      "8 hr",
+      "deluxe",
+      "face",
+      "gradual",
+      "lotion"
+    ]
+  },
+  "coco-eve-sunny-honey-bali-bronzing-foam": {
+    "never": [
+      "drops",
+      "face",
+      "gradual"
+    ]
   }
 }
